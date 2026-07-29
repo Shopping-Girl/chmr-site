@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Button } from '@/components/ui/button';
 import { Markdown } from '@/components/markdown';
 import { EpisodeList, type Episode } from '@/components/episode-list';
 import { getPage } from '@/lib/content';
@@ -52,32 +54,51 @@ const EPISODES: Episode[] = [
 // instead of being duplicated as plain text.
 const STORIES_MARKER = '**St. John’s holds first ballroom event';
 
+/**
+ * The show's own banner, lifted out of the markdown body so it can run at
+ * hero width. Left in the prose it inherited `.prose`'s 65ch measure, which
+ * made it both narrower than the text column and visibly off-centre.
+ */
+const BANNER = '/uploads/4/0/4/1/40417335/open-door-banner_orig.png';
+
 export default async function OpenDoorPage() {
   const page = await getPage('open-door');
   if (!page) notFound();
 
   const splitIndex = page.body.indexOf(STORIES_MARKER);
-  const introBody = splitIndex >= 0 ? page.body.slice(0, splitIndex).trim() : page.body;
+  const introBody = (splitIndex >= 0 ? page.body.slice(0, splitIndex) : page.body)
+    .replace(`![](${BANNER})`, '')
+    .trim();
 
   return (
     <article>
-      {/* Hero: identity only — the show's own verbatim copy (including its
-          tagline and airtimes) follows immediately below, so the hero
-          doesn't restate it in different words. */}
-      <div className="border-b border-line bg-ink text-white">
-        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-4 py-8">
-          <span className="tag-station tag">Open Door</span>
-          <Link
-            href="/open-door/tip"
-            className="rounded-[3px] border-2 border-white px-4 py-2 text-[13.5px] font-bold tracking-[.06em] text-white uppercase hover:bg-white/10"
-          >
-            Send a story tip
-          </Link>
-        </div>
+      {/* The banner is the hero. There used to be a black band above it
+          carrying an "Open Door" tag and the tip button, but the banner says
+          the show's name far louder than the tag did, and a near-black slab
+          sitting on top of the banner's blue read as an unrelated element. */}
+      <div className="mx-auto max-w-5xl px-4 pt-8 md:pt-10">
+        <Image
+          src={BANNER}
+          alt="Open Door"
+          width={1600}
+          height={500}
+          priority
+          sizes="(max-width: 1024px) 100vw, 1024px"
+          className="w-full rounded-[4px]"
+        />
       </div>
 
-      <div className="mx-auto max-w-3xl px-4 py-12 md:py-16">
-        <Markdown>{introBody}</Markdown>
+      {/* Same max-width as the banner, so the text below starts on the
+          banner's left edge instead of floating as a narrower centred block. */}
+      <div className="mx-auto max-w-5xl px-4 py-10 md:py-12">
+        <Button asChild className="mb-9">
+          <Link href="/open-door/tip">Send a story tip</Link>
+        </Button>
+
+        {/* `.prose` caps at 65ch for long-form reading. This intro is short,
+            so it runs wider — but not the full 5xl column, which would push
+            past 110 characters a line and get hard to track. */}
+        <Markdown className="max-w-[88ch]">{introBody}</Markdown>
 
         <div className="mt-12">
           <p className="section-label">Every episode</p>

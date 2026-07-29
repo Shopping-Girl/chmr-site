@@ -67,7 +67,7 @@ export function ScheduleWeekTable({
                     rowSpan={rowSpan}
                     className={cn(
                       'px-3 py-2 align-top',
-                      block.open ? 'border border-dashed border-maroon/40 bg-cream-lt' : cn(style?.bg, !lastCol && 'border-r border-line'),
+                      block.open ? 'border border-dashed border-maroon/40 bg-surface-lt' : cn(style?.bg, !lastCol && 'border-r border-line'),
                       isLive && 'relative outline outline-2 -outline-offset-2 outline-live',
                       dimmed && 'opacity-30'
                     )}

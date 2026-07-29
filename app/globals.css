@@ -3,11 +3,22 @@
 @import 'shadcn/tailwind.css';
 
 /*
-  CHMR 93.5 FM design system — maroon and cream, carried over from the existing
-  chmr.ca so the rebuild reads as the same station. Five colours, no second
-  accent (see CHMR_UI_guide.pdf / CHMR_website_brief.md section 2). Values are
-  the brief's exact, WCAG-checked hex — do not convert to oklch or otherwise
-  approximate, the contrast table was measured against these numbers.
+  CHMR 93.5 FM design system — maroon primary, with a pale blue tint replacing
+  the brief's cream (§2). The tint is derived from the Open Door banner's own
+  blue (#154960, sampled from open-door-banner_orig.png), so the two read as
+  one station rather than two palettes.
+
+  This is a deliberate departure from CHMR_UI_guide.pdf / brief §2, which
+  specify cream #F5EBB8 / #FBF6E3 — requested by the station, July 2026. The
+  tints below were re-checked against the same WCAG targets the brief used and
+  all pass AA on the text colours actually placed on them (worst case: grey
+  #5E5E5E on --surface at 4.84:1). Do not convert to oklch or otherwise
+  approximate; the contrast table was measured against these exact numbers.
+
+  A literal swap to #154960 itself was not possible: cream is a *light* surface
+  carrying near-black text, so the flat blue would have made every callout,
+  tag and tinted band unreadable. --open-door holds the real banner blue for
+  the places that want it at full strength on white text.
 */
 
 :root {
@@ -17,18 +28,28 @@
   --maroon: #8B1A1A;
   --maroon-dk: #6B1414;
   --maroon-lt: #B03535;
-  --cream: #F5EBB8;
-  --cream-lt: #FBF6E3;
+  /* Tinted surfaces: callouts, tags, banded sections, table fills. Named for
+     their role, not their hue, so a future palette change doesn't need a
+     rename — these were `--cream` until the blue swap. */
+  --surface: #C8E3EF;
+  --surface-lt: #EBF5F9;
+  /* The Open Door banner blue itself, for full-strength use behind white. */
+  --open-door: #154960;
   --ink: #1C1C1C;
   --grey: #5E5E5E;
   --grey-lt: #8A8A8A;
-  --line: #E2DED2;
+  /* Cooled from the brief's warm #E2DED2 — a beige rule against the blue
+     tints read as muddy where the two met (callout edges, table dividers). */
+  --line: #DCE4E9;
   --live: #D62828;
   --field-error: #C0392B;
   --focus-ring: #2E6FBF;
 
   /* ---- schedule-only colours (deliberately pale so black text stays readable) ---- */
-  --sched-music: #E8EEF6;
+  /* Deepened from the brief's #E8EEF6: once --surface-lt became a pale blue,
+     the old Music fill was ~4 steps per channel away from it and Music cells
+     were indistinguishable from unclaimed slots. */
+  --sched-music: #D3E4F4;
   --sched-music-dot: #5B84B1;
   --sched-spoken: #E9F2E6;
   --sched-spoken-dot: #6E9B62;
@@ -49,13 +70,13 @@
   --primary: var(--maroon);
   --primary-foreground: #FFFFFF;
 
-  --secondary: var(--cream-lt);
+  --secondary: var(--surface-lt);
   --secondary-foreground: var(--ink);
 
-  --muted: var(--cream-lt);
+  --muted: var(--surface-lt);
   --muted-foreground: var(--grey);
 
-  --accent: var(--cream);
+  --accent: var(--surface);
   --accent-foreground: var(--maroon-dk);
 
   --destructive: var(--field-error);
@@ -70,7 +91,7 @@
   --chart-4: var(--sched-spoken-dot);
   --chart-5: var(--sched-news-dot);
 
-  --sidebar: var(--cream-lt);
+  --sidebar: var(--surface-lt);
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
@@ -123,8 +144,9 @@
   --color-maroon: var(--maroon);
   --color-maroon-dk: var(--maroon-dk);
   --color-maroon-lt: var(--maroon-lt);
-  --color-cream: var(--cream);
-  --color-cream-lt: var(--cream-lt);
+  --color-surface: var(--surface);
+  --color-surface-lt: var(--surface-lt);
+  --color-open-door: var(--open-door);
   --color-ink: var(--ink);
   --color-grey: var(--grey);
   --color-grey-lt: var(--grey-lt);
@@ -235,7 +257,7 @@
   /* -------------------------------------------------------------- tags */
   .tag {
     display: inline-block;
-    background: var(--cream);
+    background: var(--surface);
     color: var(--maroon-dk);
     font-size: 0.656rem; /* 10.5px */
     font-weight: 800;
@@ -251,7 +273,7 @@
 
   /* ----------------------------------------------------------- callout */
   .callout {
-    background: var(--cream-lt);
+    background: var(--surface-lt);
     border-left: 2.5px solid var(--maroon);
     padding: 18px 22px;
     border-radius: 0 3px 3px 0;

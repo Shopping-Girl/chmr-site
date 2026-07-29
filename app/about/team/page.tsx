@@ -33,7 +33,7 @@ export default function TeamPage() {
       <ul className="mt-8 divide-y divide-line">
         {TEAM.map((person) => (
           <li key={person.role} className="flex items-center gap-4 py-5">
-            <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-cream text-lg font-bold text-maroon-dk">
+            <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-surface text-lg font-bold text-maroon-dk">
               {person.name ? person.name.charAt(0) : '?'}
             </div>
             <div>

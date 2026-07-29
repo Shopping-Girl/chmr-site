@@ -185,7 +185,7 @@ export function SiteHeader() {
                       href={item.href}
                       onClick={() => setOpen(false)}
                       className={cn(
-                        'block rounded-md px-2 py-2 font-bold uppercase tracking-wide text-[13.5px] hover:bg-cream-lt',
+                        'block rounded-md px-2 py-2 font-bold uppercase tracking-wide text-[13.5px] hover:bg-surface-lt',
                         isActive(item.href) && 'text-maroon'
                       )}
                     >
@@ -198,7 +198,7 @@ export function SiteHeader() {
                             key={child.href}
                             href={child.href}
                             onClick={() => setOpen(false)}
-                            className="rounded-md px-2 py-1.5 text-sm text-grey hover:bg-cream-lt hover:text-foreground"
+                            className="rounded-md px-2 py-1.5 text-sm text-grey hover:bg-surface-lt hover:text-foreground"
                           >
                             {child.label}
                           </Link>
@@ -217,7 +217,7 @@ export function SiteHeader() {
                 <Link
                   href="/search"
                   onClick={() => setOpen(false)}
-                  className="mt-1 rounded-md px-2 py-2 text-center text-sm text-grey hover:bg-cream-lt"
+                  className="mt-1 rounded-md px-2 py-2 text-center text-sm text-grey hover:bg-surface-lt"
                 >
                   Search the site
                 </Link>

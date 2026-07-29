@@ -97,11 +97,14 @@ type NavLink = { label: string; href: string };
 type NavItem = NavLink & { children?: NavLink[] };
 
 /**
- * Main navigation — the seven items in CHMR_website_brief.md §4. Portal lives
- * at /media-portal (not a subdomain, so it shares audience and search ranking).
+ * Main navigation. The brief (§4) lists seven items including "Listen"; that
+ * page was dropped at the station's request (July 2026) — the live stream is
+ * reachable from the header button and the fixed player bar on every page, so
+ * a nav item pointing at a page explaining how to listen was a step in the
+ * way. Portal lives at /media-portal (not a subdomain, so it shares audience
+ * and search ranking).
  */
 export const nav: NavItem[] = [
-  { label: 'Listen', href: '/listen' },
   { label: 'Shows', href: '/shows' },
   { label: 'Schedule', href: '/schedule' },
   { label: 'Open Door', href: '/open-door' },
@@ -134,7 +137,6 @@ export const nav: NavItem[] = [
 /** Footer columns — About, Listen, Get Involved, Support (brief §3). */
 export const footerNav = {
   listen: [
-    { label: 'Live stream', href: '/listen' },
     { label: 'Shows', href: '/shows' },
     { label: 'Schedule', href: '/schedule' },
     { label: 'Podcasts', href: '/listen/podcasts' },

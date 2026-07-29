@@ -53,7 +53,7 @@ export default async function ShowPage({ params }: { params: Promise<{ slug: str
         {show.airings.length > 0 && (
           <ul className="mt-5 flex flex-wrap gap-2">
             {show.airings.map((a, i) => (
-              <li key={`${a.day}-${a.start}-${i}`} className="rounded-[3px] border border-line bg-cream-lt px-3 py-1.5 font-mono text-sm">
+              <li key={`${a.day}-${a.start}-${i}`} className="rounded-[3px] border border-line bg-surface-lt px-3 py-1.5 font-mono text-sm">
                 {a.day} {a.start}–{a.end}
               </li>
             ))}

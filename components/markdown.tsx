@@ -1,5 +1,6 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { cn } from '@/lib/utils';
 
 /**
  * Renders the Markdown produced by tools/extract-pages.mjs.
@@ -8,9 +9,9 @@ import remarkGfm from 'remark-gfm';
  * dimensions, so they use a plain <img> with lazy loading rather than
  * next/image — width/height would have to be invented.
  */
-export function Markdown({ children }: { children: string }) {
+export function Markdown({ children, className }: { children: string; className?: string }) {
   return (
-    <div className="prose">
+    <div className={cn('prose', className)}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{

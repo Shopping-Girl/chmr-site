@@ -44,7 +44,7 @@ function DayColumn({ blocks, activeTypes }: { blocks: Block[]; activeTypes: Set<
             key={`${block.start}-${i}`}
             className={cn(
               'flex flex-col gap-2 rounded-sm px-3 py-3 sm:flex-row sm:items-center sm:gap-4',
-              block.open ? 'border border-dashed border-maroon/40 bg-cream-lt' : style?.bg
+              block.open ? 'border border-dashed border-maroon/40 bg-surface-lt' : style?.bg
             )}
           >
             <div className="w-full shrink-0 font-mono text-xs tabular-nums text-grey sm:w-40 sm:text-sm">

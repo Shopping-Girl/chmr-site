@@ -5,7 +5,6 @@ description: ""
 sourcePage: "/open-door.html"
 images:
   - "/uploads/4/0/4/1/40417335/open-door-banner_orig.png"
-  - "/uploads/4/0/4/1/40417335/pxl-20260710-113754230_orig.jpg"
   - "/uploads/4/0/4/1/40417335/photo-2026-07-20-09-30-59_orig.jpeg"
   - "/uploads/4/0/4/1/40417335/published/photo-2026-07-07-14-42-49.jpeg?1784810313"
 emails:
@@ -23,8 +22,6 @@ If you have questions about this reporting project, contact CHMR Station Manager
 If you have story tips and ideas, contact Rhea Rollmann ([chmrpd@gmail.com](mailto:chmrpd@gmail.com)) and CHMR’s LJI Reporter Katarina Gavrilyuk ([katarina.chmr@gmail.com](mailto:katarina.chmr@gmail.com))
 
 *CHMR relies on community support for the public service we provide! CHMR also encourages and supports community programming by and for our many diverse communities in this place, and provides free hands-on training for aspiring show hosts, broadcast journalists, radio programmers and podcasters. For information on donations or sponsoring a program; or on training, producing and hosting radio programs or podcasts, contact Rhea Rollmann at [chmrpd@gmail.com](mailto:chmrpd@gmail.com) *
-
-![](/uploads/4/0/4/1/40417335/pxl-20260710-113754230_orig.jpg)
 
 **St. John’s holds first ballroom event for the BIPOC community (NL)**
 

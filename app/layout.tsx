@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { StreamProvider } from '@/components/stream-provider';
+import { SiteNotice } from '@/components/site-notice';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { StreamPlayer } from '@/components/stream-player';
@@ -38,6 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           >
             Skip to content
           </a>
+          <SiteNotice />
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter />

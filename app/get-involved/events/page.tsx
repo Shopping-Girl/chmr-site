@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { UnderConstruction } from '@/components/under-construction';
 import { externalLinks, station } from '@/lib/config';
 
 export const metadata: Metadata = {
@@ -21,6 +22,22 @@ export default function SubmitEventPage() {
         Two ways to share your community event or announcement with our audience — pick whichever
         fits.
       </p>
+
+      <div className="mt-8">
+        <UnderConstruction>
+          <p>
+            This page is being rebuilt, and event submissions may not be picked up straight away.
+            If yours is time-sensitive, email{' '}
+            <a
+              href={`mailto:${station.roles.stationManager.email}`}
+              className="font-bold text-maroon underline underline-offset-4"
+            >
+              {station.roles.stationManager.email}
+            </a>{' '}
+            directly.
+          </p>
+        </UnderConstruction>
+      </div>
 
       <div className="callout mt-8">
         <h2 className="card-title">Add it to the community calendar</h2>

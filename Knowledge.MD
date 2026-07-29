@@ -308,6 +308,7 @@ station rather than from a developer:
 | Analytics | A new GA4 property ID — the cookie banner (`components/cookie-banner.tsx`) is ready to gate it |
 | Tockify events embed | Already embedded at `/events`; confirm the calendar ID is still current |
 | Favicon / app icons | The wordmark (`public/chmr-logo.png`) is 5:1 and unusable as a square icon — needs a square mark from the station |
+| `/listen/podcasts` | Now an orphan: `/listen` was deleted, so this stub is reachable only from the footer. Either give it a real feed or fold it into `/shows` |
 | **~40 show descriptions/types/artwork** | Copy and category (`Show.type`) from each host — schedule colour-coding and show pages both depend on it |
 | CMS | Decision pending. Recommended: **Payload** for capability (needs Postgres + S3-compatible storage), or **Keystatic** for zero-infrastructure. **Avoid Decap CMS** — unpatched security issues; Sveltia CMS is its maintained successor. |
 

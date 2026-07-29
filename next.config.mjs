@@ -51,10 +51,13 @@ const nextConfig = {
       '/donate.html': '/support/donate',
       '/advertising.html': '/support/sponsor',
 
-      // Listen / schedule.
-      '/listen-live.html': '/listen',
-      '/player.html': '/listen',
-      '/player1.html': '/listen',
+      // Listen / schedule. The /listen page was deleted at the station's
+      // request — the stream lives in the header button and the player bar on
+      // every page, so these land on the homepage, where the on-air block is.
+      '/listen-live.html': '/',
+      '/player.html': '/',
+      '/player1.html': '/',
+      '/listen': '/',
       '/full-schedule.html': '/schedule',
       '/full-schedule1.html': '/schedule',
       '/mixed-bag.html': '/schedule', // Mixed Bag is unclaimed time, not a programme.

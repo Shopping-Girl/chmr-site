@@ -176,7 +176,7 @@ function TierCard({ tier }: { tier: Tier }) {
       </ul>
 
       {tier.note && (
-        <p className="mt-4 rounded-r-[3px] border-l-[2.5px] border-maroon bg-cream-lt px-3.5 py-3 text-[12.5px] leading-[1.45] text-grey">
+        <p className="mt-4 rounded-r-[3px] border-l-[2.5px] border-maroon bg-surface-lt px-3.5 py-3 text-[12.5px] leading-[1.45] text-grey">
           {tier.note}
         </p>
       )}
@@ -212,7 +212,7 @@ export default function MembershipPage() {
         </p>
       </div>
 
-      <section className="mt-10 bg-cream-lt py-12 md:py-14">
+      <section className="mt-10 bg-surface-lt py-12 md:py-14">
         <div className="mx-auto max-w-6xl px-4">
           <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {TIERS.map((tier) => (

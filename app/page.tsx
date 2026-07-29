@@ -41,7 +41,7 @@ export default async function HomePage() {
       </h1>
 
       {/* Band 1 — on air now + up next */}
-      <section className="bg-cream">
+      <section className="bg-surface">
         <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
           <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
             {/* On air now */}
@@ -144,7 +144,7 @@ export default async function HomePage() {
 
       {/* News band — off by default (settings.newsBandEnabled) */}
       {settings.newsBandEnabled && (
-        <section className="border-b border-line bg-cream-lt">
+        <section className="border-b border-line bg-surface-lt">
           <div className="mx-auto max-w-6xl px-4 py-10">
             <p className="section-label">News</p>
             <p className="mt-3 text-grey">The newsroom&apos;s latest stories will appear here.</p>
@@ -190,10 +190,10 @@ export default async function HomePage() {
       </section>
 
       {/* Band 3 — Open Door flagship */}
-      <section className="border-y border-line bg-cream-lt">
+      <section className="border-y border-line bg-surface-lt">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-[1fr_1.2fr]">
           <div className="flex aspect-[4/3] flex-col justify-center rounded-[4px] bg-gradient-to-br from-[#2E5266] to-[#12303d] p-10 text-white">
-            <p className="eyebrow text-cream">Local Journalism Initiative</p>
+            <p className="eyebrow text-surface">Local Journalism Initiative</p>
             <p className="mt-3 text-4xl font-extrabold tracking-tight">Open Door</p>
             <div className="mt-4 h-[2px] w-14 bg-maroon-lt" aria-hidden />
             <p className="mt-4 italic text-white/85">where everyone finds a place</p>
@@ -219,7 +219,7 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-2">
           <div>
             <p className="section-label">From the Media Portal</p>
-            <div className="mt-5 rounded-[4px] border border-line bg-cream-lt p-8">
+            <div className="mt-5 rounded-[4px] border border-line bg-surface-lt p-8">
               <span className="tag">Coming later</span>
               <h3 className="card-title mt-3">Contributor stories are on their way</h3>
               <p className="mt-2 text-sm text-grey">
@@ -253,7 +253,7 @@ export default async function HomePage() {
       </section>
 
       {/* Band 5 — social */}
-      <section className="border-t border-line bg-cream-lt">
+      <section className="border-t border-line bg-surface-lt">
         <div className="mx-auto max-w-6xl px-4 py-12">
           <p className="section-label">Follow CHMR</p>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
