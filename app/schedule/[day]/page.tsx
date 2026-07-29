@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { ScheduleGrid } from '@/components/schedule-grid';
 import { RecruitmentBanner } from '@/components/recruitment-banner';
-import { getScheduleWithLinks, scheduleOpenStats } from '@/lib/content';
+import { getScheduleWithLinks } from '@/lib/content';
 import { station } from '@/lib/config';
 
 export const dynamicParams = false;
@@ -44,7 +44,6 @@ export default async function ScheduleDayPage({ params }: { params: Promise<{ da
   if (!resolved) notFound();
 
   const { schedule, day } = resolved;
-  const { openHours, totalHours } = scheduleOpenStats({ [day]: schedule.byDay[day] ?? [] });
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
@@ -59,7 +58,7 @@ export default async function ScheduleDayPage({ params }: { params: Promise<{ da
         </p>
       </header>
 
-      <RecruitmentBanner openHours={openHours} totalHours={totalHours} />
+      <RecruitmentBanner />
 
       <ScheduleGrid days={schedule.days} byDay={schedule.byDay} defaultDay={day} activeTypes={new Set()} />
     </div>

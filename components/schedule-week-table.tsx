@@ -14,23 +14,28 @@ export function ScheduleWeekTable({
   days,
   rows,
   activeTypes,
+  current,
 }: {
   days: string[];
   rows: WeekGridRow[];
   activeTypes: Set<ShowType>;
+  current: { day: string; startMinutes: number } | null;
 }) {
   return (
     <div className="scroll-x rounded-[4px] border border-line">
-      <table className="w-full min-w-[900px] border-collapse text-sm">
+      <table className="w-full min-w-[900px] table-fixed border-collapse text-sm">
         <thead>
           <tr>
-            <th className="w-20 bg-maroon px-3 py-3 text-left text-xs font-bold tracking-wide text-white uppercase">
+            <th className="w-20 border-r border-white/20 bg-maroon px-3 py-3 text-left text-xs font-bold tracking-wide text-white uppercase">
               Time
             </th>
-            {days.map((day) => (
+            {days.map((day, i) => (
               <th
                 key={day}
-                className="bg-maroon px-3 py-3 text-left text-xs font-bold tracking-wide text-white uppercase"
+                className={cn(
+                  'bg-maroon px-3 py-3 text-left text-xs font-bold tracking-wide text-white uppercase',
+                  i < days.length - 1 && 'border-r border-white/20'
+                )}
               >
                 {day.slice(0, 3)}
               </th>
@@ -40,18 +45,21 @@ export function ScheduleWeekTable({
         <tbody>
           {rows.map((row) => (
             <tr key={row.startMinutes} className="border-t border-line">
-              <td className="whitespace-nowrap px-3 py-2 align-top font-mono text-xs text-grey">
+              <td className="whitespace-nowrap border-r border-line px-3 py-2 align-top font-mono text-xs text-grey">
                 {displayTime(row.time)}
               </td>
               {row.cells.map((cell, i) => {
+                const lastCol = i === days.length - 1;
+
                 if (cell.kind === 'covered') return null;
                 if (cell.kind === 'empty') {
-                  return <td key={i} className="px-3 py-2" />;
+                  return <td key={i} className={cn('px-3 py-2', !lastCol && 'border-r border-line')} />;
                 }
 
                 const { block, rowSpan } = cell;
                 const style = scheduleTypeStyle(block.type);
                 const dimmed = activeTypes.size > 0 && block.type && !activeTypes.has(block.type) && !block.open;
+                const isLive = current && days[i] === current.day && block.startMinutes === current.startMinutes;
 
                 return (
                   <td
@@ -59,10 +67,17 @@ export function ScheduleWeekTable({
                     rowSpan={rowSpan}
                     className={cn(
                       'px-3 py-2 align-top',
-                      block.open ? 'border border-dashed border-maroon/40 bg-cream-lt' : style?.bg,
+                      block.open ? 'border border-dashed border-maroon/40 bg-cream-lt' : cn(style?.bg, !lastCol && 'border-r border-line'),
+                      isLive && 'relative outline outline-2 -outline-offset-2 outline-live',
                       dimmed && 'opacity-30'
                     )}
                   >
+                    {isLive && (
+                      <span className="mb-1 flex items-center gap-1 text-[10px] font-extrabold tracking-wide text-live uppercase">
+                        <span className="size-1.5 rounded-full bg-live" aria-hidden />
+                        On air
+                      </span>
+                    )}
                     {block.open ? (
                       <>
                         <Link

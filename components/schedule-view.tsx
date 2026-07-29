@@ -56,11 +56,13 @@ export function ScheduleView({
   byDay,
   weekRows,
   defaultDay,
+  current,
 }: {
   days: string[];
   byDay: Record<string, LiveBlock[]>;
   weekRows: WeekGridRow[];
   defaultDay: string;
+  current: { day: string; startMinutes: number } | null;
 }) {
   const [activeTypes, setActiveTypes] = useState<Set<ShowType>>(new Set());
   const [mode, setMode] = useState<'grid' | 'list'>('grid');
@@ -91,7 +93,7 @@ export function ScheduleView({
       </div>
 
       <div className={cn('hidden', gridVisible ? 'lg:block' : 'lg:hidden')}>
-        <ScheduleWeekTable days={days} rows={weekRows} activeTypes={activeTypes} />
+        <ScheduleWeekTable days={days} rows={weekRows} activeTypes={activeTypes} current={current} />
       </div>
 
       <div className={gridVisible ? 'lg:hidden' : 'lg:block'}>

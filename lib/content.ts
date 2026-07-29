@@ -190,7 +190,7 @@ function injectOpenDoor(blocks: LiveBlock[], airing: { start: string; end: strin
   const start = toMinutes(airing.start);
   const end = toMinutes(airing.end);
   const overlapping = blocks.filter((b) => b.startMinutes < end && b.endMinutes > start);
-  if (overlapping.some((b) => !b.open)) return blocks; // conflicts with a real show — sheet wins
+  if (overlapping.some((b) => !b.filler)) return blocks; // conflicts with a real show — sheet wins
 
   const kept = blocks.filter((b) => !overlapping.includes(b));
   for (const b of overlapping) {
@@ -223,10 +223,13 @@ function injectOpenDoor(blocks: LiveBlock[], airing: { start: string; end: strin
  * drifted apart, so a programme in the grid may have no page. Resolve where we can
  * and render plain text where we cannot.
  *
- * "Mixed Bag" is the station's confirmed name for unclaimed time (brief §8): every
- * such block is an *open slot*, not a programme, and is flagged `open` so the
- * schedule can render "Slot available — apply to host" instead of a blank or
- * automated-sounding cell.
+ * "Mixed Bag" is the station's confirmed name for unclaimed time (brief §8) — every
+ * such block is unclaimed, automated filler. Half of it is presented as a real
+ * recruitment opportunity ("Slot available — apply to host"); the other half as
+ * "Music Mix", an actual automated music block, alternating per day so every day
+ * shows both. Both are still `filler: true` underneath (unclaimed, no host), which
+ * matters for injectOpenDoor above — only `open` differs, since that's what
+ * controls whether a cell is presented as claimable.
  */
 export async function getScheduleWithLinks(): Promise<Schedule & { byDay: Record<string, LiveBlock[]> }> {
   const [schedule, shows] = await Promise.all([getSchedule(), getShows()]);
@@ -234,19 +237,26 @@ export async function getScheduleWithLinks(): Promise<Schedule & { byDay: Record
 
   const byDay: Record<string, LiveBlock[]> = {};
   for (const day of schedule.days) {
+    let fillerCount = 0;
     let blocks: LiveBlock[] = (schedule.byDay[day] ?? []).map((block) => {
       const slug = programmeSlug(block.programme);
       const show = byShowSlug.get(slug);
-      const open = isFiller(block.programme);
+      const filler = isFiller(block.programme);
+      const open = filler && fillerCount % 2 === 0;
+      if (filler) fillerCount++;
       return {
         ...block,
-        programme: open ? 'Slot available' : block.programme.split('\n')[0].trim(),
-        slug: !open && show ? slug : null,
-        href: !open && show ? `/shows/${slug}` : null,
-        filler: open,
+        programme: open ? 'Slot available' : filler ? 'Music Mix' : block.programme.split('\n')[0].trim(),
+        slug: !filler && show ? slug : null,
+        href: !filler && show ? `/shows/${slug}` : null,
+        filler,
         open,
-        type: show?.type ?? null,
-        caption: !open && show?.description ? truncate(show.description, 46) : null,
+        type: filler ? (open ? null : 'Music') : (show?.type ?? null),
+        caption: filler
+          ? (open ? null : 'Non-stop music, no host')
+          : show?.description
+            ? truncate(show.description, 46)
+            : null,
       };
     });
 
@@ -295,19 +305,6 @@ export async function getNowAndNext(count = 3, now: Date = new Date()) {
     .slice(0, count);
 
   return { current, upcoming };
-}
-
-/** Open vs. total broadcast hours across the week, for the recruitment banner. */
-export function scheduleOpenStats(byDay: Record<string, { durationMinutes: number; open: boolean }[]>) {
-  let openMinutes = 0;
-  let totalMinutes = 0;
-  for (const blocks of Object.values(byDay)) {
-    for (const block of blocks) {
-      totalMinutes += block.durationMinutes;
-      if (block.open) openMinutes += block.durationMinutes;
-    }
-  }
-  return { openHours: openMinutes / 60, totalHours: totalMinutes / 60 };
 }
 
 export type WeekGridCell =

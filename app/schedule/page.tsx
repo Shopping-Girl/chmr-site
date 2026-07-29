@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ScheduleView } from '@/components/schedule-view';
 import { RecruitmentBanner } from '@/components/recruitment-banner';
-import { buildWeekGrid, getScheduleWithLinks, scheduleOpenStats } from '@/lib/content';
+import { buildWeekGrid, getNowAndNext, getScheduleWithLinks } from '@/lib/content';
 import { stationToday } from '@/lib/time';
 
 export const metadata: Metadata = {
@@ -14,10 +14,9 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default async function SchedulePage() {
-  const schedule = await getScheduleWithLinks();
+  const [schedule, { current }] = await Promise.all([getScheduleWithLinks(), getNowAndNext(1)]);
   const today = stationToday();
   const defaultDay = schedule.days.includes(today) ? today : schedule.days[0];
-  const { openHours, totalHours } = scheduleOpenStats(schedule.byDay);
   const weekRows = buildWeekGrid(schedule.days, schedule.byDay);
 
   return (
@@ -30,9 +29,15 @@ export default async function SchedulePage() {
         </p>
       </header>
 
-      <RecruitmentBanner openHours={openHours} totalHours={totalHours} />
+      <RecruitmentBanner />
 
-      <ScheduleView days={schedule.days} byDay={schedule.byDay} weekRows={weekRows} defaultDay={defaultDay} />
+      <ScheduleView
+        days={schedule.days}
+        byDay={schedule.byDay}
+        weekRows={weekRows}
+        defaultDay={defaultDay}
+        current={current ? { day: current.day, startMinutes: current.startMinutes } : null}
+      />
     </div>
   );
 }
