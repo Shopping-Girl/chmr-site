@@ -20,7 +20,7 @@ const PATHS = [
     href: '/get-involved/volunteer',
     icon: Radio,
     title: 'Volunteer',
-    description: 'Production, the music library, outreach, events, reviews — on air is not the only way in.',
+    description: 'Production, the music library, reviews — on air is not the only way in.',
   },
   {
     href: '/get-involved/submit-music',

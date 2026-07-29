@@ -14,7 +14,8 @@
     ],
     "sourcePages": [
       "tuesday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "alder-radio",
@@ -65,7 +66,8 @@
     ],
     "sourcePages": [
       "sunday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "black-atlantic-music",
@@ -88,7 +90,8 @@
     "sourcePages": [
       "monday.html",
       "sunday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "blind-date",
@@ -105,7 +108,8 @@
     ],
     "sourcePages": [
       "monday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "blues-deluxe",
@@ -139,7 +143,8 @@
     ],
     "sourcePages": [
       "tuesday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "campus-connect",
@@ -173,7 +178,8 @@
     ],
     "sourcePages": [
       "thursday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "canqueer",
@@ -190,7 +196,8 @@
     ],
     "sourcePages": [
       "monday.html"
-    ]
+    ],
+    "type": "Spoken word"
   },
   {
     "slug": "caribbean-connections",
@@ -207,7 +214,8 @@
     ],
     "sourcePages": [
       "thursday.html"
-    ]
+    ],
+    "type": "Mixed"
   },
   {
     "slug": "carsick",
@@ -224,7 +232,8 @@
     ],
     "sourcePages": [
       "thursday.html"
-    ]
+    ],
+    "type": "Mixed"
   },
   {
     "slug": "celt-in-a-twist",
@@ -247,7 +256,8 @@
     ],
     "sourcePages": [
       "sunday.html"
-    ]
+    ],
+    "type": "Mixed"
   },
   {
     "slug": "celtic-wake-up",
@@ -264,7 +274,8 @@
     ],
     "sourcePages": [
       "monday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "classic-country-show",
@@ -286,7 +297,8 @@
     ],
     "sourcePages": [
       "friday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "classical-tones",
@@ -303,7 +315,8 @@
     ],
     "sourcePages": [
       "tuesday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "delay-and-distortion",
@@ -320,7 +333,8 @@
     ],
     "sourcePages": [
       "friday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "democracy-now",
@@ -367,7 +381,8 @@
       "wednesday.html",
       "thursday.html",
       "friday.html"
-    ]
+    ],
+    "type": "News"
   },
   {
     "slug": "east-coast-countdown",
@@ -384,7 +399,8 @@
     ],
     "sourcePages": [
       "sunday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "evening-sports-talk",
@@ -401,7 +417,8 @@
     ],
     "sourcePages": [
       "thursday.html"
-    ]
+    ],
+    "type": "Spoken word"
   },
   {
     "slug": "fair-dinkum",
@@ -418,7 +435,8 @@
     ],
     "sourcePages": [
       "wednesday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "grand-trine-presents-horo-stories",
@@ -441,7 +459,8 @@
     "sourcePages": [
       "tuesday.html",
       "thursday.html"
-    ]
+    ],
+    "type": "Spoken word"
   },
   {
     "slug": "international-cafe",
@@ -458,7 +477,8 @@
     ],
     "sourcePages": [
       "saturday.html"
-    ]
+    ],
+    "type": "Mixed"
   },
   {
     "slug": "jazz-links",
@@ -481,7 +501,8 @@
     "sourcePages": [
       "tuesday.html",
       "sunday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "jazz-pizzazz",
@@ -504,7 +525,8 @@
     "sourcePages": [
       "tuesday.html",
       "sunday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "jiggs-dinner",
@@ -521,7 +543,8 @@
     ],
     "sourcePages": [
       "sunday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "k-bopping-with-adam",
@@ -538,7 +561,8 @@
     ],
     "sourcePages": [
       "friday.html"
-    ]
+    ],
+    "type": "Mixed"
   },
   {
     "slug": "mannlicher-carcano-radio-hour",
@@ -555,7 +579,8 @@
     ],
     "sourcePages": [
       "saturday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "mid-day-report",
@@ -578,7 +603,8 @@
     "sourcePages": [
       "tuesday.html",
       "wednesday.html"
-    ]
+    ],
+    "type": "News"
   },
   {
     "slug": "mixed-bag",
@@ -755,7 +781,8 @@
     ],
     "sourcePages": [
       "monday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "muse-news",
@@ -789,7 +816,8 @@
     ],
     "sourcePages": [
       "wednesday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "newfound-records",
@@ -827,7 +855,8 @@
     "sourcePages": [
       "wednesday.html",
       "saturday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "points-de-vue",
@@ -844,7 +873,8 @@
     ],
     "sourcePages": [
       "tuesday.html"
-    ]
+    ],
+    "type": "Spoken word"
   },
   {
     "slug": "radio-goethe",
@@ -861,7 +891,8 @@
     ],
     "sourcePages": [
       "saturday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "ring-rust",
@@ -888,7 +919,8 @@
     ],
     "sourcePages": [
       "friday.html"
-    ]
+    ],
+    "type": "Mixed"
   },
   {
     "slug": "roots-branches-and-beyond",
@@ -922,7 +954,8 @@
     ],
     "sourcePages": [
       "wednesday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "some-stutter-luh",
@@ -939,7 +972,8 @@
     ],
     "sourcePages": [
       "friday.html"
-    ]
+    ],
+    "type": "Spoken word"
   },
   {
     "slug": "sounds-from-the-harvey-rd-escarpment",
@@ -956,7 +990,8 @@
     ],
     "sourcePages": [
       "tuesday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "sports-on-the-rock",
@@ -973,7 +1008,8 @@
     ],
     "sourcePages": [
       "wednesday.html"
-    ]
+    ],
+    "type": "Spoken word"
   },
   {
     "slug": "spot-on",
@@ -1019,7 +1055,8 @@
     "sourcePages": [
       "monday.html",
       "saturday.html"
-    ]
+    ],
+    "type": "News"
   },
   {
     "slug": "the-literary-fairy",
@@ -1036,7 +1073,8 @@
     ],
     "sourcePages": [
       "thursday.html"
-    ]
+    ],
+    "type": "Spoken word"
   },
   {
     "slug": "the-putumayo-world-music-hour",
@@ -1053,7 +1091,8 @@
     ],
     "sourcePages": [
       "saturday.html"
-    ]
+    ],
+    "type": "Music"
   },
   {
     "slug": "the-write-project",
@@ -1070,7 +1109,8 @@
     ],
     "sourcePages": [
       "monday.html"
-    ]
+    ],
+    "type": "Spoken word"
   },
   {
     "slug": "this-way-out",
@@ -1110,7 +1150,8 @@
     ],
     "sourcePages": [
       "friday.html"
-    ]
+    ],
+    "type": "Mixed"
   },
   {
     "slug": "weekday-prepper-club",
@@ -1127,7 +1168,8 @@
     ],
     "sourcePages": [
       "wednesday.html"
-    ]
+    ],
+    "type": "Mixed"
   },
   {
     "slug": "wings",
@@ -1161,7 +1203,8 @@
     "sourcePages": [
       "monday.html",
       "saturday.html"
-    ]
+    ],
+    "type": "News"
   },
   {
     "slug": "world-beat-radio",
@@ -1206,7 +1249,8 @@
     "sourcePages": [
       "monday.html",
       "thursday.html"
-    ]
+    ],
+    "type": "Mixed"
   },
   {
     "slug": "we-are-from-ukraine",
@@ -1223,6 +1267,7 @@
     ],
     "sourcePages": [
       "monday.html"
-    ]
+    ],
+    "type": "Mixed"
   }
 ]

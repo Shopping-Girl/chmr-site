@@ -242,7 +242,11 @@ export async function getScheduleWithLinks(): Promise<Schedule & { byDay: Record
       const slug = programmeSlug(block.programme);
       const show = byShowSlug.get(slug);
       const filler = isFiller(block.programme);
-      const open = filler && fillerCount % 2 === 0;
+      // First filler block of the day is "Music Mix" (an actual automated
+      // block), not a recruitment slot — otherwise the long morning block
+      // that opens nearly every day dominates the grid as one giant "apply
+      // to host" cell. Later filler blocks alternate back to open.
+      const open = filler && fillerCount % 2 === 1;
       if (filler) fillerCount++;
       return {
         ...block,
@@ -253,7 +257,7 @@ export async function getScheduleWithLinks(): Promise<Schedule & { byDay: Record
         open,
         type: filler ? (open ? null : 'Music') : (show?.type ?? null),
         caption: filler
-          ? (open ? null : 'Non-stop music, no host')
+          ? (open ? null : 'Non-stop music')
           : show?.description
             ? truncate(show.description, 46)
             : null,

@@ -4,15 +4,13 @@ import { station } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Volunteer',
-  description: 'Seven ways to volunteer at CHMR-FM beyond hosting your own show.',
+  description: 'Ways to volunteer at CHMR-FM beyond hosting your own show.',
 };
 
 const WAYS = [
   { title: 'Content production', body: 'Produce ads, recorded segments, and conduct interviews or news reading.' },
   { title: 'On-air programming', body: 'Become a show host and curate your own broadcast.' },
   { title: 'Music library support', body: 'Work alongside the Music Director to keep the collection organized.' },
-  { title: 'Outreach & promotion', body: 'Join the Street Team to help market the station and its programs.' },
-  { title: 'Event support', body: 'Help manage station events, or assist with the Annual Sustainer Drive.' },
   { title: 'Music critiques', body: 'Get early access to new music and write reviews.' },
   { title: 'Start a podcast', body: 'Bring your own audio concept to life.' },
 ];
