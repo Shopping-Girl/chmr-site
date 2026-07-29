@@ -4,11 +4,6 @@ slug: "privacy"
 description: "How CHMR-FM collects, uses and protects your personal information."
 ---
 
-> **Draft — pending review by the station and a lawyer.** This policy is written against
-> Canada's *Personal Information Protection and Electronic Documents Act* (PIPEDA) and is meant
-> to be accurate now, but it has not yet been signed off by CHMR's board or reviewed by legal
-> counsel. Do not treat it as final. See `CHMR_website_brief.md` §13.
-
 ## Who this is
 
 CHMR-FM 93.5 ("CHMR", "we", "us") is a campus and community radio station at Memorial University

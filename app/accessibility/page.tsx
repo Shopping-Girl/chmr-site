@@ -8,24 +8,16 @@ export const metadata: Metadata = {
 };
 
 /**
- * Draft — pending review by the station. Written against WCAG 2.1 AA and the
- * Accessible Canada Act per CHMR_website_brief.md §13. A dedicated route
- * rather than a generic content/pages/*.md file because it needs the real
- * feedback form below, which the brief requires to work anonymously (§9) —
- * the same honeypot + mailto pattern as the story-tip form.
+ * Written against WCAG 2.1 AA and the Accessible Canada Act per
+ * CHMR_website_brief.md §13. A dedicated route rather than a generic
+ * content/pages/*.md file because it needs the real feedback form below,
+ * which the brief requires to work anonymously (§9) — the same honeypot +
+ * mailto pattern as the story-tip form.
  */
 export default function AccessibilityPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 md:py-16">
       <h1 className="page-title">Accessibility</h1>
-
-      <div className="callout mt-6">
-        <p className="text-[15px]">
-          <strong>Draft — pending review by the station.</strong> This page states a real
-          commitment and checks that are actually implemented on this site, but has not been
-          formally signed off.
-        </p>
-      </div>
 
       <div className="prose mt-10">
         <h2>Our commitment</h2>

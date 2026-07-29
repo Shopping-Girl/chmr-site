@@ -4,8 +4,6 @@ slug: "terms"
 description: "Terms for using chmr.ca, submitting music, and contributing to the Media Portal."
 ---
 
-> **Draft — pending review by the station and a lawyer.** See `CHMR_website_brief.md` §13.
-
 ## Using this site
 
 By using chmr.ca you agree to these terms. Don't use the site to break the law, harass anyone, or

@@ -4,8 +4,6 @@ slug: "cookies"
 description: "What cookies chmr.ca sets, and how to control them."
 ---
 
-> **Draft — pending review by the station.** See `CHMR_website_brief.md` §13.
-
 ## Our rule
 
 No cookie that isn't strictly necessary is set before you make a choice in the banner shown on
@@ -15,7 +13,6 @@ your first visit. Accepting and declining are equally easy — the two buttons a
 
 | Cookie / storage | Purpose | Type | Set when |
 |---|---|---|---|
-| Theme preference | Remembers light/dark display setting | Strictly necessary | Immediately — it's a display setting, not tracking |
 | Cookie choice itself | Remembers you've made a choice, so we don't ask again | Strictly necessary | When you choose |
 | Analytics | Anonymous visitor counts, to understand what people read | Non-essential | Only after you accept |
 

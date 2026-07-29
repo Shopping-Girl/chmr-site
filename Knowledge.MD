@@ -41,12 +41,12 @@ what the station's own (still mostly unfilled) content workbook confirms:
 | Gap | Where it shows | Needs |
 |---|---|---|
 | Stream URL / now-playing metadata | Player bar, on-air block | Stream provider (§7 below, unchanged) |
-| Payment processor | `/support/donate` falls back to a pre-filled email instead of checkout | Station manager decision |
-| Membership tiers & prices | `/support` states the gap instead of inventing tiers | Station manager |
+| Payment processor | `/support/donate` and `/support`'s "Join now" fall back to a pre-filled email instead of checkout | Station manager decision |
+| Programmer sponsorship commission rate | `/support` prints 40%; the archive (`advertising.md`) confirms a commission exists but states no rate | Station manager sign-off |
 | Sponsorship rates | `/support/sponsor` links the stale 2020 PDF, doesn't invent new numbers | Station manager |
 | Show `type`, most descriptions/artwork | Schedule cells render uncoloured; show pages ask hosts directly | ~47 hosts |
 | Team photos/bios, Music Director's name, Board membership | `/about/team` | Station manager |
-| Legal pages | Drafted against PIPEDA/CASL/ACA per the brief, marked DRAFT | Lawyer + board review |
+| Legal pages | Drafted against PIPEDA/CASL/ACA per the brief. The on-page "Draft — pending review" banners were removed at the station's request (July 2026); the review itself has **not** happened | Lawyer + board review |
 | `/media-portal`, `/support/shop`, podcast feeds, `/members` | Stub "coming later" pages | Phase 4/5 — CMS, storage, editor |
 
 One correction worth flagging: the brief's own content workbook lists role emails as
@@ -307,6 +307,7 @@ station rather than from a developer:
 | Donation | Real checkout. `/support/donate` now captures amount/frequency and emails the station instead of one dead sentence, but still needs a payment processor — see `lib/config.ts#donationLink` |
 | Analytics | A new GA4 property ID — the cookie banner (`components/cookie-banner.tsx`) is ready to gate it |
 | Tockify events embed | Already embedded at `/events`; confirm the calendar ID is still current |
+| Favicon / app icons | The wordmark (`public/chmr-logo.png`) is 5:1 and unusable as a square icon — needs a square mark from the station |
 | **~40 show descriptions/types/artwork** | Copy and category (`Show.type`) from each host — schedule colour-coding and show pages both depend on it |
 | CMS | Decision pending. Recommended: **Payload** for capability (needs Postgres + S3-compatible storage), or **Keystatic** for zero-infrastructure. **Avoid Decap CMS** — unpatched security issues; Sveltia CMS is its maintained successor. |
 

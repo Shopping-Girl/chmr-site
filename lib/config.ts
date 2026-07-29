@@ -84,6 +84,15 @@ export const settings = {
  */
 export const donationLink: string | null = null;
 
+/**
+ * Checkout link for a paid membership (/support). Same story as
+ * `donationLink` above — no processor is chosen yet, so this stays null and
+ * the "Join now" button falls back to a pre-filled email to the station
+ * manager instead of a dead button. Set it to a real checkout URL to switch
+ * the direct sign-up on with no code change.
+ */
+export const membershipLink: string | null = null;
+
 type NavLink = { label: string; href: string };
 type NavItem = NavLink & { children?: NavLink[] };
 
