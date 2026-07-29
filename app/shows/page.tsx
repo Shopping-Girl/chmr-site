@@ -25,8 +25,7 @@ export default async function ShowsPage() {
       <header className="mb-10">
         <h1 className="page-title">Shows</h1>
         <p className="lead mt-4">
-          {onAir.length} programmes currently on air, hosted by volunteers from Memorial
-          University and the wider St. John&apos;s community.
+          Hosted by volunteers from Memorial University and the wider St. John&apos;s community.
         </p>
       </header>
 
