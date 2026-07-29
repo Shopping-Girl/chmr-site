@@ -125,23 +125,23 @@ export const nav: NavItem[] = [
 /** Footer columns — About, Listen, Get Involved, Support (brief §3). */
 export const footerNav = {
   listen: [
-    { label: 'How to listen', href: '/listen' },
+    { label: 'Live stream', href: '/listen' },
     { label: 'Shows', href: '/shows' },
-    { label: "This week's schedule", href: '/schedule' },
-    { label: 'Open Door', href: '/open-door' },
+    { label: 'Schedule', href: '/schedule' },
+    { label: 'Podcasts', href: '/listen/podcasts' },
   ],
   getInvolved: [
-    { label: 'Host a show', href: '/get-involved/host-a-show' },
+    { label: 'Become a programmer', href: '/get-involved/host-a-show' },
     { label: 'Volunteer', href: '/get-involved/volunteer' },
+    { label: 'Write for the portal', href: '/media-portal' },
     { label: 'Submit your music', href: '/get-involved/submit-music' },
     { label: 'Book a studio', href: '/get-involved/book-a-studio' },
-    { label: 'Events', href: '/events' },
   ],
   support: [
-    { label: 'Become a member', href: '/support' },
+    { label: 'Membership', href: '/support' },
     { label: 'Donate', href: '/support/donate' },
-    { label: 'Sponsor us', href: '/support/sponsor' },
-    { label: 'Supporters', href: '/support/supporters' },
+    { label: 'Sponsorship', href: '/support/sponsor' },
+    { label: 'Merch', href: '/support/shop' },
   ],
   legal: [
     { label: 'Privacy', href: '/privacy' },

@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import { ScheduleGrid } from '@/components/schedule-grid';
+import { ScheduleView } from '@/components/schedule-view';
 import { RecruitmentBanner } from '@/components/recruitment-banner';
-import { getScheduleWithLinks, scheduleOpenStats } from '@/lib/content';
-import { scheduleSourceNote } from '@/lib/config';
+import { buildWeekGrid, getScheduleWithLinks, scheduleOpenStats } from '@/lib/content';
 import { stationToday } from '@/lib/time';
 
 export const metadata: Metadata = {
-  title: 'Program Schedule',
+  title: 'Schedule',
   description: "The full weekly broadcast schedule for CHMR-FM 93.5, St. John's, Newfoundland.",
 };
 
@@ -19,17 +18,21 @@ export default async function SchedulePage() {
   const today = stationToday();
   const defaultDay = schedule.days.includes(today) ? today : schedule.days[0];
   const { openHours, totalHours } = scheduleOpenStats(schedule.byDay);
+  const weekRows = buildWeekGrid(schedule.days, schedule.byDay);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
       <header className="mb-8">
-        <h1 className="page-title">Program Schedule</h1>
-        <p className="lead mt-4">What&apos;s on, all week. {scheduleSourceNote}</p>
+        <h1 className="page-title">Schedule</h1>
+        <p className="lead mt-4">
+          All times Newfoundland time. Anything marked available is a slot nobody has claimed, and
+          it could be yours.
+        </p>
       </header>
 
       <RecruitmentBanner openHours={openHours} totalHours={totalHours} />
 
-      <ScheduleGrid days={schedule.days} byDay={schedule.byDay} defaultDay={defaultDay} />
+      <ScheduleView days={schedule.days} byDay={schedule.byDay} weekRows={weekRows} defaultDay={defaultDay} />
     </div>
   );
 }

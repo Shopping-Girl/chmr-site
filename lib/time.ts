@@ -15,6 +15,22 @@ export function stationToday(now: Date = new Date()): string {
   return DAY_FORMATTER.format(now);
 }
 
+const MINUTE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+  timeZone: STATION_TIMEZONE,
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+});
+
+/** Minutes since midnight in the station's own timezone, e.g. 17:30 -> 1050. */
+export function stationMinutesSinceMidnight(now: Date = new Date()): number {
+  const parts = MINUTE_FORMATTER.formatToParts(now);
+  let hour = Number(parts.find((p) => p.type === 'hour')?.value ?? 0);
+  const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? 0);
+  if (hour === 24) hour = 0; // some ICU implementations format midnight as "24:00"
+  return hour * 60 + minute;
+}
+
 /** "13:30" -> "1:30 PM" */
 export function displayTime(hhmm: string): string {
   const [h, m] = hhmm.split(':').map(Number);

@@ -16,11 +16,45 @@ import { nav, station, streamUrl, streamIsSecure } from '@/lib/config';
 import { useStream } from '@/components/stream-provider';
 import { cn } from '@/lib/utils';
 
+/** Play/pause icon that reflects the shared stream state. */
+function PlayIcon({ className }: { className?: string }) {
+  const { state } = useStream();
+  if (state === 'loading') return <Loader2 className={cn(className, 'animate-spin')} />;
+  if (state === 'playing') return <Pause className={cn(className, 'fill-current')} />;
+  return <Play className={cn(className, 'fill-current')} />;
+}
+
+/** Full "Listen Live" button for the desktop header — a primary button, not
+ * the alarm-red live accent (that's reserved for the live dot/label only). */
+function ListenLiveButton() {
+  const { state, toggle } = useStream();
+
+  if (!streamIsSecure) {
+    return (
+      <Button asChild size="sm">
+        <a href={streamUrl} target="_blank" rel="noreferrer">
+          <Play className="size-3.5 fill-current" /> Listen Live
+        </a>
+      </Button>
+    );
+  }
+
+  return (
+    <Button
+      size="sm"
+      onClick={toggle}
+      aria-label={state === 'playing' ? 'Pause live stream' : 'Play live stream'}
+    >
+      <PlayIcon className="size-3.5" /> Listen Live
+    </Button>
+  );
+}
+
 /** Compact play control for the collapsed (mobile/tablet) header — "one tap
  * without opening the menu" (CHMR_website_brief.md §14 Mobile). Shares the
  * StreamProvider context with the fixed bottom bar, so pressing it here and
  * pressing play down there are the same button. */
-function LiveButton() {
+function MobileLiveButton() {
   const { state, toggle } = useStream();
 
   if (!streamIsSecure) {
@@ -60,19 +94,20 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 h-[76px] border-b border-line bg-white">
-      <div className="mx-auto flex h-full max-w-6xl items-center gap-7 px-4">
+      <div className="mx-auto flex h-full max-w-6xl items-center gap-3 px-4 2xl:gap-6">
         {/* Real wordmark (chmr_logo.png, 498×99) is not yet in this repo — see
             Knowledge.MD "what is still unfinished". Text lockup stands in
             until the asset is supplied, same clear-space and link-home rule. */}
-        <Link href="/" className="flex shrink-0 items-center gap-2">
-          <span className="flex size-9 items-center justify-center rounded-full bg-maroon text-sm font-extrabold text-white">
-            C
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          <span className="flex size-11 flex-col items-center justify-center rounded-full bg-maroon leading-none text-white">
+            <span className="text-[11px] font-extrabold">{station.frequency}</span>
+            <span className="text-[7px] font-bold tracking-wide">FM</span>
           </span>
           <span className="flex flex-col leading-none">
-            <span className="text-lg font-extrabold tracking-tight text-ink">
-              {station.name} <span className="text-maroon">{station.frequency}</span>
+            <span className="text-xl font-extrabold tracking-tight text-ink">CHMR</span>
+            <span className="mt-0.5 hidden text-[10px] font-bold tracking-wide text-grey uppercase sm:block">
+              {station.tagline}
             </span>
-            <span className="hidden text-[11px] text-grey sm:block">{station.tagline}</span>
           </span>
         </Link>
 
@@ -83,7 +118,7 @@ export function SiteHeader() {
                 <DropdownMenuTrigger asChild>
                   <button
                     className={cn(
-                      'rounded-sm px-3 py-2 text-[13.5px] font-bold tracking-[.06em] uppercase text-ink hover:text-maroon',
+                      'rounded-sm px-2 py-2 text-[13px] font-bold tracking-[.04em] uppercase text-ink hover:text-maroon 2xl:px-3 2xl:text-[13.5px] 2xl:tracking-[.06em]',
                       isActive(item.href) && 'text-maroon'
                     )}
                   >
@@ -103,7 +138,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'rounded-sm px-3 py-2 text-[13.5px] font-bold tracking-[.06em] uppercase text-ink hover:text-maroon',
+                  'rounded-sm px-2 py-2 text-[13px] font-bold tracking-[.04em] uppercase text-ink hover:text-maroon 2xl:px-3 2xl:text-[13.5px] 2xl:tracking-[.06em]',
                   isActive(item.href) && 'text-maroon'
                 )}
               >
@@ -113,8 +148,8 @@ export function SiteHeader() {
           )}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
-          <Button asChild variant="ghost" size="icon" className="hidden sm:inline-flex" aria-label="Search">
+        <div className="ml-auto flex items-center gap-1 2xl:gap-2">
+          <Button asChild variant="ghost" size="icon-sm" className="hidden sm:inline-flex" aria-label="Search">
             <Link href="/search">
               <Search className="size-[18px] opacity-60" />
             </Link>
@@ -125,11 +160,11 @@ export function SiteHeader() {
           </Button>
 
           <div className="hidden lg:inline-flex">
-            <LiveButton />
+            <ListenLiveButton />
           </div>
 
           <div className="lg:hidden">
-            <LiveButton />
+            <MobileLiveButton />
           </div>
 
           <Sheet open={open} onOpenChange={setOpen}>

@@ -61,7 +61,7 @@ export default async function ScheduleDayPage({ params }: { params: Promise<{ da
 
       <RecruitmentBanner openHours={openHours} totalHours={totalHours} />
 
-      <ScheduleGrid days={schedule.days} byDay={schedule.byDay} defaultDay={day} />
+      <ScheduleGrid days={schedule.days} byDay={schedule.byDay} defaultDay={day} activeTypes={new Set()} />
     </div>
   );
 }

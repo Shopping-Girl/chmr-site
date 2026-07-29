@@ -1,6 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import matter from 'gray-matter';
+import { stationMinutesSinceMidnight, stationToday } from './time';
 
 const CONTENT = join(process.cwd(), 'content');
 
@@ -140,6 +141,83 @@ export function programmeSlug(name: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+export type LiveBlock = ScheduleBlock & {
+  slug: string | null;
+  href: string | null;
+  filler: boolean;
+  open: boolean;
+  type: ShowType | null;
+  caption: string | null;
+};
+
+function truncate(text: string, max: number): string {
+  const clean = text.trim();
+  return clean.length > max ? `${clean.slice(0, max).trimEnd()}…` : clean;
+}
+
+function minutesToHHMM(min: number): string {
+  const h = Math.floor(min / 60) % 24;
+  const m = ((min % 60) + 60) % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+function toMinutes(hhmm: string): number {
+  const [h, m] = hhmm.split(':').map(Number);
+  return h * 60 + m;
+}
+
+/**
+ * Open Door's real airtimes, taken verbatim from content/pages/open-door.md
+ * ("Tuesdays at 5pm and Sundays at 9pm as a half-hour newsmagazine"). The live
+ * schedule sheet doesn't list Open Door at all — it's tracked separately as an
+ * editorial page, not a Show record — so without this the station's flagship
+ * programme would be invisible on its own schedule grid and homepage.
+ */
+const OPEN_DOOR_AIRINGS: { day: string; start: string; end: string }[] = [
+  { day: 'Tuesday', start: '17:00', end: '17:30' },
+  { day: 'Sunday', start: '21:00', end: '21:30' },
+];
+
+/**
+ * Splits an Open Door airing into a day's blocks, but only where it overlaps
+ * genuinely open (filler) time — trimming the open block(s) around it rather
+ * than silently overwriting a real scheduled programme. If the airing
+ * conflicts with a real show (as it does on Sunday, where the sheet has "Jazz
+ * Pizzazz(repeat)" running 21:00-22:00), it's left out and the conflict is
+ * surfaced rather than resolved by guessing which source is stale.
+ */
+function injectOpenDoor(blocks: LiveBlock[], airing: { start: string; end: string }): LiveBlock[] {
+  const start = toMinutes(airing.start);
+  const end = toMinutes(airing.end);
+  const overlapping = blocks.filter((b) => b.startMinutes < end && b.endMinutes > start);
+  if (overlapping.some((b) => !b.open)) return blocks; // conflicts with a real show — sheet wins
+
+  const kept = blocks.filter((b) => !overlapping.includes(b));
+  for (const b of overlapping) {
+    if (b.startMinutes < start) {
+      kept.push({ ...b, endMinutes: start, end: minutesToHHMM(start), durationMinutes: start - b.startMinutes });
+    }
+    if (b.endMinutes > end) {
+      kept.push({ ...b, startMinutes: end, start: minutesToHHMM(end), durationMinutes: b.endMinutes - end });
+    }
+  }
+  kept.push({
+    programme: 'Open Door',
+    start: airing.start,
+    end: airing.end,
+    startMinutes: start,
+    endMinutes: end,
+    durationMinutes: end - start,
+    slug: null,
+    href: '/open-door',
+    filler: false,
+    open: false,
+    type: 'Spoken word',
+    caption: 'Newcomer, immigrant and refugee stories in NL',
+  });
+  return kept.sort((a, b) => a.startMinutes - b.startMinutes);
+}
+
 /**
  * The schedule sheet and the show descriptions are maintained separately and have
  * drifted apart, so a programme in the grid may have no page. Resolve where we can
@@ -150,16 +228,13 @@ export function programmeSlug(name: string): string {
  * schedule can render "Slot available — apply to host" instead of a blank or
  * automated-sounding cell.
  */
-export async function getScheduleWithLinks() {
+export async function getScheduleWithLinks(): Promise<Schedule & { byDay: Record<string, LiveBlock[]> }> {
   const [schedule, shows] = await Promise.all([getSchedule(), getShows()]);
   const byShowSlug = new Map(shows.map((s) => [s.slug, s]));
 
-  const byDay: Record<
-    string,
-    (ScheduleBlock & { slug: string | null; filler: boolean; open: boolean; type: ShowType | null })[]
-  > = {};
+  const byDay: Record<string, LiveBlock[]> = {};
   for (const day of schedule.days) {
-    byDay[day] = (schedule.byDay[day] ?? []).map((block) => {
+    let blocks: LiveBlock[] = (schedule.byDay[day] ?? []).map((block) => {
       const slug = programmeSlug(block.programme);
       const show = byShowSlug.get(slug);
       const open = isFiller(block.programme);
@@ -167,13 +242,59 @@ export async function getScheduleWithLinks() {
         ...block,
         programme: open ? 'Slot available' : block.programme.split('\n')[0].trim(),
         slug: !open && show ? slug : null,
+        href: !open && show ? `/shows/${slug}` : null,
         filler: open,
         open,
         type: show?.type ?? null,
+        caption: !open && show?.description ? truncate(show.description, 46) : null,
       };
     });
+
+    for (const airing of OPEN_DOOR_AIRINGS) {
+      if (airing.day === day) blocks = injectOpenDoor(blocks, airing);
+    }
+
+    byDay[day] = blocks;
   }
   return { ...schedule, byDay };
+}
+
+export type NowNextBlock = LiveBlock & { day: string; abs: number; absEnd: number };
+
+/**
+ * The current schedule block (if any) and the next `count` after it, spanning
+ * day boundaries correctly (a 1am block is stored under the previous day, per
+ * tools/fetch-schedule.mjs). Powers the homepage "on air now" / "up next"
+ * cards and the player bar — all from the real schedule, never fabricated.
+ */
+export async function getNowAndNext(count = 3, now: Date = new Date()) {
+  const schedule = await getScheduleWithLinks();
+  const today = stationToday(now);
+  const todayIndex = schedule.days.indexOf(today);
+  if (todayIndex === -1) return { current: null, upcoming: [] as NowNextBlock[] };
+
+  const yesterday = schedule.days[(todayIndex - 1 + 7) % 7];
+  const tomorrow = schedule.days[(todayIndex + 1) % 7];
+  const nowMin = stationMinutesSinceMidnight(now);
+
+  type Timed = NowNextBlock;
+  const timeline: Timed[] = [];
+  const add = (day: string, offset: number) => {
+    for (const b of schedule.byDay[day] ?? []) {
+      timeline.push({ ...b, day, abs: b.startMinutes + offset, absEnd: b.endMinutes + offset });
+    }
+  };
+  add(yesterday, -1440);
+  add(today, 0);
+  add(tomorrow, 1440);
+  timeline.sort((a, b) => a.abs - b.abs);
+
+  const current = timeline.find((b) => b.abs <= nowMin && nowMin < b.absEnd) ?? null;
+  const upcoming = timeline
+    .filter((b) => b.abs >= (current ? current.absEnd : nowMin))
+    .slice(0, count);
+
+  return { current, upcoming };
 }
 
 /** Open vs. total broadcast hours across the week, for the recruitment banner. */
@@ -187,6 +308,47 @@ export function scheduleOpenStats(byDay: Record<string, { durationMinutes: numbe
     }
   }
   return { openHours: openMinutes / 60, totalHours: totalMinutes / 60 };
+}
+
+export type WeekGridCell =
+  | { kind: 'start'; block: LiveBlock; rowSpan: number }
+  | { kind: 'covered' }
+  | { kind: 'empty' };
+
+export type WeekGridRow = { time: string; startMinutes: number; cells: WeekGridCell[] };
+
+/**
+ * A proper week-at-a-glance schedule table: rows are the union of every real
+ * block start-time across all seven days (not a fixed hourly grid — a show
+ * that starts at 1:30 gets its own row), and each show's cell gets a rowSpan
+ * covering exactly how many of those rows its real duration spans. This is
+ * what lets an <table> render a grid where cell heights differ correctly by
+ * duration using plain HTML (rowspan), no JavaScript required.
+ */
+export function buildWeekGrid(days: string[], byDay: Record<string, LiveBlock[]>): WeekGridRow[] {
+  const boundarySet = new Set<number>();
+  for (const day of days) {
+    for (const block of byDay[day] ?? []) boundarySet.add(block.startMinutes);
+  }
+  const boundaries = Array.from(boundarySet).sort((a, b) => a - b);
+
+  const startIndex = new Map(days.map((day) => [day, new Map((byDay[day] ?? []).map((b) => [b.startMinutes, b]))]));
+  const findCovering = (day: string, time: number) =>
+    (byDay[day] ?? []).find((b) => b.startMinutes <= time && time < b.endMinutes);
+
+  return boundaries.map((time, idx) => ({
+    time: minutesToHHMM(time),
+    startMinutes: time,
+    cells: days.map((day): WeekGridCell => {
+      const startingBlock = startIndex.get(day)?.get(time);
+      if (startingBlock) {
+        let span = 1;
+        for (let j = idx + 1; j < boundaries.length && boundaries[j] < startingBlock.endMinutes; j++) span++;
+        return { kind: 'start', block: startingBlock, rowSpan: span };
+      }
+      return findCovering(day, time) ? { kind: 'covered' } : { kind: 'empty' };
+    }),
+  }));
 }
 
 /** Shows that currently hold a slot in the live schedule, most-scheduled first. */

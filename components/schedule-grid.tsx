@@ -1,10 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { displayDuration, displayTime } from '@/lib/time';
 import type { ShowType } from '@/lib/content';
+import { scheduleTypeStyle } from '@/lib/schedule-visuals';
 import { cn } from '@/lib/utils';
 
 type Block = {
@@ -13,53 +14,15 @@ type Block = {
   end: string;
   durationMinutes: number;
   slug: string | null;
+  href: string | null;
   filler: boolean;
   open: boolean;
   type: ShowType | null;
+  caption: string | null;
 };
 
-const TYPES: { type: ShowType; bg: string; dot: string }[] = [
-  { type: 'Music', bg: 'bg-sched-music', dot: 'bg-sched-music-dot' },
-  { type: 'Spoken word', bg: 'bg-sched-spoken', dot: 'bg-sched-spoken-dot' },
-  { type: 'Mixed', bg: 'bg-sched-mixed', dot: 'bg-sched-mixed-dot' },
-  { type: 'News', bg: 'bg-sched-news', dot: 'bg-sched-news-dot' },
-];
-
-function typeStyle(type: ShowType | null) {
-  return TYPES.find((t) => t.type === type);
-}
-
-function FilterChips({
-  active,
-  onToggle,
-}: {
-  active: Set<ShowType>;
-  onToggle: (t: ShowType) => void;
-}) {
-  return (
-    <div className="scroll-x -mx-4 mb-5 flex gap-2 px-4 sm:mx-0 sm:px-0" role="group" aria-label="Filter by type">
-      {TYPES.map(({ type, dot }) => {
-        const selected = active.has(type);
-        return (
-          <button
-            key={type}
-            type="button"
-            onClick={() => onToggle(type)}
-            aria-pressed={selected}
-            className={cn(
-              'flex shrink-0 items-center gap-[7px] rounded-full border px-[15px] py-[7px] text-[13px] font-medium transition-colors',
-              selected ? 'border-maroon bg-maroon text-white' : 'border-line bg-white text-ink hover:border-maroon/50'
-            )}
-          >
-            <span className={cn('size-2.5 rounded-full', selected ? 'bg-white' : dot)} aria-hidden />
-            {type}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
+/** One day's worth of blocks — the mobile/no-JS-default view (brief §14:
+ * "Schedule is a list below 1024px, not a grid"). */
 function DayColumn({ blocks, activeTypes }: { blocks: Block[]; activeTypes: Set<ShowType> }) {
   if (blocks.length === 0) {
     return <p className="py-8 text-grey">No programming listed for this day.</p>;
@@ -75,7 +38,7 @@ function DayColumn({ blocks, activeTypes }: { blocks: Block[]; activeTypes: Set<
   return (
     <ol className="divide-y divide-line">
       {visible.map((block, i) => {
-        const style = typeStyle(block.type);
+        const style = scheduleTypeStyle(block.type);
         return (
           <li
             key={`${block.start}-${i}`}
@@ -95,9 +58,9 @@ function DayColumn({ blocks, activeTypes }: { blocks: Block[]; activeTypes: Set<
                 >
                   Slot available — apply to host
                 </Link>
-              ) : block.slug ? (
+              ) : block.href ? (
                 <Link
-                  href={`/shows/${block.slug}`}
+                  href={block.href}
                   className="font-bold text-ink underline-offset-4 hover:text-maroon hover:underline"
                 >
                   {block.programme}
@@ -105,6 +68,7 @@ function DayColumn({ blocks, activeTypes }: { blocks: Block[]; activeTypes: Set<
               ) : (
                 <span className="font-bold text-ink">{block.programme}</span>
               )}
+              {block.caption && !block.open && <p className="mt-0.5 text-sm text-grey">{block.caption}</p>}
               {block.type && !block.open && (
                 <p className="caption mt-0.5 flex items-center gap-1.5">
                   <span className={cn('size-2 shrink-0 rounded-full', style?.dot)} aria-hidden />
@@ -126,53 +90,37 @@ export function ScheduleGrid({
   days,
   byDay,
   defaultDay,
+  activeTypes,
 }: {
   days: string[];
   byDay: Record<string, Block[]>;
   defaultDay: string;
+  activeTypes: Set<ShowType>;
 }) {
   const [day, setDay] = useState(defaultDay);
-  const [activeTypes, setActiveTypes] = useState<Set<ShowType>>(new Set());
-
-  const toggleType = (t: ShowType) => {
-    setActiveTypes((prev) => {
-      const next = new Set(prev);
-      if (next.has(t)) next.delete(t);
-      else next.add(t);
-      return next;
-    });
-  };
-
-  // Stable, referentially-equal empty set so unfiltered renders don't re-run
-  // the filter predicate identity check unnecessarily.
-  const memoActiveTypes = useMemo(() => activeTypes, [activeTypes]);
 
   return (
-    <div>
-      <FilterChips active={memoActiveTypes} onToggle={toggleType} />
+    <Tabs value={day} onValueChange={setDay}>
+      <div className="scroll-x -mx-4 px-4">
+        <TabsList className="w-max">
+          {days.map((d) => (
+            <TabsTrigger key={d} value={d}>
+              <span className="sm:hidden">{d.slice(0, 3)}</span>
+              <span className="hidden sm:inline">{d}</span>
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </div>
 
-      <Tabs value={day} onValueChange={setDay}>
-        <div className="scroll-x -mx-4 px-4">
-          <TabsList className="w-max">
-            {days.map((d) => (
-              <TabsTrigger key={d} value={d}>
-                <span className="sm:hidden">{d.slice(0, 3)}</span>
-                <span className="hidden sm:inline">{d}</span>
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </div>
-
-        {/* forceMount keeps all seven days in the HTML. Radix hides the inactive
-            ones, but crawlers and no-JS visitors still get the whole week —
-            the schedule is the most-searched content on a radio station site. */}
-        {days.map((d) => (
-          <TabsContent key={d} value={d} className="mt-6" forceMount>
-            <h2 className="sr-only">{d}</h2>
-            <DayColumn blocks={byDay[d] ?? []} activeTypes={memoActiveTypes} />
-          </TabsContent>
-        ))}
-      </Tabs>
-    </div>
+      {/* forceMount keeps all seven days in the HTML. Radix hides the inactive
+          ones, but crawlers and no-JS visitors still get the whole week —
+          the schedule is the most-searched content on a radio station site. */}
+      {days.map((d) => (
+        <TabsContent key={d} value={d} className="mt-6" forceMount>
+          <h2 className="sr-only">{d}</h2>
+          <DayColumn blocks={byDay[d] ?? []} activeTypes={activeTypes} />
+        </TabsContent>
+      ))}
+    </Tabs>
   );
 }

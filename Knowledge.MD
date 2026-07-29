@@ -55,6 +55,58 @@ captured `content/pages/contact.md` (this repo's source of truth) has different 
 (`chmrnewsdirector@gmail.com`, etc.). `lib/config.ts#station.roles` uses what's actually live,
 not the workbook's aliases, to avoid misdirecting applications — flag this to the station.
 
+### Light mode only, deliberately
+
+Dark mode (via `next-themes`) was removed outright rather than left as an unaudited fallback —
+it was never part of the brief's design system, and it was actively causing confusion in testing
+(a browser with OS-level dark mode enabled would silently render the site dark, with none of the
+contrast/colour choices in `CHMR_website_brief.md` §2 actually checked against that palette).
+`components/theme-provider.tsx` is gone, `app/globals.css` has no `.dark` block, and `html` sets
+`color-scheme: light` so native form controls/scrollbars don't go dark either. If dark mode is
+ever wanted back, it needs its own design pass against the brief's contrast table — don't just
+restore the old `.dark` variables, they were never verified against real content.
+
+### Schedule: real week-grid table, matched to a second reference mockup
+
+`/schedule` got a second mockup pass — a proper week-at-a-glance grid, not a single-day list.
+`lib/content.ts#buildWeekGrid()` computes real HTML `<table>` rows from the union of every block's
+start time across all seven days, with a real `rowSpan` per show's actual duration — a 3-hour open
+slot really does merge into one tall cell, not three separate ones. `components/schedule-view.tsx`
+toggles between this (desktop default) and the original day-list (mobile default, and reachable on
+desktop via "View as list") — both render in the initial HTML, so the default is pure CSS and only
+the toggle itself needs JavaScript, per brief §14 ("no page requires JavaScript to show its main
+content").
+
+### Homepage: matched to the reference mockup
+
+The station supplied a rendered screenshot of the intended homepage (from the design mockups
+referenced above). It's visibly richer than the first pass: a live "on air now / up next" hero,
+a show-card grid, a two-column Open Door band. Rebuilt to match, still real-data-only:
+
+- **`lib/content.ts#getNowAndNext()`** — the current schedule block and the next few, spanning day
+  boundaries correctly (a 1am block is stored under the previous day). Powers the homepage hero
+  and the player bar's "up next". Nothing here is stream metadata — it's the schedule sheet, which
+  is why it can be exact about *what should be* on air even though the station can't yet confirm
+  *what actually is* (no metadata endpoint).
+- **Open Door injected into the schedule** — the live Google Sheet doesn't list Open Door at all
+  (it's tracked as an editorial page, not a Show record). `getScheduleWithLinks()` now splits it
+  into Tuesday's and Sunday's open ("Mixed Bag") time using its real, verbatim-sourced airtime.
+  Sunday is a genuine exception: its stated 9–9:30pm slot overlaps a real scheduled programme
+  ("Jazz Pizzazz(repeat)", 9–10pm per the sheet), so injection is skipped there rather than
+  silently overwriting one source with the other — **this conflict needs the station to resolve,
+  not a developer guess.**
+- **Show visuals** (`lib/show-visuals.ts`) — deterministic colour-gradient placeholders (the
+  mockup's five-colour tile system) for the ~40 shows with no artwork yet.
+- Sections the mockup shows with fabricated example content (episode titles/dates, Media Portal
+  articles, specific events, a "now playing" track) were **not** copied verbatim — those content
+  types don't exist yet. Each renders an honest "coming later" or links to the real underlying
+  source instead (e.g. real shows instead of invented episodes, a link to `/events` instead of
+  three made-up event listings).
+- Fixed in passing: an empty, package-less `package-lock.json` had appeared in the *parent*
+  directory (outside this repo) and was making Turbopack infer the wrong workspace root, which
+  broke `next dev` outright (`next build` was unaffected). Deleted; if `next dev` ever throws
+  `Cannot find module` again after `Ready in`, check for that first.
+
 ---
 
 ## 1. Get it running

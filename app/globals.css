@@ -2,8 +2,6 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
-@custom-variant dark (&:is(.dark *));
-
 /*
   CHMR 93.5 FM design system — maroon and cream, carried over from the existing
   chmr.ca so the rebuild reads as the same station. Five colours, no second
@@ -74,55 +72,6 @@
 
   --sidebar: var(--cream-lt);
   --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
-}
-
-/*
-  Dark mode is not part of the brief's design system — the mockups are white
-  and cream throughout. It is kept as a harmonious fallback (the site already
-  offers the toggle, and some visitors rely on OS-level dark preference), not
-  as an audited second design.
-*/
-.dark {
-  --background: #17140f;
-  --foreground: var(--cream-lt);
-
-  --card: #221d16;
-  --card-foreground: var(--cream-lt);
-  --popover: #221d16;
-  --popover-foreground: var(--cream-lt);
-
-  --primary: var(--maroon-lt);
-  --primary-foreground: #17140f;
-
-  --secondary: #2b241a;
-  --secondary-foreground: var(--cream-lt);
-
-  --muted: #2b241a;
-  --muted-foreground: #c9c0ab;
-
-  --accent: #3a2f1c;
-  --accent-foreground: var(--cream);
-
-  --destructive: #e0685c;
-
-  --border: rgb(255 255 255 / 12%);
-  --input: rgb(255 255 255 / 15%);
-  --ring: var(--focus-ring);
-
-  --chart-1: var(--maroon-lt);
-  --chart-2: var(--sched-mixed-dot);
-  --chart-3: var(--sched-music-dot);
-  --chart-4: var(--sched-spoken-dot);
-  --chart-5: var(--sched-news-dot);
-
-  --sidebar: #221d16;
-  --sidebar-foreground: var(--cream-lt);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-accent: var(--accent);
@@ -206,7 +155,10 @@
   }
   html {
     @apply font-sans;
-    color-scheme: light dark;
+    /* Light only, deliberately — the brief's design system has no dark
+       variant. This also keeps native form controls/scrollbars light even
+       when a visitor's OS is set to dark. */
+    color-scheme: light;
   }
   body {
     @apply bg-background text-foreground;

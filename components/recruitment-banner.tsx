@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 
 /**
  * "Roughly half the broadcast week is unclaimed time. [...] The schedule is
@@ -20,15 +19,13 @@ export function RecruitmentBanner({
   return (
     <div className="callout mb-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-[15px]">
-        <strong>
-          {pct}% of the broadcast week is open —
-        </strong>{' '}
-        about {Math.round(openHours)} hours nobody has claimed yet. Every block marked{' '}
-        <em>&ldquo;Slot available&rdquo;</em> below is a real, empty timeslot waiting for a host.
+        <strong>Thinking about hosting a show?</strong> Any slot marked <em>available</em> below is
+        open right now — {pct}% of the week, about {Math.round(openHours)} hours. Training takes an
+        afternoon and you can be on air within a few weeks.{' '}
+        <Link href="/get-involved/host-a-show" className="font-bold text-maroon underline-offset-4 hover:underline">
+          Apply for a slot →
+        </Link>
       </p>
-      <Button asChild size="sm" className="shrink-0">
-        <Link href="/get-involved/host-a-show">Apply to host a show</Link>
-      </Button>
     </div>
   );
 }

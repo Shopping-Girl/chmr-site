@@ -5,14 +5,18 @@ import { Loader2, Pause, Play, Volume2, VolumeX, ExternalLink } from 'lucide-rea
 import { Slider } from '@/components/ui/slider';
 import { station, streamUrl, streamIsSecure } from '@/lib/config';
 import { useStream } from '@/components/stream-provider';
+import type { NowNextBlock } from '@/lib/content';
+import { displayTime } from '@/lib/time';
 import { cn } from '@/lib/utils';
 
 /**
  * Fixed listen bar, mounted in the root layout so playback survives navigation.
  * Matches CHMR_website_brief.md §3: live dot, 40px play circle, what's on air,
- * what's playing, what's next, a link onward — degrading gracefully rather
- * than erroring when there is no now-playing metadata (see StreamProvider and
- * StreamAddress.MD — the station's Icecast source sends no track titles yet).
+ * what's playing, what's next, a link onward. `current`/`next` come from the
+ * real schedule (lib/content.ts#getNowAndNext, computed server-side in
+ * app/layout.tsx) — never from stream metadata, which the station's Icecast
+ * source doesn't send at all yet (see StreamAddress.MD). The actual track
+ * playing degrades gracefully rather than erroring or inventing a title.
  *
  * Until the station's Icecast server has an HTTPS endpoint, an in-page
  * <audio> element cannot load the stream at all — browsers block insecure
@@ -21,8 +25,20 @@ import { cn } from '@/lib/utils';
  * is exempt from mixed-content rules. Setting NEXT_PUBLIC_STREAM_URL to an
  * https:// URL switches the real in-page player on; no code change needed.
  */
-export function StreamPlayer() {
+export function StreamPlayer({
+  current,
+  next,
+}: {
+  current: NowNextBlock | null;
+  next: NowNextBlock | null;
+}) {
   const { state, toggle, volume, setVolume, muted, setMuted } = useStream();
+
+  const onAirLabel = !current
+    ? `${station.name} ${station.frequency}`
+    : current.open
+      ? 'Slot available'
+      : current.programme;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex h-16 items-center gap-4 bg-ink px-4 text-white sm:gap-[22px] sm:px-[26px]">
@@ -68,9 +84,7 @@ export function StreamPlayer() {
 
       <div className="hidden min-w-[190px] flex-col leading-tight sm:flex">
         <span className="text-[10px] font-bold tracking-[.14em] text-[#B9B9B9]">ON AIR</span>
-        <span className="truncate text-[14.5px] font-bold">
-          {station.name} {station.frequency}
-        </span>
+        <span className="truncate text-[14.5px] font-bold">{onAirLabel}</span>
       </div>
 
       <div className="hidden h-[30px] w-px bg-[#3D3D3D] sm:block" />
@@ -84,6 +98,17 @@ export function StreamPlayer() {
               ? station.tagline
               : 'Opens in a new tab — mobile data may apply.'}
       </div>
+
+      {next && (
+        <div className="hidden min-w-[170px] flex-col items-end leading-tight text-right lg:flex">
+          <span className="text-[10px] font-bold tracking-[.14em] text-[#B9B9B9]">
+            UP NEXT · {displayTime(next.start)}
+          </span>
+          <span className="truncate text-[13px] font-semibold">
+            {next.open ? 'Slot available' : next.programme}
+          </span>
+        </div>
+      )}
 
       <Link
         href="/schedule"
