@@ -291,5 +291,5 @@ the obvious choices.
 |---|---|
 | `README.md` | Day-to-day development reference |
 | `StreamAddress.MD` | Full sysadmin manual for the live stream |
+| `History.MD` | The audit and migration record — what the old site turned out to be, the plan, and the corrections made as findings changed. Read this to understand *why* rather than *what*. |
 | `capture/manifest.json` | Every captured URL, byte count and `_orig` variant |
-| `~/.claude/plans/i-need-to-move-magical-wozniak.md` | Original audit + migration plan, with corrections recorded as they were found. **Not in this repo** — copy it across if you want the full history. |
