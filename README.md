@@ -89,6 +89,14 @@ homes (`/about.html` → `/about`, `/monday.html` → `/schedule/monday`, and so
 pages, duplicates and empty stubs are deliberately left to 404 — `tools/extract-pages.mjs`
 records which and why.
 
+## Design system and IA
+
+The site follows the maroon/cream design system and expanded sitemap in `CHMR_website_brief.md`
+(not committed here — see `Knowledge.MD` for a summary). Design tokens live in `app/globals.css`;
+navigation and footer structure in `lib/config.ts`. See `Knowledge.MD` → "The redesign (second
+pass)" for what's implemented, what's a stub, and the real content/decision gaps that block
+further work — those aren't bugs, they're waiting on the station.
+
 ## Notes
 
 - TypeScript 7 ships a native compiler without the legacy API Next reaches for, so

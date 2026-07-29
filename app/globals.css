@@ -5,52 +5,75 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  CHMR is campus/community radio — "Newfoundland's Only Alternative".
-  The palette is deliberately high-contrast and a little zine-ish: paper white,
-  near-black ink, one loud red doing all the signalling. Light and dark are both
-  first-class; dark is toggled by the .dark class (next-themes), per shadcn.
-
-  Values are oklch to match shadcn's own tokens and stay perceptually even.
+  CHMR 93.5 FM design system — maroon and cream, carried over from the existing
+  chmr.ca so the rebuild reads as the same station. Five colours, no second
+  accent (see CHMR_UI_guide.pdf / CHMR_website_brief.md section 2). Values are
+  the brief's exact, WCAG-checked hex — do not convert to oklch or otherwise
+  approximate, the contrast table was measured against these numbers.
 */
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.25rem; /* 4px base; buttons/fields/tags derive smaller radii below */
 
-  --background: oklch(0.985 0.004 85);      /* warm paper */
-  --foreground: oklch(0.18 0.012 285);      /* near-black ink */
+  /* ---- raw brand tokens ---- */
+  --maroon: #8B1A1A;
+  --maroon-dk: #6B1414;
+  --maroon-lt: #B03535;
+  --cream: #F5EBB8;
+  --cream-lt: #FBF6E3;
+  --ink: #1C1C1C;
+  --grey: #5E5E5E;
+  --grey-lt: #8A8A8A;
+  --line: #E2DED2;
+  --live: #D62828;
+  --field-error: #C0392B;
+  --focus-ring: #2E6FBF;
 
-  --card: oklch(1 0 0);
-  --card-foreground: var(--foreground);
-  --popover: oklch(1 0 0);
-  --popover-foreground: var(--foreground);
+  /* ---- schedule-only colours (deliberately pale so black text stays readable) ---- */
+  --sched-music: #E8EEF6;
+  --sched-music-dot: #5B84B1;
+  --sched-spoken: #E9F2E6;
+  --sched-spoken-dot: #6E9B62;
+  --sched-mixed: #FAF0DC;
+  --sched-mixed-dot: #C79A3E;
+  --sched-news: #F7E4E4;
+  --sched-news-dot: #C05B5B;
 
-  /* CHMR red — the station's signal colour, carried over from the old site. */
-  --primary: oklch(0.55 0.208 24);
-  --primary-foreground: oklch(0.99 0 0);
+  /* ---- shadcn semantic tokens, mapped onto the brand palette ---- */
+  --background: #FFFFFF;
+  --foreground: var(--ink);
 
-  --secondary: oklch(0.955 0.006 85);
-  --secondary-foreground: var(--foreground);
+  --card: #FFFFFF;
+  --card-foreground: var(--ink);
+  --popover: #FFFFFF;
+  --popover-foreground: var(--ink);
 
-  --muted: oklch(0.955 0.006 85);
-  --muted-foreground: oklch(0.48 0.012 285);
+  --primary: var(--maroon);
+  --primary-foreground: #FFFFFF;
 
-  --accent: oklch(0.94 0.02 25);
-  --accent-foreground: oklch(0.4 0.16 24);
+  --secondary: var(--cream-lt);
+  --secondary-foreground: var(--ink);
 
-  --destructive: oklch(0.577 0.245 27.325);
+  --muted: var(--cream-lt);
+  --muted-foreground: var(--grey);
 
-  --border: oklch(0.9 0.008 85);
-  --input: oklch(0.9 0.008 85);
-  --ring: oklch(0.55 0.208 24);
+  --accent: var(--cream);
+  --accent-foreground: var(--maroon-dk);
 
-  --chart-1: oklch(0.55 0.208 24);
-  --chart-2: oklch(0.62 0.14 45);
-  --chart-3: oklch(0.55 0.09 250);
-  --chart-4: oklch(0.68 0.12 160);
-  --chart-5: oklch(0.5 0.1 300);
+  --destructive: var(--field-error);
 
-  --sidebar: oklch(0.985 0.004 85);
-  --sidebar-foreground: var(--foreground);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--focus-ring);
+
+  --chart-1: var(--maroon);
+  --chart-2: var(--sched-mixed-dot);
+  --chart-3: var(--sched-music-dot);
+  --chart-4: var(--sched-spoken-dot);
+  --chart-5: var(--sched-news-dot);
+
+  --sidebar: var(--cream-lt);
+  --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-accent: var(--accent);
@@ -59,42 +82,47 @@
   --sidebar-ring: var(--ring);
 }
 
+/*
+  Dark mode is not part of the brief's design system — the mockups are white
+  and cream throughout. It is kept as a harmonious fallback (the site already
+  offers the toggle, and some visitors rely on OS-level dark preference), not
+  as an audited second design.
+*/
 .dark {
-  --background: oklch(0.16 0.008 285);
-  --foreground: oklch(0.96 0.004 85);
+  --background: #17140f;
+  --foreground: var(--cream-lt);
 
-  --card: oklch(0.21 0.01 285);
-  --card-foreground: var(--foreground);
-  --popover: oklch(0.21 0.01 285);
-  --popover-foreground: var(--foreground);
+  --card: #221d16;
+  --card-foreground: var(--cream-lt);
+  --popover: #221d16;
+  --popover-foreground: var(--cream-lt);
 
-  /* Lifted for contrast against a dark ground. */
-  --primary: oklch(0.68 0.19 22);
-  --primary-foreground: oklch(0.16 0.008 285);
+  --primary: var(--maroon-lt);
+  --primary-foreground: #17140f;
 
-  --secondary: oklch(0.26 0.012 285);
-  --secondary-foreground: var(--foreground);
+  --secondary: #2b241a;
+  --secondary-foreground: var(--cream-lt);
 
-  --muted: oklch(0.26 0.012 285);
-  --muted-foreground: oklch(0.72 0.01 285);
+  --muted: #2b241a;
+  --muted-foreground: #c9c0ab;
 
-  --accent: oklch(0.3 0.04 22);
-  --accent-foreground: oklch(0.9 0.08 22);
+  --accent: #3a2f1c;
+  --accent-foreground: var(--cream);
 
-  --destructive: oklch(0.704 0.191 22.216);
+  --destructive: #e0685c;
 
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.68 0.19 22);
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 15%);
+  --ring: var(--focus-ring);
 
-  --chart-1: oklch(0.68 0.19 22);
-  --chart-2: oklch(0.72 0.13 45);
-  --chart-3: oklch(0.65 0.1 250);
-  --chart-4: oklch(0.72 0.12 160);
-  --chart-5: oklch(0.62 0.11 300);
+  --chart-1: var(--maroon-lt);
+  --chart-2: var(--sched-mixed-dot);
+  --chart-3: var(--sched-music-dot);
+  --chart-4: var(--sched-spoken-dot);
+  --chart-5: var(--sched-news-dot);
 
-  --sidebar: oklch(0.21 0.01 285);
-  --sidebar-foreground: var(--foreground);
+  --sidebar: #221d16;
+  --sidebar-foreground: var(--cream-lt);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-accent: var(--accent);
@@ -104,8 +132,10 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* One family, no web font — system Helvetica stack per the brief. Zero
+     network requests, and the design has no second typeface to load anyway. */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Consolas, monospace;
   --font-heading: var(--font-sans);
 
   --color-background: var(--background);
@@ -140,6 +170,27 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  /* Raw brand tokens exposed as utilities: bg-maroon, text-grey, border-line, etc. */
+  --color-maroon: var(--maroon);
+  --color-maroon-dk: var(--maroon-dk);
+  --color-maroon-lt: var(--maroon-lt);
+  --color-cream: var(--cream);
+  --color-cream-lt: var(--cream-lt);
+  --color-ink: var(--ink);
+  --color-grey: var(--grey);
+  --color-grey-lt: var(--grey-lt);
+  --color-line: var(--line);
+  --color-live: var(--live);
+
+  --color-sched-music: var(--sched-music);
+  --color-sched-music-dot: var(--sched-music-dot);
+  --color-sched-spoken: var(--sched-spoken);
+  --color-sched-spoken-dot: var(--sched-spoken-dot);
+  --color-sched-mixed: var(--sched-mixed);
+  --color-sched-mixed-dot: var(--sched-mixed-dot);
+  --color-sched-news: var(--sched-news);
+  --color-sched-news-dot: var(--sched-news-dot);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -151,7 +202,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   html {
     @apply font-sans;
@@ -159,31 +210,121 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-size: 16px;
+    line-height: 1.5625rem; /* 25px, per the brief's body row */
     /* Clearance for the fixed player bar. */
-    padding-bottom: 5.5rem;
+    padding-bottom: 4rem;
   }
   ::selection {
-    @apply bg-primary text-primary-foreground;
+    background: var(--maroon);
+    color: #fff;
+  }
+
+  /* "Focus visible everywhere. Never outline:none." Shadcn components supply
+     their own focus-visible ring (kept, see components/ui/button.tsx); this is
+     the backstop for every plain link, input and custom element on the site. */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
   }
 }
 
 @layer components {
+  /* ---------------------------------------------------------- type scale */
+  .page-title {
+    font-size: 2.75rem; /* 44px */
+    line-height: 1.09;   /* 48px */
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .headline {
+    font-size: 1.9375rem; /* 31px */
+    line-height: 1.19;     /* 37px */
+    font-weight: 700;
+  }
+  .card-title {
+    font-size: 1.25rem; /* 20px */
+    line-height: 1.25;   /* 25px */
+    font-weight: 700;
+  }
+  .lead {
+    font-size: 1.125rem; /* 18px */
+    line-height: 1.61;    /* 29px */
+    color: var(--grey);
+    max-width: 66ch;
+  }
+  .caption {
+    font-size: 0.875rem; /* 14px */
+    line-height: 1.5;     /* 21px */
+    color: var(--grey);
+  }
+  .section-label {
+    font-size: 0.8125rem; /* 13px */
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--maroon);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: var(--line);
+  }
+  .eyebrow {
+    font-size: 0.6875rem; /* 11px */
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  /* -------------------------------------------------------------- tags */
+  .tag {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--maroon-dk);
+    font-size: 0.656rem; /* 10.5px */
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 2px;
+  }
+  .tag-station {
+    background: var(--maroon);
+    color: #fff;
+  }
+
+  /* ----------------------------------------------------------- callout */
+  .callout {
+    background: var(--cream-lt);
+    border-left: 2.5px solid var(--maroon);
+    padding: 18px 22px;
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* --------------------------------------------------- editorial prose */
   /* Editorial pages (station history, member resources) render from Markdown,
      so style the document once rather than annotating every element. */
   .prose {
-    max-width: 68ch;
-    line-height: 1.75;
+    max-width: 65ch;
+    line-height: 1.5625rem;
   }
   .prose > * + * {
     margin-top: 1.15em;
   }
   .prose h2 {
-    @apply text-2xl md:text-3xl font-bold tracking-tight;
+    font-size: 1.9375rem; /* 31px */
+    line-height: 1.19;     /* 37px */
+    font-weight: 700;
     margin-top: 2em;
-    line-height: 1.15;
   }
   .prose h3 {
-    @apply text-lg font-semibold;
+    font-size: 1.25rem; /* 20px */
+    line-height: 1.25;   /* 25px */
+    font-weight: 700;
     margin-top: 1.75em;
   }
   .prose h2:first-child,
@@ -191,7 +332,12 @@
     margin-top: 0;
   }
   .prose a {
-    @apply text-primary underline underline-offset-4 hover:no-underline;
+    color: var(--maroon);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .prose a:hover {
+    text-decoration: none;
   }
   .prose strong {
     @apply font-semibold text-foreground;
@@ -213,18 +359,27 @@
     margin-top: 0.35em;
   }
   .prose blockquote {
-    @apply border-l-2 border-primary pl-4 text-muted-foreground italic;
+    border-left: 2px solid var(--maroon);
+    @apply pl-4 text-muted-foreground italic;
   }
   .prose table {
     @apply w-full text-sm border-collapse;
   }
-  .prose th,
+  .prose th {
+    background: var(--maroon);
+    color: #fff;
+    @apply px-3 py-2 text-left;
+  }
   .prose td {
     @apply border border-border px-3 py-2 text-left;
   }
+  .prose tr:nth-child(even) td {
+    background: #FAF7EC;
+  }
 }
 
-/* Wide content (schedule grid) scrolls in its own box — never the page body. */
+/* Wide content (schedule grid, tables) scrolls in its own box — never the
+   page body. */
 .scroll-x {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;

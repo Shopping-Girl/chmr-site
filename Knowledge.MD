@@ -6,6 +6,55 @@ University of Newfoundland, off **Weebly** onto **Next.js**.
 This document is the handover. `README.md` covers day-to-day use; this covers *why things
 are the way they are*, what lives outside the repo, and what is still unfinished.
 
+## The redesign (second pass)
+
+A second brief — `CHMR_website_brief.md` (and the accompanying UI guide, design mockups and
+content workbook, not committed to this repo) — specified a full maroon/cream design system, a
+richer content model (Show/Timeslot/Episode/Article/Person, roles, forms), and a new information
+architecture. That system is now implemented on top of the Phase 0/1 pipeline described below:
+
+- **Design tokens** (`app/globals.css`) — the brief's exact hex palette, type scale and spacing,
+  mapped onto the existing shadcn CSS variables so every component picked it up automatically.
+  System Helvetica stack, no web font.
+- **Global chrome** — header (7-item nav, search, Donate, Listen Live), the player bar (now backed
+  by `components/stream-provider.tsx` so the header's mobile LIVE button and the bottom bar share
+  one `<audio>` element instead of double-playing), footer, and a real cookie banner
+  (`components/cookie-banner.tsx` — nothing non-essential is set before a choice is made).
+- **Schedule recruitment** — "Mixed Bag" blocks render as "Slot available — apply to host" linking
+  to `/get-involved/host-a-show`, with a live-computed open-hours banner
+  (`lib/content.ts#scheduleOpenStats`) rather than a hardcoded snapshot. Schedule cells colour-code
+  by `Show.type` where known (most shows don't have one yet).
+- **New IA** — `/listen`, `/about` (+`/team`, `/alumni`, `/news-department`, `/policies`),
+  `/contact`, `/get-involved` (+6 subpages), `/support` (+`donate`, `sponsor`, `sponsors`,
+  `supporters`, `shop`), `/events`, `/search`, `/media-portal`, `/open-door/tip`, and draft
+  `/privacy` `/cookies` `/accessibility` `/terms`. Old flat routes 301 to their new nested homes
+  (`next.config.mjs`) — including a redirect generated per-show from `content/shows.json`, so a
+  rename only needs updating in one place.
+- **`lib/content.ts#MIGRATED_SLUGS`** — slugs that used to render through the generic
+  `app/[slug]/page.tsx` and now have a dedicated route. Their `content/pages/*.md` source stays
+  (some dedicated pages still read it via `getPage()`), but the slug no longer appears in the
+  sitemap or the generic catch-all, so there's exactly one live URL per page.
+
+**What this pass deliberately did not fabricate** — real blockers stay real blockers, matching
+what the station's own (still mostly unfilled) content workbook confirms:
+
+| Gap | Where it shows | Needs |
+|---|---|---|
+| Stream URL / now-playing metadata | Player bar, on-air block | Stream provider (§7 below, unchanged) |
+| Payment processor | `/support/donate` falls back to a pre-filled email instead of checkout | Station manager decision |
+| Membership tiers & prices | `/support` states the gap instead of inventing tiers | Station manager |
+| Sponsorship rates | `/support/sponsor` links the stale 2020 PDF, doesn't invent new numbers | Station manager |
+| Show `type`, most descriptions/artwork | Schedule cells render uncoloured; show pages ask hosts directly | ~47 hosts |
+| Team photos/bios, Music Director's name, Board membership | `/about/team` | Station manager |
+| Legal pages | Drafted against PIPEDA/CASL/ACA per the brief, marked DRAFT | Lawyer + board review |
+| `/media-portal`, `/support/shop`, podcast feeds, `/members` | Stub "coming later" pages | Phase 4/5 — CMS, storage, editor |
+
+One correction worth flagging: the brief's own content workbook lists role emails as
+`news@chmr.ca`-style aliases and claims they're "as printed on chmr.ca/contact" — but the actual
+captured `content/pages/contact.md` (this repo's source of truth) has different addresses
+(`chmrnewsdirector@gmail.com`, etc.). `lib/config.ts#station.roles` uses what's actually live,
+not the workbook's aliases, to avoid misdirecting applications — flag this to the station.
+
 ---
 
 ## 1. Get it running
@@ -202,11 +251,11 @@ station rather than from a developer:
 
 | Item | Blocked on |
 |---|---|
-| Contact + music-submission forms | Email provider choice + API key (Resend/Postmark) |
-| Donation | A real payment link. The old site had none — `donate.html` said only "contact the station". |
-| Analytics | A new GA4 property ID |
-| Tockify events embed | Calendar ID; `/events` currently renders the Google Form |
-| **15 show descriptions** | Copy from the station — these programmes are on air with no description anywhere |
+| Contact, story-tip, accessibility-feedback and music-submission forms | All currently submit via `mailto:` (pre-filled, works today) rather than a server-side handler — needs an email provider choice + API key (Resend/Postmark) to go further |
+| Donation | Real checkout. `/support/donate` now captures amount/frequency and emails the station instead of one dead sentence, but still needs a payment processor — see `lib/config.ts#donationLink` |
+| Analytics | A new GA4 property ID — the cookie banner (`components/cookie-banner.tsx`) is ready to gate it |
+| Tockify events embed | Already embedded at `/events`; confirm the calendar ID is still current |
+| **~40 show descriptions/types/artwork** | Copy and category (`Show.type`) from each host — schedule colour-coding and show pages both depend on it |
 | CMS | Decision pending. Recommended: **Payload** for capability (needs Postgres + S3-compatible storage), or **Keystatic** for zero-infrastructure. **Avoid Decap CMS** — unpatched security issues; Sveltia CMS is its maintained successor. |
 
 Also carried over from the old site and unresolvable without the station:

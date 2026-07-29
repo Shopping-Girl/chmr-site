@@ -34,10 +34,8 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   return (
     <article className="mx-auto max-w-6xl px-4 py-12 md:py-16">
       <header className="mb-10">
-        <h1 className="text-4xl font-bold tracking-tight text-balance md:text-5xl">{page.title}</h1>
-        {page.description && (
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{page.description}</p>
-        )}
+        <h1 className="page-title">{page.title}</h1>
+        {page.description && <p className="lead mt-4">{page.description}</p>}
       </header>
 
       <Markdown>{page.body}</Markdown>

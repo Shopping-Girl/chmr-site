@@ -11,24 +11,24 @@ export function StationMap() {
 
   return (
     <section className="mt-12">
-      <h2 className="text-2xl font-bold tracking-tight">Find us</h2>
-      <p className="mt-2 text-muted-foreground">
-        {station.address.street}, {station.address.institution}
+      <h2 className="headline">Find us</h2>
+      <p className="mt-2 text-grey">
+        {station.studioAddress.street}, {station.studioAddress.institution}
         <br />
-        {station.address.city} {station.address.postal}
+        {station.studioAddress.city} {station.studioAddress.postal}
       </p>
       <iframe
         src={src}
-        title={`Map showing ${station.name} at ${station.address.street}`}
+        title={`Map showing ${station.name} at ${station.studioAddress.street}`}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
-        className="mt-5 h-96 w-full rounded-md border border-border"
+        className="mt-5 h-96 w-full rounded-[4px] border border-line"
       />
       <a
         href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
         target="_blank"
         rel="noreferrer"
-        className="mt-3 inline-block text-sm text-primary underline underline-offset-4"
+        className="mt-3 inline-block text-sm text-maroon underline underline-offset-4"
       >
         Open in Google Maps
       </a>

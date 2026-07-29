@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { ScheduleGrid } from '@/components/schedule-grid';
-import { getScheduleWithLinks } from '@/lib/content';
+import { RecruitmentBanner } from '@/components/recruitment-banner';
+import { getScheduleWithLinks, scheduleOpenStats } from '@/lib/content';
 import { station } from '@/lib/config';
 
 export const dynamicParams = false;
@@ -43,22 +44,22 @@ export default async function ScheduleDayPage({ params }: { params: Promise<{ da
   if (!resolved) notFound();
 
   const { schedule, day } = resolved;
+  const { openHours, totalHours } = scheduleOpenStats({ [day]: schedule.byDay[day] ?? [] });
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
-      <Link
-        href="/schedule"
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
-      >
+      <Link href="/schedule" className="inline-flex items-center gap-1.5 text-sm text-grey hover:text-foreground">
         <ArrowLeft className="size-4" /> Full week
       </Link>
 
-      <header className="mt-6 mb-10">
-        <h1 className="text-4xl font-bold tracking-tight md:text-5xl">{day}</h1>
-        <p className="mt-4 text-lg text-muted-foreground">
+      <header className="mt-6 mb-8">
+        <h1 className="page-title">{day}</h1>
+        <p className="lead mt-4">
           {station.name} {station.frequency} — {day} programming.
         </p>
       </header>
+
+      <RecruitmentBanner openHours={openHours} totalHours={totalHours} />
 
       <ScheduleGrid days={schedule.days} byDay={schedule.byDay} defaultDay={day} />
     </div>

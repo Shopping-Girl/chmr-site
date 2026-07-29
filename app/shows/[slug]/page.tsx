@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Globe, Mail } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
 import { getShow, getShows, getSchedule, isFiller, programmeSlug } from '@/lib/content';
 
 export const dynamicParams = false;
@@ -41,26 +39,21 @@ export default async function ShowPage({ params }: { params: Promise<{ slug: str
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 md:py-16">
-      <Link
-        href="/shows"
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
-      >
+      <Link href="/shows" className="inline-flex items-center gap-1.5 text-sm text-grey hover:text-foreground">
         <ArrowLeft className="size-4" /> All shows
       </Link>
 
       <header className="mt-6">
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-4xl font-bold tracking-tight text-balance md:text-5xl">{show.name}</h1>
-          {!onAir && <Badge variant="outline">Past programme</Badge>}
+        <div className="flex flex-wrap items-center gap-2">
+          {show.type && <span className="tag">{show.type}</span>}
+          {!onAir && <span className="tag" style={{ background: 'var(--line)', color: 'var(--ink)' }}>Past programme</span>}
         </div>
+        <h1 className="page-title mt-3">{show.name}</h1>
 
         {show.airings.length > 0 && (
           <ul className="mt-5 flex flex-wrap gap-2">
             {show.airings.map((a, i) => (
-              <li
-                key={`${a.day}-${a.start}-${i}`}
-                className="rounded-md border border-border bg-card px-3 py-1.5 font-mono text-sm"
-              >
+              <li key={`${a.day}-${a.start}-${i}`} className="rounded-[3px] border border-line bg-cream-lt px-3 py-1.5 font-mono text-sm">
                 {a.day} {a.start}–{a.end}
               </li>
             ))}
@@ -74,7 +67,7 @@ export default async function ShowPage({ params }: { params: Promise<{ slug: str
           alt=""
           loading="lazy"
           decoding="async"
-          className="mt-8 max-h-80 rounded-md border border-border object-contain"
+          className="mt-8 max-h-80 rounded-[4px] border border-line object-contain"
         />
       )}
 
@@ -85,9 +78,9 @@ export default async function ShowPage({ params }: { params: Promise<{ slug: str
           ))}
         </div>
       ) : (
-        <p className="mt-8 text-muted-foreground">
+        <p className="lead mt-8">
           A description for this programme hasn&apos;t been written yet.{' '}
-          <Link href="/contact" className="text-primary underline underline-offset-4">
+          <Link href="/contact" className="text-maroon underline underline-offset-4">
             Get in touch
           </Link>{' '}
           if you host it and would like one added.
@@ -95,35 +88,24 @@ export default async function ShowPage({ params }: { params: Promise<{ slug: str
       )}
 
       {(websites.length > 0 || emails.length > 0) && (
-        <>
-          <Separator className="my-8" />
-          <ul className="space-y-2 text-sm">
-            {websites.map((l) => (
-              <li key={l.value} className="flex items-center gap-2">
-                <Globe className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-                <a
-                  href={l.value}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-primary underline underline-offset-4 break-all"
-                >
-                  {l.label ?? l.value}
-                </a>
-              </li>
-            ))}
-            {emails.map((l) => (
-              <li key={l.value} className="flex items-center gap-2">
-                <Mail className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-                <a
-                  href={`mailto:${l.value}`}
-                  className="text-primary underline underline-offset-4 break-all"
-                >
-                  {l.value}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </>
+        <ul className="mt-8 space-y-2 border-t border-line pt-8 text-sm">
+          {websites.map((l) => (
+            <li key={l.value} className="flex items-center gap-2">
+              <Globe className="size-4 shrink-0 text-grey" aria-hidden />
+              <a href={l.value} target="_blank" rel="noreferrer" className="break-all text-maroon underline underline-offset-4">
+                {l.label ?? l.value}
+              </a>
+            </li>
+          ))}
+          {emails.map((l) => (
+            <li key={l.value} className="flex items-center gap-2">
+              <Mail className="size-4 shrink-0 text-grey" aria-hidden />
+              <a href={`mailto:${l.value}`} className="break-all text-maroon underline underline-offset-4">
+                {l.value}
+              </a>
+            </li>
+          ))}
+        </ul>
       )}
     </article>
   );

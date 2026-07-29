@@ -27,15 +27,51 @@ export async function getPage(slug: string): Promise<Page | null> {
   }
 }
 
+/**
+ * Slugs that used to render generically through app/[slug]/page.tsx and now
+ * have a dedicated, hand-built route under the new IA (CHMR_website_brief.md
+ * §4). Their content/pages/*.md files stay as source material for those
+ * routes but should not also render at their old flat URL or appear twice in
+ * the sitemap — the dedicated route (and next.config.mjs redirect) is
+ * authoritative now.
+ */
+export const MIGRATED_SLUGS = new Set([
+  'about',
+  'contact',
+  'alumni',
+  'events',
+  'volunteer',
+  'join-a-team',
+  'submit-your-music',
+  'digital-submissions',
+  'donate',
+  'advertising',
+  'member-resources',
+  'news',
+  'accessibility',
+  'open-door',
+]);
+
 export async function getAllPageSlugs(): Promise<string[]> {
   const files = await readdir(join(CONTENT, 'pages'));
-  return files.filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''));
+  return files
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => f.replace(/\.md$/, ''))
+    .filter((slug) => !MIGRATED_SLUGS.has(slug));
 }
 
 /* ------------------------------------------------------------------ shows */
 
 export type Airing = { day: string; start: string; end: string };
 export type ShowLink = { type: 'website' | 'email'; value: string; label?: string };
+
+/**
+ * The four schedule categories from CHMR_website_brief.md §2 and §5. Most shows
+ * don't have this yet — the station is collecting it from hosts — so it stays
+ * optional and untyped blocks render as plain, uncoloured schedule cells rather
+ * than guessing.
+ */
+export type ShowType = 'Music' | 'Spoken word' | 'Mixed' | 'News';
 
 export type Show = {
   slug: string;
@@ -45,6 +81,7 @@ export type Show = {
   links: ShowLink[];
   airings: Airing[];
   sourcePages: string[];
+  type?: ShowType;
 };
 
 export async function getShows(): Promise<Show[]> {
@@ -107,24 +144,49 @@ export function programmeSlug(name: string): string {
  * The schedule sheet and the show descriptions are maintained separately and have
  * drifted apart, so a programme in the grid may have no page. Resolve where we can
  * and render plain text where we cannot.
+ *
+ * "Mixed Bag" is the station's confirmed name for unclaimed time (brief §8): every
+ * such block is an *open slot*, not a programme, and is flagged `open` so the
+ * schedule can render "Slot available — apply to host" instead of a blank or
+ * automated-sounding cell.
  */
 export async function getScheduleWithLinks() {
   const [schedule, shows] = await Promise.all([getSchedule(), getShows()]);
-  const known = new Set(shows.map((s) => s.slug));
+  const byShowSlug = new Map(shows.map((s) => [s.slug, s]));
 
-  const byDay: Record<string, (ScheduleBlock & { slug: string | null; filler: boolean })[]> = {};
+  const byDay: Record<
+    string,
+    (ScheduleBlock & { slug: string | null; filler: boolean; open: boolean; type: ShowType | null })[]
+  > = {};
   for (const day of schedule.days) {
     byDay[day] = (schedule.byDay[day] ?? []).map((block) => {
       const slug = programmeSlug(block.programme);
+      const show = byShowSlug.get(slug);
+      const open = isFiller(block.programme);
       return {
         ...block,
-        programme: block.programme.split('\n')[0].trim(),
-        slug: known.has(slug) ? slug : null,
-        filler: isFiller(block.programme),
+        programme: open ? 'Slot available' : block.programme.split('\n')[0].trim(),
+        slug: !open && show ? slug : null,
+        filler: open,
+        open,
+        type: show?.type ?? null,
       };
     });
   }
   return { ...schedule, byDay };
+}
+
+/** Open vs. total broadcast hours across the week, for the recruitment banner. */
+export function scheduleOpenStats(byDay: Record<string, { durationMinutes: number; open: boolean }[]>) {
+  let openMinutes = 0;
+  let totalMinutes = 0;
+  for (const blocks of Object.values(byDay)) {
+    for (const block of blocks) {
+      totalMinutes += block.durationMinutes;
+      if (block.open) openMinutes += block.durationMinutes;
+    }
+  }
+  return { openHours: openMinutes / 60, totalHours: totalMinutes / 60 };
 }
 
 /** Shows that currently hold a slot in the live schedule, most-scheduled first. */

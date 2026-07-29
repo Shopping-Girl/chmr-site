@@ -8,12 +8,37 @@ export const station = {
   url: 'https://www.chmr.ca',
   requestLine: '(709) 864-7935',
   officeLine: '(709) 864-4777',
-  address: {
+  generalEmail: 'chmr@mun.ca',
+  /**
+   * Director emails as actually printed on the live chmr.ca/contact page
+   * (content/pages/contact.md, captured 28–29 July 2026) — capture/ is this
+   * repo's source of truth (Knowledge.MD §2). The station's own content
+   * workbook lists different-looking @chmr.ca aliases for these same roles
+   * and claims they're "as printed on chmr.ca/contact", which the capture
+   * contradicts; until the station confirms which is current, these use what
+   * is actually live rather than the workbook's aliases, to avoid misdirecting
+   * volunteer applications and story tips.
+   */
+  roles: {
+    stationManager: { name: 'Rhea Rollmann', email: 'chmrpd@gmail.com' },
+    programDirector: { name: 'Rhea Rollmann', email: 'chmrpd@gmail.com' },
+    newsDirector: { name: 'Colleen Power', email: 'chmrnewsdirector@gmail.com' },
+    musicDirector: { name: null as string | null, email: 'chmrmusicdirector@gmail.com' },
+    technicalDirector: { name: 'Kody Gardner', email: 'kody.gardner@boir.ca' },
+    openDoorHost: { name: 'Katarina Gavrilyuk', email: 'katarina.chmr@gmail.com' },
+  },
+  studioAddress: {
     street: '1 Arctic Ave, Floor 1',
     institution: 'Memorial University',
     city: "St. John's, NL",
     postal: 'A1B 0P4',
   },
+  mailingAddress: {
+    lines: ['CHMR-FM', 'Box A-119', 'Memorial University of Newfoundland'],
+    city: "St. John's, NL",
+    postal: 'A1C 5S7',
+  },
+  trainingRoom: 'Room UC-2009, University Centre, MUN campus',
   coordinates: { lat: 47.572691, lng: -52.734642 },
 } as const;
 
@@ -37,41 +62,103 @@ export const streamIsSecure = streamUrl.startsWith('https://');
 export const scheduleSourceNote =
   'Maintained by station volunteers in a shared spreadsheet and published here automatically.';
 
+/**
+ * Stand-in for the future Settings content record (CHMR_website_brief.md §5).
+ * `newsBandEnabled` is the switch that turns the homepage news band on once
+ * there is regular news output to put in it — flip it here until there is a
+ * real settings admin to flip it from.
+ */
+export const settings = {
+  newsBandEnabled: false,
+  sustainerGoal: null as number | null,
+  sustainerRaised: null as number | null,
+};
+
+/**
+ * The one-time and monthly payment link for /support/donate. No processor has
+ * been chosen yet (open question in the brief, §17.3), so this stays null and
+ * the donate page falls back to "contact the station directly" — the same
+ * config-flag pattern as `streamUrl` above. Setting it to a real checkout URL
+ * (Stripe Payment Link, PayPal.Me, etc.) switches the real button on with no
+ * code change.
+ */
+export const donationLink: string | null = null;
+
 type NavLink = { label: string; href: string };
 type NavItem = NavLink & { children?: NavLink[] };
 
 /**
- * Navigation. The old site had five top-level items whose links were literally
- * `http://#join`, `http://##community` and so on — broken hrefs papered over with a
- * `pointer-events: none` stylesheet. Every entry here resolves to a real page.
+ * Main navigation — the seven items in CHMR_website_brief.md §4. Portal lives
+ * at /media-portal (not a subdomain, so it shares audience and search ranking).
  */
 export const nav: NavItem[] = [
+  { label: 'Listen', href: '/listen' },
   { label: 'Shows', href: '/shows' },
   { label: 'Schedule', href: '/schedule' },
-  { label: 'Events', href: '/events' },
-  { label: 'About', href: '/about', children: [
-    { label: 'About CHMR', href: '/about' },
-    { label: 'Alumni Community', href: '/alumni' },
-    { label: 'News', href: '/news' },
-  ]},
-  { label: 'Get Involved', href: '/volunteer', children: [
-    { label: 'Volunteer', href: '/volunteer' },
-    { label: 'Join a Team', href: '/join-a-team' },
-    { label: 'Open Door', href: '/open-door' },
-    { label: 'Submit Your Music', href: '/submit-your-music' },
-    { label: 'Digital Submissions', href: '/digital-submissions' },
-    { label: 'Member Resources', href: '/member-resources' },
-  ]},
-  { label: 'Support', href: '/donate', children: [
-    { label: 'Donate', href: '/donate' },
-    { label: 'Advertising', href: '/advertising' },
-  ]},
-  { label: 'Contact', href: '/contact' },
+  { label: 'Open Door', href: '/open-door' },
+  { label: 'Media Portal', href: '/media-portal' },
+  {
+    label: 'Get Involved',
+    href: '/get-involved',
+    children: [
+      { label: 'Host a show', href: '/get-involved/host-a-show' },
+      { label: 'Volunteer', href: '/get-involved/volunteer' },
+      { label: 'Training', href: '/get-involved/training' },
+      { label: 'Submit your music', href: '/get-involved/submit-music' },
+      { label: 'Book a studio', href: '/get-involved/book-a-studio' },
+      { label: 'Submit an event', href: '/get-involved/events' },
+    ],
+  },
+  {
+    label: 'Support',
+    href: '/support',
+    children: [
+      { label: 'Become a member', href: '/support' },
+      { label: 'Donate', href: '/support/donate' },
+      { label: 'Sponsor us', href: '/support/sponsor' },
+      { label: 'Current sponsors', href: '/support/sponsors' },
+      { label: 'Supporters', href: '/support/supporters' },
+    ],
+  },
 ];
 
+/** Footer columns — About, Listen, Get Involved, Support (brief §3). */
+export const footerNav = {
+  listen: [
+    { label: 'How to listen', href: '/listen' },
+    { label: 'Shows', href: '/shows' },
+    { label: "This week's schedule", href: '/schedule' },
+    { label: 'Open Door', href: '/open-door' },
+  ],
+  getInvolved: [
+    { label: 'Host a show', href: '/get-involved/host-a-show' },
+    { label: 'Volunteer', href: '/get-involved/volunteer' },
+    { label: 'Submit your music', href: '/get-involved/submit-music' },
+    { label: 'Book a studio', href: '/get-involved/book-a-studio' },
+    { label: 'Events', href: '/events' },
+  ],
+  support: [
+    { label: 'Become a member', href: '/support' },
+    { label: 'Donate', href: '/support/donate' },
+    { label: 'Sponsor us', href: '/support/sponsor' },
+    { label: 'Supporters', href: '/support/supporters' },
+  ],
+  legal: [
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Cookies', href: '/cookies' },
+    { label: 'Accessibility', href: '/accessibility' },
+    { label: 'Terms', href: '/terms' },
+  ],
+} as const;
+
 export const externalLinks = {
-  facebook: 'https://www.facebook.com/chmrnews/',
+  facebook: 'https://www.facebook.com/chmrfm',
+  facebookNews: 'https://www.facebook.com/chmrnews/',
+  twitter: 'https://twitter.com/chmrmunradio',
   booking: 'https://chmr.roomzilla.me/home/schedule',
+  eventsCalendar: 'https://tockify.com/tkf2',
+  submitEvent: 'https://tockify.com/tkf2/submitEvent/9d3367269f6a449aa2986d548481a418',
+  trainingSignup: 'https://forms.gle/sDhS2HukpHTQmGnJ8',
   ncra: 'https://www.ncra.ca',
   mun: 'https://www.mun.ca',
 } as const;
