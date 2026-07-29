@@ -1,0 +1,20 @@
+# Normalise line endings for source, so the repo is consistent across platforms.
+* text=auto eol=lf
+
+# capture/ is a byte-exact archive of the live Weebly site and must never be
+# rewritten. Line-ending conversion would alter the captured HTML and defeat the
+# purpose of keeping it. Treat everything in there as opaque bytes.
+capture/** -text -diff
+
+# Binary assets.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.mp3 binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary

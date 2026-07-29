@@ -1,0 +1,767 @@
+{
+  "source": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRw7rKAtw8z0W4-4LUD20pHNTiPIZAx73yS5UIGH7YfXbzAkLzjZv65NPf7NvX6oawBXt3Lpmco8By0/pub?gid=0&single=true&output=csv",
+  "days": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "byDay": {
+    "Monday": [
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 420,
+        "endMinutes": 600,
+        "start": "07:00",
+        "end": "10:00",
+        "durationMinutes": 180
+      },
+      {
+        "programme": "Alternative Radio",
+        "startMinutes": 600,
+        "endMinutes": 660,
+        "start": "10:00",
+        "end": "11:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Democracy Now!",
+        "startMinutes": 660,
+        "endMinutes": 720,
+        "start": "11:00",
+        "end": "12:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Muse News",
+        "startMinutes": 720,
+        "endMinutes": 780,
+        "start": "12:00",
+        "end": "13:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Terra Informa",
+        "startMinutes": 780,
+        "endMinutes": 810,
+        "start": "13:00",
+        "end": "13:30",
+        "durationMinutes": 30
+      },
+      {
+        "programme": "WINGS",
+        "startMinutes": 810,
+        "endMinutes": 840,
+        "start": "13:30",
+        "end": "14:00",
+        "durationMinutes": 30
+      },
+      {
+        "programme": "Modern Jazz Today",
+        "startMinutes": 840,
+        "endMinutes": 960,
+        "start": "14:00",
+        "end": "16:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "The Write Project",
+        "startMinutes": 960,
+        "endMinutes": 990,
+        "start": "16:00",
+        "end": "16:30",
+        "durationMinutes": 30
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 990,
+        "endMinutes": 1140,
+        "start": "16:30",
+        "end": "19:00",
+        "durationMinutes": 150
+      },
+      {
+        "programme": "Yes B'y",
+        "startMinutes": 1140,
+        "endMinutes": 1200,
+        "start": "19:00",
+        "end": "20:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 1200,
+        "endMinutes": 1260,
+        "start": "20:00",
+        "end": "21:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Blind Date",
+        "startMinutes": 1260,
+        "endMinutes": 1320,
+        "start": "21:00",
+        "end": "22:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Black Atlantic Music",
+        "startMinutes": 1320,
+        "endMinutes": 1380,
+        "start": "22:00",
+        "end": "23:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "CanQueer",
+        "startMinutes": 1380,
+        "endMinutes": 1440,
+        "start": "23:00",
+        "end": "00:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Rainbow Country\n(12:00 - 2 am)",
+        "startMinutes": 1440,
+        "endMinutes": 1500,
+        "start": "00:00",
+        "end": "01:00",
+        "durationMinutes": 60
+      }
+    ],
+    "Tuesday": [
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 420,
+        "endMinutes": 600,
+        "start": "07:00",
+        "end": "10:00",
+        "durationMinutes": 180
+      },
+      {
+        "programme": "Points de Vue",
+        "startMinutes": 600,
+        "endMinutes": 660,
+        "start": "10:00",
+        "end": "11:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Democracy Now!",
+        "startMinutes": 660,
+        "endMinutes": 720,
+        "start": "11:00",
+        "end": "12:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Mid-Day Report",
+        "startMinutes": 720,
+        "endMinutes": 780,
+        "start": "12:00",
+        "end": "13:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Keepin It Cool With Katie",
+        "startMinutes": 780,
+        "endMinutes": 840,
+        "start": "13:00",
+        "end": "14:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Classical Tones",
+        "startMinutes": 840,
+        "endMinutes": 960,
+        "start": "14:00",
+        "end": "16:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 960,
+        "endMinutes": 1080,
+        "start": "16:00",
+        "end": "18:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "Jazz Pizzazz",
+        "startMinutes": 1080,
+        "endMinutes": 1140,
+        "start": "18:00",
+        "end": "19:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Jazz Links",
+        "startMinutes": 1140,
+        "endMinutes": 1200,
+        "start": "19:00",
+        "end": "20:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 1200,
+        "endMinutes": 1320,
+        "start": "20:00",
+        "end": "22:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "33, 45, 78",
+        "startMinutes": 1320,
+        "endMinutes": 1440,
+        "start": "22:00",
+        "end": "00:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 1440,
+        "endMinutes": 1500,
+        "start": "00:00",
+        "end": "01:00",
+        "durationMinutes": 60
+      }
+    ],
+    "Wednesday": [
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 420,
+        "endMinutes": 600,
+        "start": "07:00",
+        "end": "10:00",
+        "durationMinutes": 180
+      },
+      {
+        "programme": "This Way Out",
+        "startMinutes": 600,
+        "endMinutes": 660,
+        "start": "10:00",
+        "end": "11:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Democracy Now!",
+        "startMinutes": 660,
+        "endMinutes": 720,
+        "start": "11:00",
+        "end": "12:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Mid-Day Report",
+        "startMinutes": 720,
+        "endMinutes": 780,
+        "start": "12:00",
+        "end": "13:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "NCTRNL Radio",
+        "startMinutes": 780,
+        "endMinutes": 840,
+        "start": "13:00",
+        "end": "14:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Sports on the Rock",
+        "startMinutes": 840,
+        "endMinutes": 900,
+        "start": "14:00",
+        "end": "15:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "NewFound Records",
+        "startMinutes": 900,
+        "endMinutes": 960,
+        "start": "15:00",
+        "end": "16:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 960,
+        "endMinutes": 1020,
+        "start": "16:00",
+        "end": "17:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Open Air",
+        "startMinutes": 1020,
+        "endMinutes": 1140,
+        "start": "17:00",
+        "end": "19:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "Weekday Prepper Club",
+        "startMinutes": 1140,
+        "endMinutes": 1200,
+        "start": "19:00",
+        "end": "20:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "One Track Mind",
+        "startMinutes": 1200,
+        "endMinutes": 1260,
+        "start": "20:00",
+        "end": "21:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 1260,
+        "endMinutes": 1500,
+        "start": "21:00",
+        "end": "01:00",
+        "durationMinutes": 240
+      }
+    ],
+    "Thursday": [
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 420,
+        "endMinutes": 600,
+        "start": "07:00",
+        "end": "10:00",
+        "durationMinutes": 180
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 600,
+        "endMinutes": 660,
+        "start": "10:00",
+        "end": "11:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Democracy Now!",
+        "startMinutes": 660,
+        "endMinutes": 720,
+        "start": "11:00",
+        "end": "12:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Campus Connect",
+        "startMinutes": 720,
+        "endMinutes": 780,
+        "start": "12:00",
+        "end": "13:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Caribbean Connections",
+        "startMinutes": 780,
+        "endMinutes": 900,
+        "start": "13:00",
+        "end": "15:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 900,
+        "endMinutes": 1140,
+        "start": "15:00",
+        "end": "19:00",
+        "durationMinutes": 240
+      },
+      {
+        "programme": "Yes B'y!",
+        "startMinutes": 1140,
+        "endMinutes": 1200,
+        "start": "19:00",
+        "end": "20:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 1200,
+        "endMinutes": 1320,
+        "start": "20:00",
+        "end": "22:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "Can-Rock",
+        "startMinutes": 1320,
+        "endMinutes": 1440,
+        "start": "22:00",
+        "end": "00:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 1440,
+        "endMinutes": 1500,
+        "start": "00:00",
+        "end": "01:00",
+        "durationMinutes": 60
+      }
+    ],
+    "Friday": [
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 420,
+        "endMinutes": 480,
+        "start": "07:00",
+        "end": "08:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "The Friday Morning Markout",
+        "startMinutes": 480,
+        "endMinutes": 600,
+        "start": "08:00",
+        "end": "10:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "Blocks",
+        "startMinutes": 600,
+        "endMinutes": 660,
+        "start": "10:00",
+        "end": "11:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Democracy Now!",
+        "startMinutes": 660,
+        "endMinutes": 720,
+        "start": "11:00",
+        "end": "12:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Spot On",
+        "startMinutes": 720,
+        "endMinutes": 780,
+        "start": "12:00",
+        "end": "13:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Ring Rust",
+        "startMinutes": 780,
+        "endMinutes": 900,
+        "start": "13:00",
+        "end": "15:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "Uberswank",
+        "startMinutes": 900,
+        "endMinutes": 960,
+        "start": "15:00",
+        "end": "16:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 960,
+        "endMinutes": 1080,
+        "start": "16:00",
+        "end": "18:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "K-Bopping with Adam",
+        "startMinutes": 1080,
+        "endMinutes": 1140,
+        "start": "18:00",
+        "end": "19:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Blues Deluxe",
+        "startMinutes": 1140,
+        "endMinutes": 1200,
+        "start": "19:00",
+        "end": "20:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 1200,
+        "endMinutes": 1500,
+        "start": "20:00",
+        "end": "01:00",
+        "durationMinutes": 300
+      }
+    ],
+    "Saturday": [
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 420,
+        "endMinutes": 570,
+        "start": "07:00",
+        "end": "09:30",
+        "durationMinutes": 150
+      },
+      {
+        "programme": "This Way Out",
+        "startMinutes": 570,
+        "endMinutes": 600,
+        "start": "09:30",
+        "end": "10:00",
+        "durationMinutes": 30
+      },
+      {
+        "programme": "Terra Informa",
+        "startMinutes": 600,
+        "endMinutes": 630,
+        "start": "10:00",
+        "end": "10:30",
+        "durationMinutes": 30
+      },
+      {
+        "programme": "WINGS",
+        "startMinutes": 630,
+        "endMinutes": 660,
+        "start": "10:30",
+        "end": "11:00",
+        "durationMinutes": 30
+      },
+      {
+        "programme": "Roots, Branches, and Beyond",
+        "startMinutes": 660,
+        "endMinutes": 690,
+        "start": "11:00",
+        "end": "11:30",
+        "durationMinutes": 30
+      },
+      {
+        "programme": "NewFound Records",
+        "startMinutes": 690,
+        "endMinutes": 780,
+        "start": "11:30",
+        "end": "13:00",
+        "durationMinutes": 90
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 780,
+        "endMinutes": 960,
+        "start": "13:00",
+        "end": "16:00",
+        "durationMinutes": 180
+      },
+      {
+        "programme": "Mannlicher Carcano Radio Hour",
+        "startMinutes": 960,
+        "endMinutes": 1080,
+        "start": "16:00",
+        "end": "18:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 1080,
+        "endMinutes": 1140,
+        "start": "18:00",
+        "end": "19:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "World Beat Radio",
+        "startMinutes": 1140,
+        "endMinutes": 1200,
+        "start": "19:00",
+        "end": "20:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "The Putumayo World Music Hour",
+        "startMinutes": 1200,
+        "endMinutes": 1260,
+        "start": "20:00",
+        "end": "21:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 1260,
+        "endMinutes": 1380,
+        "start": "21:00",
+        "end": "23:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "Radio Goethe",
+        "startMinutes": 1380,
+        "endMinutes": 1440,
+        "start": "23:00",
+        "end": "00:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 1440,
+        "endMinutes": 1500,
+        "start": "00:00",
+        "end": "01:00",
+        "durationMinutes": 60
+      }
+    ],
+    "Sunday": [
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 420,
+        "endMinutes": 480,
+        "start": "07:00",
+        "end": "08:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Baroque and Beyond",
+        "startMinutes": 480,
+        "endMinutes": 600,
+        "start": "08:00",
+        "end": "10:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 600,
+        "endMinutes": 720,
+        "start": "10:00",
+        "end": "12:00",
+        "durationMinutes": 120
+      },
+      {
+        "programme": "Ukrainizer",
+        "startMinutes": 720,
+        "endMinutes": 780,
+        "start": "12:00",
+        "end": "13:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Jiggs Dinner",
+        "startMinutes": 780,
+        "endMinutes": 1020,
+        "start": "13:00",
+        "end": "17:00",
+        "durationMinutes": 240
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 1020,
+        "endMinutes": 1080,
+        "start": "17:00",
+        "end": "18:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "East Coast Countdown",
+        "startMinutes": 1080,
+        "endMinutes": 1140,
+        "start": "18:00",
+        "end": "19:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 1140,
+        "endMinutes": 1200,
+        "start": "19:00",
+        "end": "20:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Jazz Links",
+        "startMinutes": 1200,
+        "endMinutes": 1260,
+        "start": "20:00",
+        "end": "21:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Jazz Pizzazz(repeat)",
+        "startMinutes": 1260,
+        "endMinutes": 1320,
+        "start": "21:00",
+        "end": "22:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Black Atlantic Music",
+        "startMinutes": 1320,
+        "endMinutes": 1380,
+        "start": "22:00",
+        "end": "23:00",
+        "durationMinutes": 60
+      },
+      {
+        "programme": "Mixed Bag",
+        "startMinutes": 1380,
+        "endMinutes": 1500,
+        "start": "23:00",
+        "end": "01:00",
+        "durationMinutes": 120
+      }
+    ]
+  },
+  "programmes": [
+    "33, 45, 78",
+    "Alternative Radio",
+    "Baroque and Beyond",
+    "Black Atlantic Music",
+    "Blind Date",
+    "Blocks",
+    "Blues Deluxe",
+    "Campus Connect",
+    "Can-Rock",
+    "CanQueer",
+    "Caribbean Connections",
+    "Classical Tones",
+    "Democracy Now!",
+    "East Coast Countdown",
+    "Jazz Links",
+    "Jazz Pizzazz",
+    "Jazz Pizzazz(repeat)",
+    "Jiggs Dinner",
+    "K-Bopping with Adam",
+    "Keepin It Cool With Katie",
+    "Mannlicher Carcano Radio Hour",
+    "Mid-Day Report",
+    "Mixed Bag",
+    "Modern Jazz Today",
+    "Muse News",
+    "NCTRNL Radio",
+    "NewFound Records",
+    "One Track Mind",
+    "Open Air",
+    "Points de Vue",
+    "Radio Goethe",
+    "Rainbow Country\n(12:00 - 2 am)",
+    "Ring Rust",
+    "Roots, Branches, and Beyond",
+    "Sports on the Rock",
+    "Spot On",
+    "Terra Informa",
+    "The Friday Morning Markout",
+    "The Putumayo World Music Hour",
+    "The Write Project",
+    "This Way Out",
+    "Uberswank",
+    "Ukrainizer",
+    "Weekday Prepper Club",
+    "WINGS",
+    "World Beat Radio",
+    "Yes B'y",
+    "Yes B'y!"
+  ],
+  "slotCount": 252
+}

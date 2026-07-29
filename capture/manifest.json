@@ -1,0 +1,1214 @@
+{
+  "capturedFrom": "https://www.chmr.ca",
+  "pageCount": 89,
+  "assetCount": 127,
+  "support": [
+    {
+      "path": "/sitemap.xml",
+      "saved": "sitemap.xml",
+      "cached": false
+    },
+    {
+      "path": "/robots.txt",
+      "saved": "robots.txt",
+      "cached": false
+    },
+    {
+      "path": "/files/templateArtifacts.js",
+      "saved": "files/templateArtifacts.js",
+      "cached": false
+    },
+    {
+      "path": "/files/main_style.css",
+      "saved": "files/main_style.css",
+      "cached": false
+    },
+    {
+      "path": "/files/theme/plugins.js",
+      "saved": "files/theme/plugins.js",
+      "cached": false
+    },
+    {
+      "path": "/files/theme/custom.js",
+      "saved": "files/theme/custom.js",
+      "cached": false
+    }
+  ],
+  "pages": [
+    {
+      "url": "/world-beat-radio.html",
+      "saved": "world-beat-radio.html",
+      "title": "World Beat Radio - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96877
+    },
+    {
+      "url": "/mixed-bag.html",
+      "saved": "mixed-bag.html",
+      "title": "Mixed Bag - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96849
+    },
+    {
+      "url": "/jiggs-dinner.html",
+      "saved": "jiggs-dinner.html",
+      "title": "Jiggs Dinner - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96861
+    },
+    {
+      "url": "/33-45-78.html",
+      "saved": "33-45-78.html",
+      "title": "33, 45, 78 - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96016
+    },
+    {
+      "url": "/the-friday-morning-markout.html",
+      "saved": "the-friday-morning-markout.html",
+      "title": "The Friday Morning Markout - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96914
+    },
+    {
+      "url": "/donate.html",
+      "saved": "donate.html",
+      "title": "Donate - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96156
+    },
+    {
+      "url": "/sports-on-the-rock.html",
+      "saved": "sports-on-the-rock.html",
+      "title": "Sports on the Rock - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96882
+    },
+    {
+      "url": "/nctrnl-radio.html",
+      "saved": "nctrnl-radio.html",
+      "title": "NCTRNL Radio - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96861
+    },
+    {
+      "url": "/blind-date.html",
+      "saved": "blind-date.html",
+      "title": "Blind Date - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96853
+    },
+    {
+      "url": "/draft.html",
+      "saved": "draft.html",
+      "title": "Draft - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 98218
+    },
+    {
+      "url": "/baroque-and-beyond.html",
+      "saved": "baroque-and-beyond.html",
+      "title": "Baroque and Beyond - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96055
+    },
+    {
+      "url": "/newfound-records.html",
+      "saved": "newfound-records.html",
+      "title": "NewFound Records - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96874
+    },
+    {
+      "url": "/tuesday.html",
+      "saved": "tuesday.html",
+      "title": "Tuesday - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 103455
+    },
+    {
+      "url": "/the-putumayo-world-music-hour.html",
+      "saved": "the-putumayo-world-music-hour.html",
+      "title": "The Putumayo World Music Hour - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96926
+    },
+    {
+      "url": "/jazz-pizzazz.html",
+      "saved": "jazz-pizzazz.html",
+      "title": "Jazz Pizzazz - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96861
+    },
+    {
+      "url": "/for-members.html",
+      "saved": "for-members.html",
+      "title": "For members - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96058
+    },
+    {
+      "url": "/yes-by.html",
+      "saved": "yes-by.html",
+      "title": "Yes B'y! - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96846
+    },
+    {
+      "url": "/wings.html",
+      "saved": "wings.html",
+      "title": "WINGS - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96830
+    },
+    {
+      "url": "/mid-day-report.html",
+      "saved": "mid-day-report.html",
+      "title": "Mid-Day Report - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96869
+    },
+    {
+      "url": "/democracy-now.html",
+      "saved": "democracy-now.html",
+      "title": "Democracy Now! - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96867
+    },
+    {
+      "url": "/canqueer.html",
+      "saved": "canqueer.html",
+      "title": "CanQueer - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96842
+    },
+    {
+      "url": "/the-write-project.html",
+      "saved": "the-write-project.html",
+      "title": "The Write Project - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96881
+    },
+    {
+      "url": "/alternative-radio.html",
+      "saved": "alternative-radio.html",
+      "title": "Alternative Radio - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96051
+    },
+    {
+      "url": "/campus-connect.html",
+      "saved": "campus-connect.html",
+      "title": "Campus Connect - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96869
+    },
+    {
+      "url": "/monday.html",
+      "saved": "monday.html",
+      "title": "Monday - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 109450
+    },
+    {
+      "url": "/test1.html",
+      "saved": "test1.html",
+      "title": "Test - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 114564
+    },
+    {
+      "url": "/muse-news.html",
+      "saved": "muse-news.html",
+      "title": "Muse News - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96849
+    },
+    {
+      "url": "/east-coast-countdown.html",
+      "saved": "east-coast-countdown.html",
+      "title": "East Coast Countdown - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96890
+    },
+    {
+      "url": "/uberswank.html",
+      "saved": "uberswank.html",
+      "title": "Uberswank - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96849
+    },
+    {
+      "url": "/old-home.html",
+      "saved": "old-home.html",
+      "title": "Old home - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 114815
+    },
+    {
+      "url": "/rainbow-country.html",
+      "saved": "rainbow-country.html",
+      "title": "Rainbow Country - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96870
+    },
+    {
+      "url": "/contact.html",
+      "saved": "contact.html",
+      "title": "Contact - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 101626
+    },
+    {
+      "url": "/advertising.html",
+      "saved": "advertising.html",
+      "title": "Advertising - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 98112
+    },
+    {
+      "url": "/wednesday.html",
+      "saved": "wednesday.html",
+      "title": "Wednesday - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 103662
+    },
+    {
+      "url": "/blocks.html",
+      "saved": "blocks.html",
+      "title": "Blocks - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96834
+    },
+    {
+      "url": "/previos-sybmit.html",
+      "saved": "previos-sybmit.html",
+      "title": "Previos sybmit - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 100801
+    },
+    {
+      "url": "/become-part-of-a-team.html",
+      "saved": "become-part-of-a-team.html",
+      "title": "Become part of a team - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 112790
+    },
+    {
+      "url": "/member-resources1.html",
+      "saved": "member-resources1.html",
+      "title": "Member Resources - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 105354
+    },
+    {
+      "url": "/about1.html",
+      "saved": "about1.html",
+      "title": "About - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 113107
+    },
+    {
+      "url": "/modern-jazz-today.html",
+      "saved": "modern-jazz-today.html",
+      "title": "Modern Jazz Today - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96881
+    },
+    {
+      "url": "/submit-your-music.html",
+      "saved": "submit-your-music.html",
+      "title": "Submit Your Music - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 99113
+    },
+    {
+      "url": "/index.html",
+      "saved": "index.html",
+      "title": "CHMR-FM - Newfoundland's Only Alternative - Home",
+      "bytes": 133296
+    },
+    {
+      "url": "/jazzpizazz-163537.html",
+      "saved": "jazzpizazz-163537.html",
+      "title": "Jazz Pizazz - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96039
+    },
+    {
+      "url": "/about.html",
+      "saved": "about.html",
+      "title": "About - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 112097
+    },
+    {
+      "url": "/8203digital-submissions.html",
+      "saved": "8203digital-submissions.html",
+      "title": "&#8203;Digital Submissions: - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96372
+    },
+    {
+      "url": "/member-resources.html",
+      "saved": "member-resources.html",
+      "title": "Member Resources - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 126143
+    },
+    {
+      "url": "/points-de-vue.html",
+      "saved": "points-de-vue.html",
+      "title": "Points de Vue - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96865
+    },
+    {
+      "url": "/spot-on.html",
+      "saved": "spot-on.html",
+      "title": "Spot On - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96841
+    },
+    {
+      "url": "/jazzpizazz.html",
+      "saved": "jazzpizazz.html",
+      "title": "Jazz Pizazz - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96025
+    },
+    {
+      "url": "/sunday.html",
+      "saved": "sunday.html",
+      "title": "Sunday - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 102008
+    },
+    {
+      "url": "/our-team.html",
+      "saved": "our-team.html",
+      "title": "Our Team - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96902
+    },
+    {
+      "url": "/ukrainizer.html",
+      "saved": "ukrainizer.html",
+      "title": "Ukrainizer - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96853
+    },
+    {
+      "url": "/full-schedule.html",
+      "saved": "full-schedule.html",
+      "title": "Full Schedule - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 111269
+    },
+    {
+      "url": "/roots-branches-and-beyond.html",
+      "saved": "roots-branches-and-beyond.html",
+      "title": "Roots, Branches, and Beyond - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96914
+    },
+    {
+      "url": "/this-way-out.html",
+      "saved": "this-way-out.html",
+      "title": "This Way Out - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96861
+    },
+    {
+      "url": "/test.html",
+      "saved": "test.html",
+      "title": "Test - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 114562
+    },
+    {
+      "url": "/k-bopping-with-adam.html",
+      "saved": "k-bopping-with-adam.html",
+      "title": "K-Bopping with Adam - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96889
+    },
+    {
+      "url": "/jazz-links.html",
+      "saved": "jazz-links.html",
+      "title": "Jazz Links - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96850
+    },
+    {
+      "url": "/weekday-prepper-club.html",
+      "saved": "weekday-prepper-club.html",
+      "title": "Weekday Prepper Club - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96893
+    },
+    {
+      "url": "/shows.html",
+      "saved": "shows.html",
+      "title": "Shows - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 98016
+    },
+    {
+      "url": "/chmr-alumni-community.html",
+      "saved": "chmr-alumni-community.html",
+      "title": "CHMR alumni community - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 121234
+    },
+    {
+      "url": "/open-air.html",
+      "saved": "open-air.html",
+      "title": "Open Air - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96842
+    },
+    {
+      "url": "/ring-rust.html",
+      "saved": "ring-rust.html",
+      "title": "Ring Rust - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96846
+    },
+    {
+      "url": "/can-rock.html",
+      "saved": "can-rock.html",
+      "title": "Can-Rock - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96845
+    },
+    {
+      "url": "/blues-deluxe.html",
+      "saved": "blues-deluxe.html",
+      "title": "Blues Deluxe - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96861
+    },
+    {
+      "url": "/radio-goethe.html",
+      "saved": "radio-goethe.html",
+      "title": "Radio Goethe - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96858
+    },
+    {
+      "url": "/volunteer.html",
+      "saved": "volunteer.html",
+      "title": "Volunteer - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 104402
+    },
+    {
+      "url": "/classical-tones.html",
+      "saved": "classical-tones.html",
+      "title": "Classical Tones - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96873
+    },
+    {
+      "url": "/mannlicher-carcano-radio-hour.html",
+      "saved": "mannlicher-carcano-radio-hour.html",
+      "title": "Mannlicher Carcano Radio Hour - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96929
+    },
+    {
+      "url": "/news.html",
+      "saved": "news.html",
+      "title": "News - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96740
+    },
+    {
+      "url": "/open-door.html",
+      "saved": "open-door.html",
+      "title": "Open Door - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 107568
+    },
+    {
+      "url": "/events.html",
+      "saved": "events.html",
+      "title": "Events - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 101586
+    },
+    {
+      "url": "/saturday.html",
+      "saved": "saturday.html",
+      "title": "Saturday - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 104398
+    },
+    {
+      "url": "/thursday.html",
+      "saved": "thursday.html",
+      "title": "Thursday - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 104591
+    },
+    {
+      "url": "/terra-informa.html",
+      "saved": "terra-informa.html",
+      "title": "Terra Informa - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96865
+    },
+    {
+      "url": "/friday.html",
+      "saved": "friday.html",
+      "title": "Friday - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 107641
+    },
+    {
+      "url": "/full-schedule1.html",
+      "saved": "full-schedule1.html",
+      "title": "Full Schedule - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96783
+    },
+    {
+      "url": "/hide.html",
+      "saved": "hide.html",
+      "title": "HIDE - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96775
+    },
+    {
+      "url": "/caribbean-connections.html",
+      "saved": "caribbean-connections.html",
+      "title": "Caribbean Connections - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96897
+    },
+    {
+      "url": "/listen-live.html",
+      "saved": "listen-live.html",
+      "title": "Listen Live - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96027
+    },
+    {
+      "url": "/hide-all-the-shows.html",
+      "saved": "hide-all-the-shows.html",
+      "title": "hide all the shows - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96885
+    },
+    {
+      "url": "/black-atlantic-music.html",
+      "saved": "black-atlantic-music.html",
+      "title": "Black Atlantic Music - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96893
+    },
+    {
+      "url": "/one-track-mind.html",
+      "saved": "one-track-mind.html",
+      "title": "One Track Mind - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96869
+    },
+    {
+      "url": "/product.html",
+      "saved": "product.html",
+      "title": "Support Campus/Community Radio in St. John's!",
+      "bytes": 107587
+    },
+    {
+      "url": "/player.html",
+      "saved": "player.html",
+      "title": "Player - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96006
+    },
+    {
+      "url": "/player1.html",
+      "saved": "player1.html",
+      "title": "Player - CHMR-FM - Newfoundland's Only Alternative",
+      "bytes": 96009
+    },
+    {
+      "url": "/store/p1/Support_Campus%2FCommunity_Radio_in_St._John%27s%21.html",
+      "saved": "store/p1/Support_Campus/Community_Radio_in_St._John's!.html",
+      "title": "Support Campus/Community Radio in St. John's!",
+      "bytes": 107587
+    },
+    {
+      "url": "/store/c1/Featured_Products.html",
+      "saved": "store/c1/Featured_Products.html",
+      "title": "Featured Products",
+      "bytes": 96520
+    },
+    {
+      "url": "/store/c2/Music.html",
+      "saved": "store/c2/Music.html",
+      "title": "Music",
+      "bytes": 96494
+    }
+  ],
+  "assets": [
+    {
+      "ref": "/uploads/4/0/4/1/40417335/3_6.jpg",
+      "saved": "uploads/4/0/4/1/40417335/3_6.jpg",
+      "bytes": 144863
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/4_6.jpg",
+      "saved": "uploads/4/0/4/1/40417335/4_6.jpg",
+      "bytes": 117330
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/586157487-1590314642339022-1031249639536709092-n_orig.jpg",
+      "saved": "uploads/4/0/4/1/40417335/586157487-1590314642339022-1031249639536709092-n_orig.jpg",
+      "bytes": 112904
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/5_5.jpg",
+      "saved": "uploads/4/0/4/1/40417335/5_5.jpg",
+      "bytes": 85080
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/5_6.jpg",
+      "saved": "uploads/4/0/4/1/40417335/5_6.jpg",
+      "bytes": 85080
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/728x90h_3.jpg",
+      "saved": "uploads/4/0/4/1/40417335/728x90h_3.jpg",
+      "bytes": 20805
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/728x90h_4.jpg",
+      "saved": "uploads/4/0/4/1/40417335/728x90h_4.jpg",
+      "bytes": 20805
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/728x90h_5.jpg",
+      "saved": "uploads/4/0/4/1/40417335/728x90h_5.jpg",
+      "bytes": 20805
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/728x90h_6.jpg",
+      "saved": "uploads/4/0/4/1/40417335/728x90h_6.jpg",
+      "bytes": 20805
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/873456129.png",
+      "saved": "uploads/4/0/4/1/40417335/873456129.png",
+      "bytes": 125332,
+      "orig": "uploads/4/0/4/1/40417335/873456129_orig.png",
+      "origBytes": 125529
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/advertise_1.jpeg",
+      "saved": "uploads/4/0/4/1/40417335/advertise_1.jpeg",
+      "bytes": 3975
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/advertise_2.jpeg",
+      "saved": "uploads/4/0/4/1/40417335/advertise_2.jpeg",
+      "bytes": 3975
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/advertise_3.jpeg",
+      "saved": "uploads/4/0/4/1/40417335/advertise_3.jpeg",
+      "bytes": 3975
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/advertising.pdf",
+      "saved": "uploads/4/0/4/1/40417335/advertising.pdf",
+      "bytes": 376490
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/advertising_information_2025.pdf",
+      "saved": "uploads/4/0/4/1/40417335/advertising_information_2025.pdf",
+      "bytes": 107462
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/advertising_rate_sheet_sept_2020.pdf",
+      "saved": "uploads/4/0/4/1/40417335/advertising_rate_sheet_sept_2020.pdf",
+      "bytes": 176740
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/anc_sports_day_07_2026_final_1.mp3",
+      "saved": "uploads/4/0/4/1/40417335/anc_sports_day_07_2026_final_1.mp3",
+      "bytes": 6062131
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/ballroom_story_1_final.mp3",
+      "saved": "uploads/4/0/4/1/40417335/ballroom_story_1_final.mp3",
+      "bytes": 15904416
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/board_1.jpg",
+      "saved": "uploads/4/0/4/1/40417335/board_1.jpg",
+      "bytes": 205513
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/board_2.jpg",
+      "saved": "uploads/4/0/4/1/40417335/board_2.jpg",
+      "bytes": 205513
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/board_3.jpg",
+      "saved": "uploads/4/0/4/1/40417335/board_3.jpg",
+      "bytes": 205513
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/chmr-antenna-2016_orig.jpg",
+      "saved": "uploads/4/0/4/1/40417335/chmr-antenna-2016_orig.jpg",
+      "bytes": 52638
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/chmr-mcr-2004_1.jpg",
+      "saved": "uploads/4/0/4/1/40417335/chmr-mcr-2004_1.jpg",
+      "bytes": 273216,
+      "orig": "uploads/4/0/4/1/40417335/chmr-mcr-2004_1_orig.jpg",
+      "origBytes": 273216
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/chmr-mcr-2004_orig.jpg",
+      "saved": "uploads/4/0/4/1/40417335/chmr-mcr-2004_orig.jpg",
+      "bytes": 273216
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/chmr-mcr-2010_1.jpg",
+      "saved": "uploads/4/0/4/1/40417335/chmr-mcr-2010_1.jpg",
+      "bytes": 292699
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/chmr-mcr-2010_orig.jpg",
+      "saved": "uploads/4/0/4/1/40417335/chmr-mcr-2010_orig.jpg",
+      "bytes": 292699
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/chmr-sign-c2000_1.jpg",
+      "saved": "uploads/4/0/4/1/40417335/chmr-sign-c2000_1.jpg",
+      "bytes": 242183
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/chmr-sign-c2000_orig.jpg",
+      "saved": "uploads/4/0/4/1/40417335/chmr-sign-c2000_orig.jpg",
+      "bytes": 242183
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/chmr2_orig.png",
+      "saved": "uploads/4/0/4/1/40417335/chmr2_orig.png",
+      "bytes": 34017
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/community_1.jpeg",
+      "saved": "uploads/4/0/4/1/40417335/community_1.jpeg",
+      "bytes": 7560
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/community_2.jpeg",
+      "saved": "uploads/4/0/4/1/40417335/community_2.jpeg",
+      "bytes": 7560
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/community_3.jpeg",
+      "saved": "uploads/4/0/4/1/40417335/community_3.jpeg",
+      "bytes": 7560
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/computerquickstart.pdf",
+      "saved": "uploads/4/0/4/1/40417335/computerquickstart.pdf",
+      "bytes": 1052452
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/computerquickstart_1.pdf",
+      "saved": "uploads/4/0/4/1/40417335/computerquickstart_1.pdf",
+      "bytes": 1052452
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/democracynow_1.png",
+      "saved": "uploads/4/0/4/1/40417335/democracynow_1.png",
+      "bytes": 5862
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/editor/chmr-lobby-c1990.jpg?1513193268",
+      "saved": "uploads/4/0/4/1/40417335/editor/chmr-lobby-c1990.jpg",
+      "bytes": 19090
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/editor/chmr-lobby-c1990_1.jpg",
+      "saved": "uploads/4/0/4/1/40417335/editor/chmr-lobby-c1990_1.jpg",
+      "bytes": 19090
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/editor/chmr-production-tsc-studios-c1970s.jpg?1513192845",
+      "saved": "uploads/4/0/4/1/40417335/editor/chmr-production-tsc-studios-c1970s.jpg",
+      "bytes": 30999
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/editor/craig-building-new-studios-1999-lopoking-toward-mcr.jpg?1513195160",
+      "saved": "uploads/4/0/4/1/40417335/editor/craig-building-new-studios-1999-lopoking-toward-mcr.jpg",
+      "bytes": 44250
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/editor/mun-logo-pantone-stratum-web-optimized-jpg.webp?1770954364",
+      "saved": "uploads/4/0/4/1/40417335/editor/mun-logo-pantone-stratum-web-optimized-jpg.webp",
+      "bytes": 2020
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/editor/screenshot-2025-11-18-at-18-54-08.png?1763504711",
+      "saved": "uploads/4/0/4/1/40417335/editor/screenshot-2025-11-18-at-18-54-08.png",
+      "bytes": 94578
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/editor/screenshot-2025-11-18-at-19-07-30.png?1763506257",
+      "saved": "uploads/4/0/4/1/40417335/editor/screenshot-2025-11-18-at-19-07-30.png",
+      "bytes": 102019
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/editor/screenshot-2025-11-18-at-19-09-32.png?1763505627",
+      "saved": "uploads/4/0/4/1/40417335/editor/screenshot-2025-11-18-at-19-09-32.png",
+      "bytes": 104169
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/editor/screenshot-2025-11-18-at-19-19-30.png?1763506588",
+      "saved": "uploads/4/0/4/1/40417335/editor/screenshot-2025-11-18-at-19-19-30.png",
+      "bytes": 142556
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/imediafornews.pdf",
+      "saved": "uploads/4/0/4/1/40417335/imediafornews.pdf",
+      "bytes": 914075
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/img-7433_orig.jpg",
+      "saved": "uploads/4/0/4/1/40417335/img-7433_orig.jpg",
+      "bytes": 360195
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/importing_news_to_the_database_and_the_log.pdf",
+      "saved": "uploads/4/0/4/1/40417335/importing_news_to_the_database_and_the_log.pdf",
+      "bytes": 4225740
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/listen-now-button_1.jpg",
+      "saved": "uploads/4/0/4/1/40417335/listen-now-button_1.jpg",
+      "bytes": 12781
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/listen-now-button_2.jpg",
+      "saved": "uploads/4/0/4/1/40417335/listen-now-button_2.jpg",
+      "bytes": 12781
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/listen-now-button_3.jpg",
+      "saved": "uploads/4/0/4/1/40417335/listen-now-button_3.jpg",
+      "bytes": 12781
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/memorial2_3.png",
+      "saved": "uploads/4/0/4/1/40417335/memorial2_3.png",
+      "bytes": 4789
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/memorial2_4.png",
+      "saved": "uploads/4/0/4/1/40417335/memorial2_4.png",
+      "bytes": 4789
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/memorial2_5.png",
+      "saved": "uploads/4/0/4/1/40417335/memorial2_5.png",
+      "bytes": 4789
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/music_1.jpeg",
+      "saved": "uploads/4/0/4/1/40417335/music_1.jpeg",
+      "bytes": 4649
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/music_2.jpeg",
+      "saved": "uploads/4/0/4/1/40417335/music_2.jpeg",
+      "bytes": 4649
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/music_3.jpeg",
+      "saved": "uploads/4/0/4/1/40417335/music_3.jpeg",
+      "bytes": 4649
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/ncramemberwebbadge_1.gif",
+      "saved": "uploads/4/0/4/1/40417335/ncramemberwebbadge_1.gif",
+      "bytes": 4853
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/ncramemberwebbadge_2.gif",
+      "saved": "uploads/4/0/4/1/40417335/ncramemberwebbadge_2.gif",
+      "bytes": 4853
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/ncramemberwebbadge_3.gif",
+      "saved": "uploads/4/0/4/1/40417335/ncramemberwebbadge_3.gif",
+      "bytes": 4853
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/new_advertising_rate_sheet.pdf",
+      "saved": "uploads/4/0/4/1/40417335/new_advertising_rate_sheet.pdf",
+      "bytes": 138211
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/only-alternative5_3.png",
+      "saved": "uploads/4/0/4/1/40417335/only-alternative5_3.png",
+      "bytes": 5117
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/only-alternative5_4.png",
+      "saved": "uploads/4/0/4/1/40417335/only-alternative5_4.png",
+      "bytes": 5117
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/only-alternative5_5.png",
+      "saved": "uploads/4/0/4/1/40417335/only-alternative5_5.png",
+      "bytes": 5117
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/open-door-banner_orig.png",
+      "saved": "uploads/4/0/4/1/40417335/open-door-banner_orig.png",
+      "bytes": 35599
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/photo-2026-07-20-09-30-59_orig.jpeg",
+      "saved": "uploads/4/0/4/1/40417335/photo-2026-07-20-09-30-59_orig.jpeg",
+      "bytes": 262499
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/playlistquickstart.pdf",
+      "saved": "uploads/4/0/4/1/40417335/playlistquickstart.pdf",
+      "bytes": 282698
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/playlistquickstart_1.pdf",
+      "saved": "uploads/4/0/4/1/40417335/playlistquickstart_1.pdf",
+      "bytes": 282698
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/policies_and_procedures_mar_9_2022.pdf",
+      "saved": "uploads/4/0/4/1/40417335/policies_and_procedures_mar_9_2022.pdf",
+      "bytes": 107059
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/practiceguide.pdf",
+      "saved": "uploads/4/0/4/1/40417335/practiceguide.pdf",
+      "bytes": 51540
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/practiceguide_1.pdf",
+      "saved": "uploads/4/0/4/1/40417335/practiceguide_1.pdf",
+      "bytes": 51540
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/430458887-1091556248793609-6245696969217372320-n.jpg?1710508036",
+      "saved": "uploads/4/0/4/1/40417335/published/430458887-1091556248793609-6245696969217372320-n.jpg",
+      "bytes": 18835
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/430458887-419800900444467-8270870818756729604-n.jpg?1710508009",
+      "saved": "uploads/4/0/4/1/40417335/published/430458887-419800900444467-8270870818756729604-n.jpg",
+      "bytes": 13489
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/432187507-948347179725626-3765595160506000391-n.jpg?1710508067",
+      "saved": "uploads/4/0/4/1/40417335/published/432187507-948347179725626-3765595160506000391-n.jpg",
+      "bytes": 24263
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/carsick-logo-2.png?1736878410",
+      "saved": "uploads/4/0/4/1/40417335/published/carsick-logo-2.png",
+      "bytes": 18034
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/cbc-radio-interview-2016.webp?1763746448",
+      "saved": "uploads/4/0/4/1/40417335/published/cbc-radio-interview-2016.webp",
+      "bytes": 8326
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/chmr-antenna-2016_1.jpg?1763413516",
+      "saved": "uploads/4/0/4/1/40417335/published/chmr-antenna-2016_1.jpg",
+      "bytes": 21348
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/chmr-production-tsc-studios-c1970s_1.jpg",
+      "saved": "uploads/4/0/4/1/40417335/published/chmr-production-tsc-studios-c1970s_1.jpg",
+      "bytes": 30999
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/chmr-top-logo-w-tag.png?1774223771",
+      "saved": "uploads/4/0/4/1/40417335/published/chmr-top-logo-w-tag.png",
+      "bytes": 35970
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/craig-building-new-studios-1999-lopoking-toward-mcr_1.jpg",
+      "saved": "uploads/4/0/4/1/40417335/published/craig-building-new-studios-1999-lopoking-toward-mcr_1.jpg",
+      "bytes": 44250
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/cwu-redesigned-logo.jpg?1567700223",
+      "saved": "uploads/4/0/4/1/40417335/published/cwu-redesigned-logo.jpg",
+      "bytes": 6905
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/img-20240115-113207.jpg?1713533074",
+      "saved": "uploads/4/0/4/1/40417335/published/img-20240115-113207.jpg",
+      "bytes": 15846
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/jazz-link-logo.png?1666096477",
+      "saved": "uploads/4/0/4/1/40417335/published/jazz-link-logo.png",
+      "bytes": 71256
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/jazz-link-logo.png?1666096598",
+      "saved": "uploads/4/0/4/1/40417335/published/jazz-link-logo.png",
+      "bytes": 71256
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/large-munsu-logo-with-tag_4.png",
+      "saved": "uploads/4/0/4/1/40417335/published/large-munsu-logo-with-tag_4.png",
+      "bytes": 12958
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/large-munsu-logo-with-tag_5.png",
+      "saved": "uploads/4/0/4/1/40417335/published/large-munsu-logo-with-tag_5.png",
+      "bytes": 12958
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/large-munsu-logo-with-tag_6.png",
+      "saved": "uploads/4/0/4/1/40417335/published/large-munsu-logo-with-tag_6.png",
+      "bytes": 12958
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/modernjazztoday_1.jpg",
+      "saved": "uploads/4/0/4/1/40417335/published/modernjazztoday_1.jpg",
+      "bytes": 7095
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/ncramemberwebbadge.gif?1770954397",
+      "saved": "uploads/4/0/4/1/40417335/published/ncramemberwebbadge.gif",
+      "bytes": 9384
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/newfound-records_2.jpg",
+      "saved": "uploads/4/0/4/1/40417335/published/newfound-records_2.jpg",
+      "bytes": 6543
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/photo-2026-07-07-14-42-49.jpeg?1784810313",
+      "saved": "uploads/4/0/4/1/40417335/published/photo-2026-07-07-14-42-49.jpeg",
+      "bytes": 135339
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/screen-shot-2021-01-05-at-10-24-24-am.png?1704898278",
+      "saved": "uploads/4/0/4/1/40417335/published/screen-shot-2021-01-05-at-10-24-24-am.png",
+      "bytes": 23651
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-14-42-45.png?1763503249",
+      "saved": "uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-14-42-45.png",
+      "bytes": 132760
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-18-29-20.png?1763504211",
+      "saved": "uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-18-29-20.png",
+      "bytes": 195638
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-18-31-53.png?1763504158",
+      "saved": "uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-18-31-53.png",
+      "bytes": 204640
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-18-34-55.png?1763504175",
+      "saved": "uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-18-34-55.png",
+      "bytes": 182759
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-18-41-38.png?1763504194",
+      "saved": "uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-18-41-38.png",
+      "bytes": 402482
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-18-51-21.png?1763504519",
+      "saved": "uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-18-51-21.png",
+      "bytes": 389165
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-18-58-00.png?1763504989",
+      "saved": "uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-18-58-00.png",
+      "bytes": 651685
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-19-12-58.png?1763557035",
+      "saved": "uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-19-12-58.png",
+      "bytes": 177373
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-19-25-22.png?1763506880",
+      "saved": "uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-19-25-22.png",
+      "bytes": 656407
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-19-40-20.png?1763507490",
+      "saved": "uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-19-40-20.png",
+      "bytes": 847597
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-19-45-31.png?1763507779",
+      "saved": "uploads/4/0/4/1/40417335/published/screenshot-2025-11-18-at-19-45-31.png",
+      "bytes": 456887
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/tsc-studios-mcr-c1986.jpg?1763406624",
+      "saved": "uploads/4/0/4/1/40417335/published/tsc-studios-mcr-c1986.jpg",
+      "bytes": 26468
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/tsc-studios-production-room-c1980.jpg?1763406629",
+      "saved": "uploads/4/0/4/1/40417335/published/tsc-studios-production-room-c1980.jpg",
+      "bytes": 22843
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/tsc-studios-production-room-c1980_1.jpg?1763413843",
+      "saved": "uploads/4/0/4/1/40417335/published/tsc-studios-production-room-c1980_1.jpg",
+      "bytes": 44922
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/published/untitled-design-12.png?1764006610",
+      "saved": "uploads/4/0/4/1/40417335/published/untitled-design-12.png",
+      "bytes": 165345
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/pxl-20260710-113754230_orig.jpg",
+      "saved": "uploads/4/0/4/1/40417335/pxl-20260710-113754230_orig.jpg",
+      "bytes": 203475
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/radioplayer-logo-bw_3.png",
+      "saved": "uploads/4/0/4/1/40417335/radioplayer-logo-bw_3.png",
+      "bytes": 4326
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/radioplayer-logo-bw_4.png",
+      "saved": "uploads/4/0/4/1/40417335/radioplayer-logo-bw_4.png",
+      "bytes": 4326
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/radioplayer-logo-bw_5.png",
+      "saved": "uploads/4/0/4/1/40417335/radioplayer-logo-bw_5.png",
+      "bytes": 4326
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/regatta-coverage-1-early-80-s_1.jpg",
+      "saved": "uploads/4/0/4/1/40417335/regatta-coverage-1-early-80-s_1.jpg",
+      "bytes": 177822
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/regatta-coverage-1-early-80-s_orig.jpg",
+      "saved": "uploads/4/0/4/1/40417335/regatta-coverage-1-early-80-s_orig.jpg",
+      "bytes": 177822
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/reunion-supplement-2012-chmr-shot_1.jpg",
+      "saved": "uploads/4/0/4/1/40417335/reunion-supplement-2012-chmr-shot_1.jpg",
+      "bytes": 240327
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/reunion-supplement-2012-chmr-shot_orig.jpg",
+      "saved": "uploads/4/0/4/1/40417335/reunion-supplement-2012-chmr-shot_orig.jpg",
+      "bytes": 240327
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/screenshot-2025-11-18-at-14-37-49_orig.png",
+      "saved": "uploads/4/0/4/1/40417335/screenshot-2025-11-18-at-14-37-49_orig.png",
+      "bytes": 1025771
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/screenshot-2025-11-18-at-19-37-19_orig.png",
+      "saved": "uploads/4/0/4/1/40417335/screenshot-2025-11-18-at-19-37-19_orig.png",
+      "bytes": 1281913
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/screenshot-2025-11-20-at-19-32-20_orig.png",
+      "saved": "uploads/4/0/4/1/40417335/screenshot-2025-11-20-at-19-32-20_orig.png",
+      "bytes": 931747
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/somestutter-transparent-277x300_orig.png",
+      "saved": "uploads/4/0/4/1/40417335/somestutter-transparent-277x300_orig.png",
+      "bytes": 19125
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/tombolo_final_3.mp3",
+      "saved": "uploads/4/0/4/1/40417335/tombolo_final_3.mp3",
+      "bytes": 10013432
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/trainingclass_orig.jpg",
+      "saved": "uploads/4/0/4/1/40417335/trainingclass_orig.jpg",
+      "bytes": 65775
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/tsc-studios-mcr-c1986_1.jpg",
+      "saved": "uploads/4/0/4/1/40417335/tsc-studios-mcr-c1986_1.jpg",
+      "bytes": 175293
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/untitled-design-13_orig.png",
+      "saved": "uploads/4/0/4/1/40417335/untitled-design-13_orig.png",
+      "bytes": 178
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/untitled-design-14_orig.png",
+      "saved": "uploads/4/0/4/1/40417335/untitled-design-14_orig.png",
+      "bytes": 178
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/volunteerregistrationform.pdf",
+      "saved": "uploads/4/0/4/1/40417335/volunteerregistrationform.pdf",
+      "bytes": 23770
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/volunteerregistrationform_1.pdf",
+      "saved": "uploads/4/0/4/1/40417335/volunteerregistrationform_1.pdf",
+      "bytes": 23770
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/weekday-prepper-club_orig.png",
+      "saved": "uploads/4/0/4/1/40417335/weekday-prepper-club_orig.png",
+      "bytes": 12860
+    },
+    {
+      "ref": "/uploads/4/0/4/1/40417335/yes-by-logo_orig.png",
+      "saved": "uploads/4/0/4/1/40417335/yes-by-logo_orig.png",
+      "bytes": 125529
+    }
+  ]
+}

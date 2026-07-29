@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+build/
+
+# Derived from capture/uploads by tools/sync-assets.mjs at build time.
+public/uploads/
+
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+
+.DS_Store
+Thumbs.db

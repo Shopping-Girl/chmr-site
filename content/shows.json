@@ -1,0 +1,1228 @@
+[
+  {
+    "slug": "33-45-78",
+    "name": "33, 45, 78",
+    "description": "Steve Fruitman has been programming Canadian roots music programs for 25 years. A folklorist and ardent Canadian music collector, his programs hit the nation's nerve centre passionately on each and every show. Connecting fiddle music with singer-songwriters, blues and jazz, country and folk seemlessly (very often in one program). It's the only radio program officially endorsed by Stompin' Tom Connors.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Tuesday",
+        "start": "22:00",
+        "end": "00:00"
+      }
+    ],
+    "sourcePages": [
+      "tuesday.html"
+    ]
+  },
+  {
+    "slug": "alder-radio",
+    "name": "Alder Radio",
+    "description": "",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Wednesday",
+        "start": "17:00",
+        "end": "18:00"
+      }
+    ],
+    "sourcePages": [
+      "wednesday.html"
+    ]
+  },
+  {
+    "slug": "alternative-radio",
+    "name": "Alternative Radio",
+    "description": "",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Monday",
+        "start": "10:00",
+        "end": "11:00"
+      }
+    ],
+    "sourcePages": [
+      "monday.html"
+    ]
+  },
+  {
+    "slug": "baroque-and-beyond",
+    "name": "Baroque and Beyond",
+    "description": "Baroque and classical music, hosted by Michael White!",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Sunday",
+        "start": "08:00",
+        "end": "10:00"
+      }
+    ],
+    "sourcePages": [
+      "sunday.html"
+    ]
+  },
+  {
+    "slug": "black-atlantic-music",
+    "name": "Black Atlantic Music",
+    "description": "BAM Radio (Black Atlantic Music) is a weekly pre-recorded show dedicated to showcasing one hour of Black Atlantic Musicians and their incredible diversity of styles across genres. Rooted in our mission of amplifying underrepresented voices, BAM Radio delivers curated music each week from across Atlantic Canada’s four provinces, spanning multiple genres. Hosted by Clinton Davis.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Monday",
+        "start": "22:00",
+        "end": "23:00"
+      },
+      {
+        "day": "Sunday",
+        "start": "22:00",
+        "end": "23:00"
+      }
+    ],
+    "sourcePages": [
+      "monday.html",
+      "sunday.html"
+    ]
+  },
+  {
+    "slug": "blind-date",
+    "name": "Blind Date",
+    "description": "with hosts Christina Acton & Hannah Tuck. Join Christina and Hannah on CHMR for Blind Date, where they surprise each other with albums the other has never heard. Could it be love at first listen, or a complete disaster? You’ll just have to tune in to find out!",
+    "image": "/uploads/4/0/4/1/40417335/published/screen-shot-2021-01-05-at-10-24-24-am.png?1704898278",
+    "links": [],
+    "airings": [
+      {
+        "day": "Monday",
+        "start": "21:00",
+        "end": "22:00"
+      }
+    ],
+    "sourcePages": [
+      "monday.html"
+    ]
+  },
+  {
+    "slug": "blues-deluxe",
+    "name": "Blues Deluxe",
+    "description": "",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Friday",
+        "start": "19:00",
+        "end": "20:00"
+      }
+    ],
+    "sourcePages": [
+      "friday.html"
+    ]
+  },
+  {
+    "slug": "butch-at-the-beach",
+    "name": "Butch at the Beach",
+    "description": "Join hosts Ahmed Hassanin and Rhea Rollmann for a journey through the classics of darkwave and postpunk music",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Tuesday",
+        "start": "17:00",
+        "end": "18:00"
+      }
+    ],
+    "sourcePages": [
+      "tuesday.html"
+    ]
+  },
+  {
+    "slug": "campus-connect",
+    "name": "Campus Connect",
+    "description": "",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Thursday",
+        "start": "12:00",
+        "end": "13:00"
+      }
+    ],
+    "sourcePages": [
+      "thursday.html"
+    ]
+  },
+  {
+    "slug": "can-rock",
+    "name": "Can-Rock",
+    "description": "Two hours of French-Canadian music! L’autoroute musicale de la francophonie canadienne. Voilà la voie que vous invite à explorer d’une semaine à l’autre l’animateur Marc Lalonde. Parcourez avec lui le pays d’est en ouest à la découverte de la chanson d’expression française. Deux heures de purs délices musicaux.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Thursday",
+        "start": "22:00",
+        "end": "00:00"
+      }
+    ],
+    "sourcePages": [
+      "thursday.html"
+    ]
+  },
+  {
+    "slug": "canqueer",
+    "name": "CanQueer",
+    "description": "The LGBTQ Program highlighting topics from all across Canada.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Monday",
+        "start": "23:00",
+        "end": "00:00"
+      }
+    ],
+    "sourcePages": [
+      "monday.html"
+    ]
+  },
+  {
+    "slug": "caribbean-connections",
+    "name": "Caribbean Connections",
+    "description": "Newfoundland and Labrador's ONLY Caribbean music and culture show! Featuring music, special guests, and cricket commentary! Hosted by Sarojini Lang.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Thursday",
+        "start": "13:00",
+        "end": "15:00"
+      }
+    ],
+    "sourcePages": [
+      "thursday.html"
+    ]
+  },
+  {
+    "slug": "carsick",
+    "name": "Carsick",
+    "description": "Carsick is an hour-long radio program that discusses various topics from the world of motorsports, including race reviews, driver signings, and race predictions. The show covers various motorsports from around the world, including NASCAR, F1, IndyCar, SuperMotocross, etc; all wrapped up in some smooth Canadian jazz. Hosted by Drake Rose.",
+    "image": "/uploads/4/0/4/1/40417335/published/carsick-logo-2.png?1736878410",
+    "links": [],
+    "airings": [
+      {
+        "day": "Thursday",
+        "start": "21:00",
+        "end": "22:00"
+      }
+    ],
+    "sourcePages": [
+      "thursday.html"
+    ]
+  },
+  {
+    "slug": "celt-in-a-twist",
+    "name": "Celt in a Twist",
+    "description": "Contemporary Celtic Radio, from Celtpunk to Acid Croft to New Traditionalist to Celtronica. It's one hour of cutting edge Celtic culled from the charts at www.worldbeatcanada.com, featuring the latest sounds and interviews with today's freshest Celts. More music, less malarkey!",
+    "image": null,
+    "links": [
+      {
+        "type": "website",
+        "value": "http://www.worldbeatcanada.com/",
+        "label": "www.worldbeatcanada.com"
+      }
+    ],
+    "airings": [
+      {
+        "day": "Sunday",
+        "start": "16:00",
+        "end": "17:00"
+      }
+    ],
+    "sourcePages": [
+      "sunday.html"
+    ]
+  },
+  {
+    "slug": "celtic-wake-up",
+    "name": "Celtic Wake Up",
+    "description": "Join Zach Snow Monday's from 8-10 AM on your alternative radio station for your Celtic Wake Up! We will play you all of your favourites from here at home in Newfoundland, and from jolly old Ireland, old and new alike! Previous episodes of the program are found on Soundcloud by typing the show name in the search engine!",
+    "image": "/uploads/4/0/4/1/40417335/published/cwu-redesigned-logo.jpg?1567700223",
+    "links": [],
+    "airings": [
+      {
+        "day": "Monday",
+        "start": "8:00",
+        "end": "10:00"
+      }
+    ],
+    "sourcePages": [
+      "monday.html"
+    ]
+  },
+  {
+    "slug": "classic-country-show",
+    "name": "Classic Country Show",
+    "description": "The Classic Country Show airing at 9pm on Friday nights. Your host, Dan Oakley, will be bringing you the best of Classic, Canadian, and Newfoundland country music. Great start to the weekend with tunes that can bring back memories or create new ones. Send requests to classiccountry709@gmail.com.",
+    "image": "/uploads/4/0/4/1/40417335/published/img-20240115-113207.jpg?1713533074",
+    "links": [
+      {
+        "type": "email",
+        "value": "classiccountry709@gmail.com"
+      }
+    ],
+    "airings": [
+      {
+        "day": "Friday",
+        "start": "21:00",
+        "end": "23:00"
+      }
+    ],
+    "sourcePages": [
+      "friday.html"
+    ]
+  },
+  {
+    "slug": "classical-tones",
+    "name": "Classical Tones",
+    "description": "Classical Tones / Tonos Clasicos is a weekly two-hour bilingual show of classical music \"with a Latin connection\". Every work played has some connection to Spain or Latin America, typically the composer and/or the performer(s). Much of the programming is music that is rarely or never heard on most classical music radio shows. Each piece is preceded by a minute or two of interesting information about it, first in Spanish, then in English.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Tuesday",
+        "start": "14:00",
+        "end": "16:00"
+      }
+    ],
+    "sourcePages": [
+      "tuesday.html"
+    ]
+  },
+  {
+    "slug": "delay-and-distortion",
+    "name": "Delay and Distortion",
+    "description": "Delay and Distortion is a music program featuring alternative rock and pop genres. These include punk, shoegaze, dream pop, psychedelic rock, slacker rock, and noise pop. In the first 40 minutes I play songs by Canadian and non-Canadian artists. In the last 15-20 minutes I showcase a different Canadian artist each week. With host, Owen Power.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Friday",
+        "start": "17:00",
+        "end": "18:00"
+      }
+    ],
+    "sourcePages": [
+      "friday.html"
+    ]
+  },
+  {
+    "slug": "democracy-now",
+    "name": "Democracy Now!",
+    "description": "Democracy Now! is a national, daily, independent, award-winning news program hosted by journalists Amy Goodman and Juan Gonzalez.",
+    "image": "/uploads/4/0/4/1/40417335/democracynow_1.png",
+    "links": [
+      {
+        "type": "website",
+        "value": "https://www.democracynow.org",
+        "label": "www.democracynow.org"
+      }
+    ],
+    "airings": [
+      {
+        "day": "Monday",
+        "start": "11:00",
+        "end": "12:00"
+      },
+      {
+        "day": "Tuesday",
+        "start": "11:00",
+        "end": "12:00"
+      },
+      {
+        "day": "Wednesday",
+        "start": "11:00",
+        "end": "12:00"
+      },
+      {
+        "day": "Thursday",
+        "start": "11:00",
+        "end": "12:00"
+      },
+      {
+        "day": "Friday",
+        "start": "11:00",
+        "end": "12:00"
+      }
+    ],
+    "sourcePages": [
+      "monday.html",
+      "tuesday.html",
+      "wednesday.html",
+      "thursday.html",
+      "friday.html"
+    ]
+  },
+  {
+    "slug": "east-coast-countdown",
+    "name": "East Coast Countdown",
+    "description": "The East Coast Countdown is a weekly, nationally-syndicated radio program that features the Top Ten hottest songs from Atlantic Canadian artists as voted by the public at www.eastcoastcountdown.com. In addition to the top songs of the week, the East Coast Countdown also plays some “Producer’s Picks”, interviews with the artists as well as some old favorites. The show has won 4 Nova Scotia Music Awards for Program of the year as well as 4 ECMA Awards for Broadcast of the year.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Sunday",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "sourcePages": [
+      "sunday.html"
+    ]
+  },
+  {
+    "slug": "evening-sports-talk",
+    "name": "Evening Sports Talk",
+    "description": "Talk show focused on everything involving the NBA, NFL, NHL and MLB. Trades, signings, standings, predictions, we cover it all!",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Thursday",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "sourcePages": [
+      "thursday.html"
+    ]
+  },
+  {
+    "slug": "fair-dinkum",
+    "name": "Fair Dinkum",
+    "description": "Australian music program with host, Daniel Loos.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Wednesday",
+        "start": "21:00",
+        "end": "22:00"
+      }
+    ],
+    "sourcePages": [
+      "wednesday.html"
+    ]
+  },
+  {
+    "slug": "grand-trine-presents-horo-stories",
+    "name": "Grand Trine presents Horo Stories",
+    "description": "A weekly half hour show where Andrya and Marie discuss current astrological energies and how those energies are showing up in their day to day lives. Part horoscope weather report, part dark night of the soul, Andrya and Marie head into the shadowy corners of humanness using the cosmos as their flashlight.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Tuesday",
+        "start": "13:00",
+        "end": "14:00"
+      },
+      {
+        "day": "Thursday",
+        "start": "17:00",
+        "end": "17:30"
+      }
+    ],
+    "sourcePages": [
+      "tuesday.html",
+      "thursday.html"
+    ]
+  },
+  {
+    "slug": "international-cafe",
+    "name": "International Cafe",
+    "description": "A weekly half hour global music interview program",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Saturday",
+        "start": "19:00",
+        "end": "20:00"
+      }
+    ],
+    "sourcePages": [
+      "saturday.html"
+    ]
+  },
+  {
+    "slug": "jazz-links",
+    "name": "Jazz Links",
+    "description": "The program that links together people, places and styles of jazz through the years. With host, Steve Jackson.",
+    "image": "/uploads/4/0/4/1/40417335/published/jazz-link-logo.png?1666096477",
+    "links": [],
+    "airings": [
+      {
+        "day": "Tuesday",
+        "start": "19:00",
+        "end": "20:00"
+      },
+      {
+        "day": "Sunday",
+        "start": "20:00",
+        "end": "21:00"
+      }
+    ],
+    "sourcePages": [
+      "tuesday.html",
+      "sunday.html"
+    ]
+  },
+  {
+    "slug": "jazz-pizzazz",
+    "name": "Jazz Pizzazz",
+    "description": "Jazz Pizazz is an hour of jazz and jazz-inspired music from around the world that aims to put a smile on your face and a swing in your step. Tune in and jazz up your life! Hosted by Marcia Porter..",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Tuesday",
+        "start": "18:00",
+        "end": "19:00"
+      },
+      {
+        "day": "Sunday",
+        "start": "21:00",
+        "end": "22:00"
+      }
+    ],
+    "sourcePages": [
+      "tuesday.html",
+      "sunday.html"
+    ]
+  },
+  {
+    "slug": "jiggs-dinner",
+    "name": "Jiggs Dinner",
+    "description": "The best in Newfoundland, Irish and Celtic music.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Sunday",
+        "start": "13:00",
+        "end": "16:00"
+      }
+    ],
+    "sourcePages": [
+      "sunday.html"
+    ]
+  },
+  {
+    "slug": "k-bopping-with-adam",
+    "name": "K-Bopping with Adam",
+    "description": "K-bopping with Adam is a new hour-long program filled with some of K-pop’s biggest, and in Adam’s opinion, most underrated hits. Stay tuned for some casual K-pop talk, K-pop news, and just enjoy some of the many sounds K-pop has to offer",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Friday",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "sourcePages": [
+      "friday.html"
+    ]
+  },
+  {
+    "slug": "mannlicher-carcano-radio-hour",
+    "name": "Mannlicher Carcano Radio Hour",
+    "description": "Mannlicher Carcano is an improvisational audio collage ensemble that formed in Winnipeg in the mid-80's. The core members of the group are Porter Hall (St. John's, NL), Really Happening (Los Angeles, CA), and R.F. (Gogo) Godot (Winnipeg, Mb). MC's sound has affinities with post-punk DIY experimentalism, avant-garde classical, experimental turntablist, and plunderphonic traditions. The group uses traditional and invented instruments (spring-strung bass, Ventor, cast aluminum cello), trickle-down electronics, portable record players playing warped Montovani at the wrong speed, stuck religious tirades or anything else on vinyl, children's toys, radios, live phone calls, tape loops, field recordings of environmental soundscapes and contact miked appliances (plus frequent visual components) in their ongoing quest to come to terms with the contemporary urban acoustic ecology. Mannlicher Carcano have issued numerous self-released recordings, appeared on experimental music and radio art compilations, produced soundtracks for experimental film, created installations for gallery and museum spaces and have performed extensively across North America but perhaps their most significant and enduring collaborative project is their weekly telephone and skype-linked live radio program/webcast The Mannlicher Carcano Radio Hour (since 1998). Broadcast on CHMR in St. John's , NL and simulcast on CFRU in Guelph, the MCRH also (currently) links participants from Winnipeg, Toronto, Montreal, Los Angeles, and Groningen, Netherlands. Mannlicher Carcano is a seriously playful experiment in anarchistic collaborative creativity. Listeners are invited to participate in person or through Skype (Skype name: mannlichercarcano)",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Saturday",
+        "start": "16:00",
+        "end": "18:00"
+      }
+    ],
+    "sourcePages": [
+      "saturday.html"
+    ]
+  },
+  {
+    "slug": "mid-day-report",
+    "name": "Mid-day Report",
+    "description": "CHMR-FM's locally produced newscast featuring Atlantic, National, International News with sports and weather.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Tuesday",
+        "start": "12:00",
+        "end": "13:00"
+      },
+      {
+        "day": "Wednesday",
+        "start": "12:00",
+        "end": "13:00"
+      }
+    ],
+    "sourcePages": [
+      "tuesday.html",
+      "wednesday.html"
+    ]
+  },
+  {
+    "slug": "mixed-bag",
+    "name": "Mixed Bag",
+    "description": "",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Monday",
+        "start": "16:30",
+        "end": "17:00"
+      },
+      {
+        "day": "Monday",
+        "start": "17:00",
+        "end": "18:00"
+      },
+      {
+        "day": "Monday",
+        "start": "20:00",
+        "end": "21:00"
+      },
+      {
+        "day": "Tuesday",
+        "start": "07:30",
+        "end": "10:00"
+      },
+      {
+        "day": "Tuesday",
+        "start": "16:00",
+        "end": "17:00"
+      },
+      {
+        "day": "Wednesday",
+        "start": "07:30",
+        "end": "10:00"
+      },
+      {
+        "day": "Wednesday",
+        "start": "16:00",
+        "end": "17:00"
+      },
+      {
+        "day": "Wednesday",
+        "start": "20:00",
+        "end": "21:00"
+      },
+      {
+        "day": "Wednesday",
+        "start": "22:00",
+        "end": "00:00"
+      },
+      {
+        "day": "Thursday",
+        "start": "15:00",
+        "end": "16:00"
+      },
+      {
+        "day": "Thursday",
+        "start": "16:00",
+        "end": "17:00"
+      },
+      {
+        "day": "Thursday",
+        "start": "17:30",
+        "end": "18:00"
+      },
+      {
+        "day": "Thursday",
+        "start": "20:00",
+        "end": "21:00"
+      },
+      {
+        "day": "Friday",
+        "start": "16:00",
+        "end": "17:00"
+      },
+      {
+        "day": "Friday",
+        "start": "20:00",
+        "end": "21:00"
+      },
+      {
+        "day": "Friday",
+        "start": "23:00",
+        "end": "00:00"
+      },
+      {
+        "day": "Saturday",
+        "start": "09:00",
+        "end": "9:30"
+      },
+      {
+        "day": "Saturday",
+        "start": "13:00",
+        "end": "15:00"
+      },
+      {
+        "day": "Saturday",
+        "start": "15:00",
+        "end": "16:00"
+      },
+      {
+        "day": "Saturday",
+        "start": "21:00",
+        "end": "22:00"
+      },
+      {
+        "day": "Saturday",
+        "start": "22:00",
+        "end": "23:00"
+      },
+      {
+        "day": "Sunday",
+        "start": "10:00",
+        "end": "1:00"
+      },
+      {
+        "day": "Sunday",
+        "start": "17:00",
+        "end": "18:00"
+      },
+      {
+        "day": "Sunday",
+        "start": "19:00",
+        "end": "20:00"
+      }
+    ],
+    "sourcePages": [
+      "monday.html",
+      "monday.html",
+      "monday.html",
+      "tuesday.html",
+      "tuesday.html",
+      "wednesday.html",
+      "wednesday.html",
+      "wednesday.html",
+      "wednesday.html",
+      "thursday.html",
+      "thursday.html",
+      "thursday.html",
+      "thursday.html",
+      "friday.html",
+      "friday.html",
+      "friday.html",
+      "saturday.html",
+      "saturday.html",
+      "saturday.html",
+      "saturday.html",
+      "saturday.html",
+      "sunday.html",
+      "sunday.html",
+      "sunday.html"
+    ]
+  },
+  {
+    "slug": "modern-jazz-today",
+    "name": "Modern Jazz Today",
+    "description": "Modern Jazz Today is a radio show that focuses on today’s jazz improvisers and creators, cutting their teeth and cutting the edge of sound. We are proud to present Modern Jazz Today as an avenue for discovering a new generation of jazz musicians, composers, improvisers and arrangers.",
+    "image": "/uploads/4/0/4/1/40417335/published/modernjazztoday_1.jpg",
+    "links": [
+      {
+        "type": "email",
+        "value": "modernjazztoday@gmail.com"
+      }
+    ],
+    "airings": [
+      {
+        "day": "Monday",
+        "start": "14:00",
+        "end": "16:00"
+      }
+    ],
+    "sourcePages": [
+      "monday.html"
+    ]
+  },
+  {
+    "slug": "muse-news",
+    "name": "Muse News",
+    "description": "",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Monday",
+        "start": "12:00",
+        "end": "13:00"
+      }
+    ],
+    "sourcePages": [
+      "monday.html"
+    ]
+  },
+  {
+    "slug": "nctrnl-radio",
+    "name": "NCTRNL Radio",
+    "description": "An hour of Electronic Dance Music with host, Daniel Villamil",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Wednesday",
+        "start": "13:00",
+        "end": "14:00"
+      }
+    ],
+    "sourcePages": [
+      "wednesday.html"
+    ]
+  },
+  {
+    "slug": "newfound-records",
+    "name": "NewFound Records",
+    "description": "Vinyl records by Newfoundland & Labrador's pioneer recording artists. Hosted by Wayne Tucker.",
+    "image": "/uploads/4/0/4/1/40417335/published/newfound-records_2.jpg",
+    "links": [
+      {
+        "type": "website",
+        "value": "http://www.newfoundrecords.ca/",
+        "label": "www.newfoundrecords.ca"
+      },
+      {
+        "type": "email",
+        "value": "wayne@newfoundrecords.ca"
+      },
+      {
+        "type": "website",
+        "value": "https://twitter.com/NewFoundRecords",
+        "label": "@NewFoundRecords"
+      }
+    ],
+    "airings": [
+      {
+        "day": "Wednesday",
+        "start": "15:00",
+        "end": "16:00"
+      },
+      {
+        "day": "Saturday",
+        "start": "12:00",
+        "end": "13:00"
+      }
+    ],
+    "sourcePages": [
+      "wednesday.html",
+      "saturday.html"
+    ]
+  },
+  {
+    "slug": "points-de-vue",
+    "name": "Points de Vue",
+    "description": "Host: Boris Chassagne\nThe French-language edition of Viewpoints",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Tuesday",
+        "start": "10:00",
+        "end": "11:00"
+      }
+    ],
+    "sourcePages": [
+      "tuesday.html"
+    ]
+  },
+  {
+    "slug": "radio-goethe",
+    "name": "Radio Goethe",
+    "description": "Featuring bands from Germany, Austria and Switzerland.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Saturday",
+        "start": "23:00",
+        "end": "00:00"
+      }
+    ],
+    "sourcePages": [
+      "saturday.html"
+    ]
+  },
+  {
+    "slug": "ring-rust",
+    "name": "Ring Rust",
+    "description": "Atlantic Canada's only source for wrestling news radio - music, the week's news, and other miscellany to inspire you, the common fan, to join me as I slam wrestling news radio on its back!\nHosted by Fanboy Mark Jabroni",
+    "image": "/uploads/4/0/4/1/40417335/published/430458887-1091556248793609-6245696969217372320-n.jpg?1710508036",
+    "links": [
+      {
+        "type": "email",
+        "value": "ring-rust@hotmail.com"
+      },
+      {
+        "type": "website",
+        "value": "https://twitter.com/MarkJabroni",
+        "label": "@MarkJabroni"
+      }
+    ],
+    "airings": [
+      {
+        "day": "Friday",
+        "start": "13:00",
+        "end": "15:00"
+      }
+    ],
+    "sourcePages": [
+      "friday.html"
+    ]
+  },
+  {
+    "slug": "roots-branches-and-beyond",
+    "name": "Roots, Branches, and Beyond",
+    "description": "",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Saturday",
+        "start": "11:00",
+        "end": "12:00"
+      }
+    ],
+    "sourcePages": [
+      "saturday.html"
+    ]
+  },
+  {
+    "slug": "scores-and-soundtracks",
+    "name": "Scores and Soundtracks",
+    "description": "Join your Host DJ EmKay as we explore different scores and soundtracks from your favourite movie and tv shows! From Anime Themes to 80 movie montages, we look to highlight some of the best sounds coming out of film and tv!",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Wednesday",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "sourcePages": [
+      "wednesday.html"
+    ]
+  },
+  {
+    "slug": "some-stutter-luh",
+    "name": "Some Stutter, Luh!",
+    "description": "Some Stutter, Luh! is Newfoundland and Labrador’s first radio program and podcast about living with communication differences. Join host Greg O’Grady as he speaks with people living with speech and language challenges, and others such as speech-language pathologists, researchers, educators and family members. We use inclusive language and themes to help rebuild confidence and hope by dismantling myths, stigma, stereotypes and barriers.",
+    "image": "/uploads/4/0/4/1/40417335/somestutter-transparent-277x300_orig.png",
+    "links": [],
+    "airings": [
+      {
+        "day": "Friday",
+        "start": "10:00",
+        "end": "11:00"
+      }
+    ],
+    "sourcePages": [
+      "friday.html"
+    ]
+  },
+  {
+    "slug": "sounds-from-the-harvey-rd-escarpment",
+    "name": "Sounds from the Harvey Rd Escarpment",
+    "description": "Host: Kevin Hehir - an open format radio show. Genres may include everything. Local, international and all points in between. A midlife crisis you can dance to.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Tuesday",
+        "start": "20:00",
+        "end": "22:00"
+      }
+    ],
+    "sourcePages": [
+      "tuesday.html"
+    ]
+  },
+  {
+    "slug": "sports-on-the-rock",
+    "name": "Sports on the Rock",
+    "description": "Host: Andrew Connors. We talk about everything local sports, from professional sports, to university sports and anything else relevant regarding sports in Newfoundland!",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Wednesday",
+        "start": "14:00",
+        "end": "15:00"
+      }
+    ],
+    "sourcePages": [
+      "wednesday.html"
+    ]
+  },
+  {
+    "slug": "spot-on",
+    "name": "Spot On",
+    "description": "",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Friday",
+        "start": "12:00",
+        "end": "13:00"
+      }
+    ],
+    "sourcePages": [
+      "friday.html"
+    ]
+  },
+  {
+    "slug": "terra-informa",
+    "name": "Terra Informa",
+    "description": "Each week Terra Informa delivers coverage of breaking environmental news from across Canada and around the world. From corporate wrongdoings to tips on living a little greener, we're your source for the news that the mainstream media missed.",
+    "image": null,
+    "links": [
+      {
+        "type": "website",
+        "value": "https://terrainforma.ca",
+        "label": "terrainforma.ca"
+      }
+    ],
+    "airings": [
+      {
+        "day": "Monday",
+        "start": "13:00",
+        "end": "13:30"
+      },
+      {
+        "day": "Saturday",
+        "start": "10:00",
+        "end": "10:30"
+      }
+    ],
+    "sourcePages": [
+      "monday.html",
+      "saturday.html"
+    ]
+  },
+  {
+    "slug": "the-literary-fairy",
+    "name": "The Literary Fairy",
+    "description": "Calling all bookworms and bibliophiles! Come start your Thursdays with a half hour discussion on all things book related with your host, Alyssa. Everything from book reviews, upcoming book announcements, book to screen adaptations, and more!",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Thursday",
+        "start": "10:00",
+        "end": "11:00"
+      }
+    ],
+    "sourcePages": [
+      "thursday.html"
+    ]
+  },
+  {
+    "slug": "the-putumayo-world-music-hour",
+    "name": "The Putumayo World Music Hour",
+    "description": "Internationally syndicated radio show that takes listeners on a weekly journey through the music of many different cultures, now heard internationally on more than 170 commercial and non-commercial stations around the world.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Saturday",
+        "start": "20:00",
+        "end": "21:00"
+      }
+    ],
+    "sourcePages": [
+      "saturday.html"
+    ]
+  },
+  {
+    "slug": "the-write-project",
+    "name": "The Write Project",
+    "description": "A show about writing and modern Newfoundland-Labrador author culture featuring a wide assortment of guests and host Matthew LeDrew.",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Monday",
+        "start": "16:00",
+        "end": "16:30"
+      }
+    ],
+    "sourcePages": [
+      "monday.html"
+    ]
+  },
+  {
+    "slug": "this-way-out",
+    "name": "This Way Out",
+    "description": "",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Wednesday",
+        "start": "10:00",
+        "end": "11:00"
+      },
+      {
+        "day": "Saturday",
+        "start": "09:30",
+        "end": "10:00"
+      }
+    ],
+    "sourcePages": [
+      "wednesday.html",
+      "saturday.html"
+    ]
+  },
+  {
+    "slug": "uberswank",
+    "name": "Uberswank",
+    "description": "An hour of great classic Canadian music - Rock, Jazz, Blues, Electronica, Country, whatever - or Fanboy Mark Jabroni will have some interesting guests to help him kill some time constructively. @MarkinOutLoud",
+    "image": "/uploads/4/0/4/1/40417335/published/432187507-948347179725626-3765595160506000391-n.jpg?1710508067",
+    "links": [],
+    "airings": [
+      {
+        "day": "Friday",
+        "start": "15:00",
+        "end": "16:00"
+      }
+    ],
+    "sourcePages": [
+      "friday.html"
+    ]
+  },
+  {
+    "slug": "weekday-prepper-club",
+    "name": "Weekday Preppers Club",
+    "description": "Hoping to learn the art of preparing for the week ahead? Join the Weekday Prepper Club with your host Brad Mercer every Sunday at 7pm on 93.5 CHMR FM! Talk radio & hot jams for the preppers out there getting ready for the week ahead; come join in! Instagram: @weekdayprepperclub",
+    "image": "/uploads/4/0/4/1/40417335/weekday-prepper-club_orig.png",
+    "links": [],
+    "airings": [
+      {
+        "day": "Wednesday",
+        "start": "19:00",
+        "end": "20:00"
+      }
+    ],
+    "sourcePages": [
+      "wednesday.html"
+    ]
+  },
+  {
+    "slug": "wings",
+    "name": "WINGS",
+    "description": "WINGS: Women's International News Gathering Service is an award-winning weekly half-hour by and about women around the world.",
+    "image": null,
+    "links": [
+      {
+        "type": "website",
+        "value": "http://www.wings.org",
+        "label": "www.wings.org"
+      },
+      {
+        "type": "website",
+        "value": "http://www.wings.org/",
+        "label": "www.wings.org"
+      }
+    ],
+    "airings": [
+      {
+        "day": "Monday",
+        "start": "13:30",
+        "end": "14:00"
+      },
+      {
+        "day": "Saturday",
+        "start": "10:30",
+        "end": "11:00"
+      }
+    ],
+    "sourcePages": [
+      "monday.html",
+      "saturday.html"
+    ]
+  },
+  {
+    "slug": "world-beat-radio",
+    "name": "World Beat Radio",
+    "description": "",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Saturday",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "sourcePages": [
+      "saturday.html"
+    ]
+  },
+  {
+    "slug": "yes-by",
+    "name": "Yes B'y",
+    "description": "Yes B’y! plays modern Newfoundland music across all genres, with lots of fun and banter mixed in! Join co-hosts and proud Newfoundlanders Derek and Pauline for a lively hour of great music, NL culture, and lots of laughs. Features include Ruff Patches and CATASTROPHE – funny and crazy dog and cat stories contributed by listeners, and Name da Plate – tune in to find out more!! Every show starts with Friendly – our beloved Newfoundland Dog – and Chocolate Lab Lilly! Once the barking starts, let the music and fun begin! Check out Yes B’y! on Mondays and Thursdays at 7:00pm on CHMR 93.5FM and streamed online via CHMR.ca. Yes B’y!",
+    "image": "/uploads/4/0/4/1/40417335/873456129.png",
+    "links": [
+      {
+        "type": "email",
+        "value": "yes.by.ckxu.NL@gmail.com"
+      }
+    ],
+    "airings": [
+      {
+        "day": "Monday",
+        "start": "19:00",
+        "end": "20:00"
+      },
+      {
+        "day": "Thursday",
+        "start": "19:00",
+        "end": "20:00"
+      }
+    ],
+    "sourcePages": [
+      "monday.html",
+      "thursday.html"
+    ]
+  },
+  {
+    "slug": "we-are-from-ukraine",
+    "name": "Доброго вечора. Ми з України (We are from Ukraine)",
+    "description": "We are from Ukraine is a half-hour of Ukrainian-language news and music for the Ukrainian community in Newfoundland and Labrador, and beyond! The program is produced and hosted by Nataliia Bortsova, a journalist and broadcaster originally from Ukraine",
+    "image": null,
+    "links": [],
+    "airings": [
+      {
+        "day": "Monday",
+        "start": "18:00",
+        "end": "19:00"
+      }
+    ],
+    "sourcePages": [
+      "monday.html"
+    ]
+  }
+]
