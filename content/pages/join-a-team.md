@@ -70,4 +70,4 @@ CHMR is an open format radio station, meaning that just about anything goes. It 
 
 ## Does it cost anything to join CHMR?
 
-MUN Undergraduate students pay what's called a Media Levy when they pay their tuition. As such, involvement at CHMR for undergrads is free. Students who do not pay undergraduate fees to MUNSU (e.g. Grad students, students of the College of the North Atlantic, Marine Institute students, etc.) and non-students are required to pay a one-time training fee of $20, followed by an annual membership fee of $20 which is due when they begin on the air.
+MUN Undergraduate students pay what's called a Media Levy when they pay their tuition. As such, involvement at CHMR for undergrads is free. Students who do not pay undergraduate fees to MUNSU (e.g. Grad students, students of the College of the North Atlantic, Marine Institute students, etc.) and non-students are required to pay a one-time training fee of $20, followed by an annual membership fee of $25 which is due when they begin on the air.

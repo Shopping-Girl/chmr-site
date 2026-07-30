@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { NewsletterSignup } from '@/components/newsletter-signup';
+import { Tagline } from '@/components/tagline';
 import { openCookiePreferences } from '@/components/cookie-banner';
 import { externalLinks, footerNav, station } from '@/lib/config';
 
@@ -28,15 +29,13 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-4">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="flex size-8 items-center justify-center rounded-full bg-maroon text-xs font-extrabold text-white">
-                C
-              </span>
-              <span className="font-extrabold text-white">
-                {station.name} <span className="text-maroon-lt">{station.frequency}</span>
-              </span>
-            </div>
-            <p className="mt-3 text-sm text-[#C9C9C9]">{station.description}</p>
+            <span className="block font-extrabold text-white">
+              {station.name} <span className="text-maroon-lt">{station.frequency}</span>
+            </span>
+            {/* The tagline that used to be baked into the header wordmark,
+                set the same way but as real text. */}
+            <Tagline tone="dark" className="mt-2 text-[19px]" />
+            <p className="mt-4 text-sm text-[#C9C9C9]">{station.description}</p>
             <dl className="mt-4 space-y-2 text-sm">
               <div>
                 <dt className="sr-only">Request line</dt>

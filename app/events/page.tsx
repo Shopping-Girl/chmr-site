@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { externalLinks } from '@/lib/config';
+import { UnderConstruction } from '@/components/under-construction';
+import { eventsPageLive, externalLinks } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Events',
@@ -16,6 +17,34 @@ export const metadata: Metadata = {
  * it.
  */
 export default function EventsPage() {
+  // Switched off — see eventsPageLive in lib/config.ts. The Tockify embed
+  // below is intact and returns as soon as the flag flips.
+  if (!eventsPageLive) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-12 md:py-16">
+        <h1 className="page-title">Events</h1>
+        <p className="lead mt-4">
+          What&apos;s happening in and around the CHMR community.
+        </p>
+        <div className="mt-8">
+          <UnderConstruction>
+            <p>
+              The events calendar isn&apos;t ready yet. If you have something coming up that
+              CHMR listeners should know about, send it to us and we&apos;ll get it on air.
+            </p>
+          </UnderConstruction>
+        </div>
+        <p className="mt-8 text-sm text-grey">
+          Event submissions and on-air announcements go through{' '}
+          <Link href="/get-involved/events" className="text-maroon underline underline-offset-4">
+            Submit an event
+          </Link>
+          .
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 md:py-16">
       <h1 className="page-title">Events</h1>

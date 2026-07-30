@@ -112,8 +112,8 @@ a show-card grid, a two-column Open Door band. Rebuilt to match, still real-data
 ## 1. Get it running
 
 ```bash
-git clone git@github.com:olehgavrilyuk/MovingCHMRSite.git
-cd MovingCHMRSite
+git clone https://github.com/Shopping-Girl/chmr-site.git
+cd chmr-site
 npm install
 npm run build      # syncs archived media into public/, then builds
 npm start          # http://localhost:3000
@@ -326,8 +326,12 @@ the obvious choices.
 - **Build command:** `npm run build` (syncs assets from the archive first)
 - **Node version:** 20+, 24 preferred
 - **Env vars:** `NEXT_PUBLIC_STREAM_URL` when the HTTPS stream exists
-- Pages revalidate hourly (`revalidate = 3600`) so schedule edits in the Google Sheet appear
-  without a deploy.
+- Pages set `revalidate = 3600`, but **this does not pick up Google Sheet edits.**
+  `lib/content.ts` reads `content/schedule.json` off disk; revalidation just re-reads the same
+  committed file. Schedule changes need `npm run content` (which re-fetches the sheet) plus a
+  commit and redeploy. An earlier version of this document claimed otherwise — it was wrong.
+  If the station wants sheet edits to appear on their own, that's a real change: fetch the CSV
+  inside `getSchedule()` instead of reading the file.
 
 ### Cutover checklist (not yet done)
 

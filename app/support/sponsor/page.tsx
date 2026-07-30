@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { SupportComingSoon } from '@/components/support-coming-soon';
+import { supportSectionLive } from '@/lib/config';
 import { station } from '@/lib/config';
 
 export const metadata: Metadata = {
@@ -14,6 +16,11 @@ export const metadata: Metadata = {
  * starting point, not replaced with invented current prices.
  */
 export default function SponsorPage() {
+  // Section switched off — see supportSectionLive in lib/config.ts.
+  if (!supportSectionLive) {
+    return <SupportComingSoon title={"Sponsor a show"} blurb={"Reach a St. John's audience by sponsoring a programme on CHMR."} />;
+  }
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 md:py-16">
       <h1 className="page-title">Sponsor CHMR</h1>

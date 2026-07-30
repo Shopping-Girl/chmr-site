@@ -186,14 +186,52 @@ function frontmatter(obj) {
   return lines.join('\n');
 }
 
+/**
+ * Wording the station asked us to change after the capture was taken.
+ *
+ * This file regenerates content/pages/*.md from capture/ and overwrites
+ * whatever is there, so a hand-edit to the markdown survives exactly until the
+ * next `npm run content`. Corrections belong here instead, where they're
+ * reapplied every run and it's obvious the site's text differs from the
+ * archive. capture/ itself stays untouched — it's the record of what the old
+ * site actually said.
+ *
+ * Each entry is [slug, find, replace] and must match exactly once; a miss is
+ * reported so a stale override doesn't fail silently.
+ */
+const OVERRIDES = [
+  // Requested July 2026 — the station prefers "current affairs programme".
+  ['open-door', 'half-hour newsmagazine', 'half-hour current affairs programme'],
+
+  // Annual membership went from $20 to $25 in July 2026. The one-time $20
+  // training fee in the same sentence is unchanged, so these match the longer
+  // phrase rather than the bare figure.
+  ['volunteer', 'annual membership fee of $20', 'annual membership fee of $25'],
+  ['join-a-team', 'annual membership fee of $20', 'annual membership fee of $25'],
+];
+
+function applyOverrides(slug, body, misses) {
+  let out = body;
+  for (const [target, find, replace] of OVERRIDES) {
+    if (target !== slug) continue;
+    if (!out.includes(find)) {
+      misses.push(`${slug}: "${find}" not found`);
+      continue;
+    }
+    out = out.replaceAll(find, replace);
+  }
+  return out;
+}
+
 async function main() {
   await mkdir(OUT, { recursive: true });
   const report = [];
+  const overrideMisses = [];
 
   for (const [file, slug, title] of KEEP) {
     const html = await readFile(join(CAPTURE, file), 'utf8');
     const collected = { images: [], files: [], emails: [] };
-    const body = toMarkdown(contentRegion(html), collected);
+    const body = applyOverrides(slug, toMarkdown(contentRegion(html), collected), overrideMisses);
 
     const description = decodeEntities(
       html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ''
@@ -226,6 +264,8 @@ async function main() {
     );
   }
   console.log(`\nWrote ${report.length} pages to content/pages/`);
+  console.log(`Applied ${OVERRIDES.length} editorial override(s).`);
+  for (const miss of overrideMisses) console.log(`  MISS — ${miss} (stale override?)`);
   console.log(`Discarded ${Object.keys(DISCARD).length} pages:`);
   for (const [file, why] of Object.entries(DISCARD)) console.log(`  ${file.padEnd(30)} ${why}`);
 }

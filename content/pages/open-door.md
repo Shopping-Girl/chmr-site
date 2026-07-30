@@ -16,7 +16,7 @@ emails:
 
 ***Open Door*** brings together CHMR-FM’s coverage of newcomer, immigrant, refugee and international student issues in the province. Funded by the Community Radio Fund of Canada (CRFC) through the Local Journalism Initiative (LJI), CHMR’s coverage tackles a historical and ongoing gap in reporting on the issues impacting newcomer and minoritized communities in St. John’s and in Newfoundland and Labrador more broadly. CHMR-FM aspires to help tackle that gap through on-the-spot reporting, mini-documentaries, investigative reporting, interviews and other deep dives into the people, communities and issues that are often overlooked in mainstream coverage.
 
-***Tune in to Open Door every week - airing Tuesdays at 5pm and Sundays at 9pm as a half-hour newsmagazine - or check out individual stories here on this page! And please share!***
+***Tune in to Open Door every week - airing Tuesdays at 5pm and Sundays at 9pm as a half-hour current affairs programme - or check out individual stories here on this page! And please share!***
 
 If you have questions about this reporting project, contact CHMR Station Manager Rhea Rollmann at [chmrpd@gmail.com](mailto:chmrpd@gmail.com)
 If you have story tips and ideas, contact Rhea Rollmann ([chmrpd@gmail.com](mailto:chmrpd@gmail.com)) and CHMR’s LJI Reporter Katarina Gavrilyuk ([katarina.chmr@gmail.com](mailto:katarina.chmr@gmail.com))

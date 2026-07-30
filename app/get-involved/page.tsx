@@ -75,7 +75,7 @@ export default function GetInvolvedPage() {
         <p className="mt-2 text-[15px]">
           MUN undergraduates already pay a media levy with tuition, so involvement is free.
           Everyone else — grad students, students outside MUNSU fees, and non-students — pays a
-          one-time <strong>$20 training fee</strong>, then a <strong>$20 annual membership</strong>{' '}
+          one-time <strong>$20 training fee</strong>, then a <strong>$25 annual membership</strong>{' '}
           once they&apos;re on the air. (These fees are stated on the station&apos;s current
           volunteer page — see <Link href="/support" className="text-maroon underline underline-offset-4">Support</Link> for
           the separate public membership tiers, still being finalized.)

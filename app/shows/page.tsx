@@ -24,8 +24,12 @@ export default async function ShowsPage() {
     <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
       <header className="mb-10">
         <h1 className="page-title">Shows</h1>
+        {/* Not all of it is local, and the schedule shows it: Democracy Now!,
+            Terra Informa, This Way Out, Alternative Radio and the Putumayo
+            World Music Hour are all syndicated in from elsewhere. */}
         <p className="lead mt-4">
-          Hosted by volunteers from Memorial University and the wider St. John&apos;s community.
+          Hosted by volunteers from Memorial University and the wider St. John&apos;s community,
+          alongside syndicated programmes from across Canada and further afield.
         </p>
       </header>
 

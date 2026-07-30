@@ -1,16 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { Pause, Play } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-export type Episode = {
-  slug: string;
-  title: string;
-  description: string;
-  audioUrl: string;
-  durationSeconds: number;
-};
+import type { Episode } from '@/lib/open-door';
 
 function formatTime(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -22,12 +16,16 @@ function formatTime(sec: number): string {
 function EpisodeRow({
   episode,
   isLatest,
+  linkTitle,
+  showDescription,
   playing,
   onPlay,
   onPause,
 }: {
   episode: Episode;
   isLatest: boolean;
+  linkTitle: boolean;
+  showDescription: boolean;
   playing: boolean;
   onPlay: () => void;
   onPause: () => void;
@@ -92,8 +90,22 @@ function EpisodeRow({
         </button>
         <div className="min-w-0 flex-1">
           {isLatest && <p className="eyebrow mb-1 text-maroon">Latest</p>}
-          <h3 className="card-title">{episode.title}</h3>
-          <p className="mt-1 text-sm text-grey">{episode.description}</p>
+          {/* The title is the permalink — every story has its own page, so a
+              single story can be shared without sending people to a list.
+              On the story's own page it isn't a link to itself. */}
+          <h3 className="card-title">
+            {linkTitle ? (
+              <Link
+                href={`/open-door/${episode.slug}`}
+                className="underline-offset-4 hover:text-maroon hover:underline"
+              >
+                {episode.title}
+              </Link>
+            ) : (
+              episode.title
+            )}
+          </h3>
+          {showDescription && <p className="mt-1 text-sm text-grey">{episode.description}</p>}
         </div>
         {!playing && (
           <span className="shrink-0 font-mono text-xs text-grey">{formatTime(episode.durationSeconds)}</span>
@@ -126,7 +138,20 @@ function EpisodeRow({
  * archive doesn't exist as a system yet, but these three recordings do).
  * No "load more": there is nothing more to load yet, so it isn't offered.
  */
-export function EpisodeList({ episodes }: { episodes: Episode[] }) {
+export function EpisodeList({
+  episodes,
+  showLatestFlag = true,
+  linkTitles = true,
+  showDescriptions = true,
+}: {
+  episodes: Episode[];
+  /** Off when the list is a single story on its own page — nothing to be latest of. */
+  showLatestFlag?: boolean;
+  /** Off on a story's own page, where the title would link to itself. */
+  linkTitles?: boolean;
+  /** Off where the page already prints the description as body text. */
+  showDescriptions?: boolean;
+}) {
   const [playingSlug, setPlayingSlug] = useState<string | null>(null);
 
   return (
@@ -135,7 +160,9 @@ export function EpisodeList({ episodes }: { episodes: Episode[] }) {
         <EpisodeRow
           key={episode.slug}
           episode={episode}
-          isLatest={i === 0}
+          isLatest={showLatestFlag && i === 0}
+          linkTitle={linkTitles}
+          showDescription={showDescriptions}
           playing={playingSlug === episode.slug}
           onPlay={() => setPlayingSlug(episode.slug)}
           onPause={() => setPlayingSlug((s) => (s === episode.slug ? null : s))}

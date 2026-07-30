@@ -3,22 +3,20 @@
 @import 'shadcn/tailwind.css';
 
 /*
-  CHMR 93.5 FM design system — maroon primary, with a pale blue tint replacing
-  the brief's cream (§2). The tint is derived from the Open Door banner's own
-  blue (#154960, sampled from open-door-banner_orig.png), so the two read as
-  one station rather than two palettes.
+  CHMR 93.5 FM design system — maroon primary, with a warm near-neutral tint
+  (--surface) in place of the brief's cream (§2). Maroon is the only colour
+  the design asks anyone to notice; everything else is structure.
 
   This is a deliberate departure from CHMR_UI_guide.pdf / brief §2, which
   specify cream #F5EBB8 / #FBF6E3 — requested by the station, July 2026. The
   tints below were re-checked against the same WCAG targets the brief used and
   all pass AA on the text colours actually placed on them (worst case: grey
-  #5E5E5E on --surface at 4.84:1). Do not convert to oklch or otherwise
+  #5E5E5E on --surface at 5.46:1). Do not convert to oklch or otherwise
   approximate; the contrast table was measured against these exact numbers.
 
-  A literal swap to #154960 itself was not possible: cream is a *light* surface
-  carrying near-black text, so the flat blue would have made every callout,
-  tag and tinted band unreadable. --open-door holds the real banner blue for
-  the places that want it at full strength on white text.
+  --open-door (#154960) is sampled from the show's own banner image and is the
+  one place a saturated colour is used at full strength, behind white text.
+  It is not part of the general palette.
 */
 
 :root {
@@ -29,26 +27,29 @@
   --maroon-dk: #6B1414;
   --maroon-lt: #B03535;
   /* Tinted surfaces: callouts, tags, banded sections, table fills. Named for
-     their role, not their hue, so a future palette change doesn't need a
-     rename — these were `--cream` until the blue swap. */
-  --surface: #C8E3EF;
-  --surface-lt: #EBF5F9;
+     their role, not their hue, so a palette change doesn't need a rename —
+     these were `--cream`, then briefly a pale blue.
+
+     A warm near-neutral is deliberate. This tint appears on every page as a
+     background and should never be the thing you notice; both the brief's
+     cream and the blue that replaced it were real hues competing with maroon
+     for attention. Keeping it neutral is what "no second accent" (brief §2)
+     was actually after. */
+  --surface: #EFEBE4;
+  --surface-lt: #F8F6F2;
   /* The Open Door banner blue itself, for full-strength use behind white. */
   --open-door: #154960;
   --ink: #1C1C1C;
   --grey: #5E5E5E;
   --grey-lt: #8A8A8A;
-  /* Cooled from the brief's warm #E2DED2 — a beige rule against the blue
-     tints read as muddy where the two met (callout edges, table dividers). */
-  --line: #DCE4E9;
+  --line: #E2DED2;
   --live: #D62828;
   --field-error: #C0392B;
   --focus-ring: #2E6FBF;
 
   /* ---- schedule-only colours (deliberately pale so black text stays readable) ---- */
-  /* Deepened from the brief's #E8EEF6: once --surface-lt became a pale blue,
-     the old Music fill was ~4 steps per channel away from it and Music cells
-     were indistinguishable from unclaimed slots. */
+  /* Deepened from the brief's #E8EEF6, which sat too close to --surface-lt to
+     tell a Music cell from an unclaimed slot at a glance. */
   --sched-music: #D3E4F4;
   --sched-music-dot: #5B84B1;
   --sched-spoken: #E9F2E6;

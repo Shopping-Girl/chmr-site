@@ -70,8 +70,6 @@ export const scheduleSourceNote =
  */
 export const settings = {
   newsBandEnabled: false,
-  sustainerGoal: null as number | null,
-  sustainerRaised: null as number | null,
 };
 
 /**
@@ -92,6 +90,32 @@ export const donationLink: string | null = null;
  * the direct sign-up on with no code change.
  */
 export const membershipLink: string | null = null;
+
+/**
+ * Master switch for the whole /support section — membership, donate, sponsor,
+ * sponsors, supporters, shop.
+ *
+ * Off at the station's request (July 2026) until there's a way to actually
+ * take money. Every one of those pages is built and still in the repo; each
+ * one early-returns `<SupportComingSoon />` while this is false. Set it to
+ * true to bring the section back with no other change.
+ *
+ * The header's Donate button was removed at the same time, so nothing in the
+ * chrome points at a page that can't do anything yet.
+ */
+export const supportSectionLive = false;
+
+/**
+ * Same idea for two more sections the station switched off in July 2026 while
+ * the rebuild is in progress. The real pages are built and untouched behind
+ * these flags — flip to true to bring each back.
+ *
+ * `homepageLive` false swaps the full six-band homepage for a holding page:
+ * what's on air right now, a note that the site is being rebuilt, and the
+ * station's social links.
+ */
+export const eventsPageLive = false;
+export const homepageLive = false;
 
 type NavLink = { label: string; href: string };
 type NavItem = NavLink & { children?: NavLink[] };
@@ -164,6 +188,14 @@ export const footerNav = {
 
 export const externalLinks = {
   facebook: 'https://www.facebook.com/chmrfm',
+  /**
+   * The station's Instagram. Null because the captured site never links one —
+   * the single "Instagram" mention in the archive belongs to a show, not to
+   * CHMR. Set it to a real URL and it appears on the holding homepage and
+   * anywhere else that reads this; left null, nothing is rendered rather than
+   * a guessed handle.
+   */
+  instagram: null as string | null,
   facebookNews: 'https://www.facebook.com/chmrnews/',
   twitter: 'https://twitter.com/chmrmunradio',
   booking: 'https://chmr.roomzilla.me/home/schedule',

@@ -7,7 +7,8 @@ import {
   getShow,
   getShowsOnAir,
 } from '@/lib/content';
-import { externalLinks, settings, station } from '@/lib/config';
+import { HoldingHome } from '@/components/holding-home';
+import { externalLinks, homepageLive, settings, station } from '@/lib/config';
 import { displayTime } from '@/lib/time';
 import { gradientFor } from '@/lib/show-visuals';
 import { cn } from '@/lib/utils';
@@ -15,7 +16,7 @@ import { cn } from '@/lib/utils';
 export const revalidate = 300;
 
 const OPEN_DOOR_BLURB =
-  "CHMR's newsmagazine on newcomer, immigrant, refugee and international student issues in the province, funded by the Community Radio Fund of Canada through the Local Journalism Initiative.";
+  "CHMR's current affairs programme on newcomer, immigrant, refugee and international student issues in the province, funded by the Community Radio Fund of Canada through the Local Journalism Initiative.";
 
 function truncate(text: string, max: number) {
   const clean = text.trim();
@@ -23,6 +24,15 @@ function truncate(text: string, max: number) {
 }
 
 export default async function HomePage() {
+  // Holding page while the rebuild is in progress — see homepageLive in
+  // lib/config.ts. The full homepage below is untouched and returns when the
+  // flag flips. The on-air data is fetched either way, so the placeholder is
+  // still showing something real.
+  if (!homepageLive) {
+    const { current, upcoming } = await getNowAndNext(1);
+    return <HoldingHome current={current} next={upcoming[0] ?? null} />;
+  }
+
   const [{ current, upcoming }, shows] = await Promise.all([
     getNowAndNext(3),
     getShowsOnAir(),

@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
   title: 'Send a story tip',
-  description: "Send a tip to CHMR's Open Door newsmagazine — anonymously, and in any language.",
+  description:
+    "Send a tip to Open Door, CHMR's current affairs programme — anonymously, and in any language.",
 };
 
 /**

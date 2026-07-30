@@ -167,8 +167,9 @@ function toMinutes(hhmm: string): number {
 }
 
 /**
- * Open Door's real airtimes, taken verbatim from content/pages/open-door.md
- * ("Tuesdays at 5pm and Sundays at 9pm as a half-hour newsmagazine"). The live
+ * Open Door's real airtimes, taken from content/pages/open-door.md
+ * ("Tuesdays at 5pm and Sundays at 9pm as a half-hour current affairs
+ * programme" — "newsmagazine" in the capture, changed per the station). The live
  * schedule sheet doesn't list Open Door at all — it's tracked separately as an
  * editorial page, not a Show record — so without this the station's flagship
  * programme would be invisible on its own schedule grid and homepage.

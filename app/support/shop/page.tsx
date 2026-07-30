@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { SupportComingSoon } from '@/components/support-coming-soon';
+import { supportSectionLive } from '@/lib/config';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -11,6 +13,11 @@ export const metadata: Metadata = {
  * fee only. Not chosen yet (brief §12). Keeps the nav-linked URL live.
  */
 export default function ShopPage() {
+  // Section switched off — see supportSectionLive in lib/config.ts.
+  if (!supportSectionLive) {
+    return <SupportComingSoon title={"Shop"} blurb={"CHMR merchandise."} />;
+  }
+
   return (
     <div className="mx-auto max-w-xl px-4 py-12 md:py-16">
       <p className="section-label">Coming later</p>

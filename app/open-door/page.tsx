@@ -4,49 +4,16 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Markdown } from '@/components/markdown';
-import { EpisodeList, type Episode } from '@/components/episode-list';
+import { EpisodeList } from '@/components/episode-list';
+import { EPISODES } from '@/lib/open-door';
 import { getPage } from '@/lib/content';
+import { station } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Open Door',
   description:
-    "Open Door — CHMR-FM's Local Journalism Initiative newsmagazine on newcomer, immigrant, refugee and international student issues in Newfoundland and Labrador.",
+    "Open Door — CHMR-FM's current affairs programme on newcomer, immigrant, refugee and international student issues in Newfoundland and Labrador, funded through the Local Journalism Initiative.",
 };
-
-/**
- * The three real recordings that exist for Open Door (capture/uploads —
- * carried over from the live site, matched to the real story text in
- * content/pages/open-door.md). There is no episode archive system yet
- * (brief phase 4), so this is a fixed list of what actually exists rather
- * than a CMS-backed feed — no invented dates, no "load more" for episodes
- * that don't exist. Durations measured directly from each file (afinfo).
- */
-const EPISODES: Episode[] = [
-  {
-    slug: 'ballroom-bipoc-community',
-    title: "St. John's holds first ballroom event for the BIPOC community (NL)",
-    description:
-      "St. John's Pride hosted the city's first ballroom function on July 11, 2026, a free workshop and evening ball called Legends, Statements and Stars built specifically for Black, Indigenous and people of colour. St. John's Pride board member Laurabel Mba helped organize the event and brought in Toronto's Kiki House of Constantine to lead it, calling ballroom a form of protest with roots in Black queer history. It's the first time the culture has come to Newfoundland and Labrador.",
-    audioUrl: '/uploads/4/0/4/1/40417335/ballroom_story_1_final.mp3',
-    durationSeconds: 673,
-  },
-  {
-    slug: 'tombolo-newcomer-retention',
-    title: "Tombolo Multicultural Festival tackles Newfoundland and Labrador's newcomer retention challenge",
-    description:
-      "Data from Memorial University's immigration research chairs shows that only about half of newcomers stay in Newfoundland and Labrador five years after arriving, making retention a bigger challenge than meeting immigration targets. The Tombolo Multicultural Festival, held at the St. John's farmers market, works to address that gap by giving vendors, performers and newcomer business owners a space to build community connections.",
-    audioUrl: '/uploads/4/0/4/1/40417335/tombolo_final_3.mp3',
-    durationSeconds: 472,
-  },
-  {
-    slug: 'multicultural-sports-day',
-    title: "Multicultural Sports Day helps newcomers feel at home in St. John's",
-    description:
-      "The Association for New Canadians held its annual Multicultural Sports Day in St. John's, an event now in its fourteenth year that brings together people from different cultures and backgrounds. Senior Manager Hussein Baniasad explains how the day helps newcomers feel acknowledged and supported as they adjust to life in a new country.",
-    audioUrl: '/uploads/4/0/4/1/40417335/anc_sports_day_07_2026_final_1.mp3',
-    durationSeconds: 284,
-  },
-];
 
 // Everything in open-door.md up to the first story heading — the intro,
 // tagline, contact info and support blurb, carried verbatim. The three
@@ -90,24 +57,70 @@ export default async function OpenDoorPage() {
 
       {/* Same max-width as the banner, so the text below starts on the
           banner's left edge instead of floating as a narrower centred block. */}
-      <div className="mx-auto max-w-5xl px-4 py-10 md:py-12">
-        <Button asChild className="mb-9">
-          <Link href="/open-door/tip">Send a story tip</Link>
-        </Button>
+      <div className="mx-auto max-w-5xl px-4 py-8 md:py-10">
+        {/* The show's credits, up front rather than buried in the prose:
+            when it airs, who makes it, and who pays for it. Every value here
+            is real — airtimes from content/pages/open-door.md (the same ones
+            injected into the schedule grid), host from lib/config.ts, funder
+            named in the show's own copy. */}
+        <dl className="flex flex-wrap gap-x-10 gap-y-3 border-b border-line pb-6 text-[13.5px]">
+          <div>
+            <dt className="eyebrow text-grey">On air</dt>
+            <dd className="mt-1 font-semibold">Tuesdays 5:00 PM · Sundays 9:00 PM</dd>
+          </div>
+          <div>
+            <dt className="eyebrow text-grey">Host</dt>
+            <dd className="mt-1 font-semibold">{station.roles.openDoorHost.name}</dd>
+          </div>
+          <div>
+            <dt className="eyebrow text-grey">Funded by</dt>
+            <dd className="mt-1 font-semibold">
+              Community Radio Fund of Canada, through the Local Journalism Initiative
+            </dd>
+          </div>
+        </dl>
 
-        {/* `.prose` caps at 65ch for long-form reading. This intro is short,
-            so it runs wider — but not the full 5xl column, which would push
-            past 110 characters a line and get hard to track. */}
-        <Markdown className="max-w-[88ch]">{introBody}</Markdown>
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1.7fr_1fr] lg:gap-10">
+          {/* Justified, with `hyphens-auto` — without it, justified text at
+              this measure opens ugly gaps between words. The <html lang="en">
+              in the root layout is what lets the browser hyphenate at all. */}
+          <Markdown className="max-w-none text-justify hyphens-auto">{introBody}</Markdown>
 
-        <div className="mt-12">
-          <p className="section-label">Every episode</p>
+          {/* Alongside the intro rather than above it: someone who has just
+              read what the show covers is the person most likely to have a
+              story for it. */}
+          <aside className="callout h-fit">
+            <h2 className="card-title">Have a story for us?</h2>
+            <p className="mt-2 text-[14.5px] leading-[1.5]">
+              If you or your community have a story that isn&apos;t being told, we want to hear it
+              — in any language.
+            </p>
+            <Button asChild className="mt-4">
+              <Link href="/open-door/tip">Send a story tip</Link>
+            </Button>
+            <p className="caption mt-3 text-[12.5px]">
+              Or email{' '}
+              <a
+                href={`mailto:${station.roles.openDoorHost.email}`}
+                className="text-maroon underline underline-offset-4"
+              >
+                {station.roles.openDoorHost.email}
+              </a>
+              .
+            </p>
+          </aside>
+        </div>
+      </div>
+
+      <section className="border-y border-line bg-surface-lt py-12 md:py-14">
+        <div className="mx-auto max-w-5xl px-4">
+          <p className="section-label">Every episode — listen any time</p>
           <div className="mt-5">
             <EpisodeList episodes={EPISODES} />
           </div>
-          <p className="caption mt-4">More episodes will appear here as they're recorded.</p>
+          <p className="caption mt-4">More episodes will appear here as they&apos;re recorded.</p>
         </div>
-      </div>
+      </section>
     </article>
   );
 }

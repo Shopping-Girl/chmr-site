@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { SupportComingSoon } from '@/components/support-coming-soon';
+import { supportSectionLive } from '@/lib/config';
 import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -7,21 +9,27 @@ import { membershipLink, station } from '@/lib/config';
 export const metadata: Metadata = {
   title: 'Become a member',
   description:
-    'Membership at CHMR-FM 93.5 — free for MUN undergraduates and anyone unwaged, $20 a year for everyone else.',
+    'Membership at CHMR-FM 93.5 — $5 a month or $25 a year, free for MUN undergraduates and anyone unwaged.',
 };
 
 /**
  * Tier structure, prices, benefits and FAQ answers are the station's own
- * decision (supplied as a page design, July 2026) — this page renders them,
- * it doesn't infer them. Two numbers come straight from the archive and
- * should not be edited casually:
+ * decision — this page renders them, it doesn't infer them.
  *
- *   • MUN undergraduates free / $20 one-time training / $20 annual membership
- *     — verbatim from content/pages/volunteer.md and join-a-team.md.
+ * Prices, and where they came from:
+ *   • $25 annual and $5/month sustaining — set by the station, July 2026. The
+ *     old site said $20 annual; every place the site states a price has been
+ *     moved to $25, including the two archive pages, via the override list in
+ *     tools/extract-pages.mjs. Anything printed off-site still says $20 until
+ *     the station reprints it.
+ *   • $20 one-time training — unchanged, still verbatim from
+ *     content/pages/volunteer.md and join-a-team.md. Deliberately not moved to
+ *     $25: the instruction was to change the membership fee.
+ *   • MUN undergraduates free via the media levy — verbatim from the archive.
  *   • Programmer sponsorship commission — content/pages/advertising.md confirms
  *     volunteers "earn a commission based on advertising they acquire for their
- *     programs" but states no rate; the 40% figure below came with the design
- *     and still needs the station manager's sign-off before launch.
+ *     programs" but states no rate; the 40% figure came with the design and
+ *     still needs the station manager's sign-off before launch.
  *
  * Everything else in the benefit lists (sticker pack, newsletter, birthday
  * request, event invitations, the September–August term, the cancel and tax
@@ -50,7 +58,7 @@ type Tier = {
 const JOIN_HREF =
   membershipLink ??
   `mailto:${station.roles.stationManager.email}?subject=${encodeURIComponent(
-    'CHMR membership — $20 supporting member'
+    'CHMR membership — $25 supporting member'
   )}&body=${encodeURIComponent(
     "I'd like to become a supporting member of CHMR-FM. Please let me know how to pay.\n\nName:\nMailing address (for the sticker pack):\n"
   )}`;
@@ -61,30 +69,46 @@ const UNWAGED_HREF = `mailto:${station.roles.stationManager.email}?subject=${enc
   "I'd like to take up the free unwaged membership.\n\nName:\n"
 )}`;
 
+const MONTHLY_HREF =
+  membershipLink ??
+  `mailto:${station.roles.stationManager.email}?subject=${encodeURIComponent(
+    'CHMR membership — monthly sustaining member'
+  )}&body=${encodeURIComponent(
+    "I'd like to become a monthly sustaining member of CHMR-FM. Please let me know how to set it up.\n\nAmount per month ($5 or $10):\nName:\nMailing address (for the sticker pack):\n"
+  )}`;
+
+/**
+ * Three offers, on one axis.
+ *
+ * This was four cards — MUN undergraduate, Supporting, Programmer, Unwaged —
+ * which read as a pricing ladder but wasn't one. Two unrelated questions were
+ * being asked in a single row: *what you pay* (which depends on who you are)
+ * and *what you get to do* (which depends on what you want). The format
+ * implies more money buys more, while in fact both free cards outranked the
+ * paid supporting tier — they could train and go on air. Hence "two free and
+ * two at $20, it's odd".
+ *
+ * Eligibility is now a line inside each card plus one callout underneath, so
+ * the cards only ever answer "what am I signing up for": give monthly, give
+ * yearly, or go on air.
+ *
+ * An individual lifetime tier ($400) was built and removed the same day. The
+ * blocker wasn't the price — it was that a perpetual obligation was being sold
+ * through a mailto with no system of record, so in five years nobody could
+ * answer "is this person a lifetime member?". Revisit once there's a processor
+ * and a membership record, ideally attached to a purpose rather than standing
+ * in a pricing grid.
+ */
 const TIERS: Tier[] = [
-  {
-    id: 'undergrad',
-    label: 'MUN undergraduates',
-    price: 'Free',
-    sub: 'covered by your media levy',
-    benefits: [
-      'You are already a member from the day you enrol',
-      'Train and get your own show',
-      'Book the studios',
-      'Everything a supporting member gets',
-    ],
-    cta: { label: 'Get started', href: '/get-involved/host-a-show' },
-  },
   {
     id: 'supporting',
     label: 'Supporting member',
-    price: '$20',
+    price: '$25',
     per: '/year',
-    ribbon: 'For listeners',
-    primary: true,
+    sub: 'free if you are a MUN undergraduate or unwaged',
     benefits: [
       'Your name on our supporters page',
-      'A thank you read on air during the Sustainer Drive',
+      'Your name read out on air to thank you',
       'CHMR sticker pack in the post',
       "Members' newsletter, so you hear things first",
       'Invitations to station events and live sessions',
@@ -94,11 +118,34 @@ const TIERS: Tier[] = [
     footnote: 'Anyone can join. You do not need to be a student or a volunteer.',
   },
   {
+    // Featured, and in the middle of three: monthly is worth more to a station
+    // that budgets a year ahead than the same money given once. Its extras
+    // deliberately escalate benefits the yearly tier already has — a request
+    // any month instead of one birthday, priority on tickets instead of an
+    // invitation — rather than inventing new categories to administer.
+    id: 'monthly',
+    label: 'Monthly sustaining',
+    price: '$5',
+    per: '/month',
+    sub: 'or $10 a month if you can — free if you are a MUN undergraduate or unwaged',
+    ribbon: 'Most impact',
+    primary: true,
+    benefits: [
+      'Everything a supporting member gets',
+      'A song request played on air any month, not just your birthday',
+      'First pick of tickets to station events',
+      'A studio tour, and an open invitation to drop by',
+      'Renews itself — no reminders, and you can stop any time',
+    ],
+    cta: { label: 'Give monthly', href: MONTHLY_HREF },
+    footnote: 'The most useful thing you can do for a station that plans a year ahead.',
+  },
+  {
     id: 'programmer',
     label: 'Programmer',
-    price: '$20',
+    price: '$25',
     per: '/year',
-    sub: 'plus $20 one-time training',
+    sub: 'plus $20 one-time training — both free if you are a MUN undergraduate or unwaged',
     benefits: [
       'Everything a supporting member gets',
       'Training, then your own weekly show',
@@ -106,18 +153,7 @@ const TIERS: Tier[] = [
       '40% commission on any sponsorship you bring to your show',
     ],
     cta: { label: 'Apply for a slot', href: '/get-involved/host-a-show' },
-  },
-  {
-    id: 'unwaged',
-    label: 'Unwaged',
-    price: 'Free',
-    benefits: [
-      'Every benefit of a paid membership',
-      'Train and get your own show',
-      'No proof required, no questions asked',
-    ],
-    note: 'If money is the only thing standing between you and CHMR, it should not be. We are not here to judge anyone’s situation.',
-    cta: { label: 'Request a free membership', href: UNWAGED_HREF },
+    footnote: 'No previous radio experience needed. Training takes an afternoon.',
   },
 ];
 
@@ -135,8 +171,8 @@ const FAQ = [
     a: 'Yes. The supporters page is opt-in and defaults to off.',
   },
   {
-    q: 'Is it a charitable donation?',
-    a: 'Membership is a fee rather than a donation, so no receipt is issued for it.',
+    q: 'Can I get a tax receipt?',
+    a: 'No. CHMR is not a registered charity, so we cannot issue tax receipts — for membership or for donations. Membership is a fee rather than a gift in any case.',
   },
   {
     q: 'What if I want to cancel?',
@@ -201,6 +237,11 @@ function TierCard({ tier }: { tier: Tier }) {
 }
 
 export default function MembershipPage() {
+  // Section switched off — see supportSectionLive in lib/config.ts.
+  if (!supportSectionLive) {
+    return <SupportComingSoon title={"Become a member"} blurb={"Membership is how people who love CHMR help keep it going."} />;
+  }
+
   return (
     <div>
       <div className="mx-auto max-w-6xl px-4 pt-12 md:pt-16">
@@ -213,41 +254,69 @@ export default function MembershipPage() {
       </div>
 
       <section className="mt-10 bg-surface-lt py-12 md:py-14">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto max-w-5xl px-4">
+          <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {TIERS.map((tier) => (
               <TierCard key={tier.id} tier={tier} />
             ))}
           </div>
+
+          {/* The two free routes. These were cards of their own, which put
+              eligibility in competition with the offer and made the row read
+              as "two free, two paid". They belong here: same information,
+              stated once, for both memberships above. */}
+          <div className="callout mt-6">
+            <p className="text-[15px]">
+              <strong>If money is the only thing standing between you and CHMR, it should not
+              be.</strong>{' '}
+              MUN undergraduates are already members from the day they enrol — the media levy you
+              pay with tuition covers it. Anyone unwaged can have the same membership free, with no
+              proof required and no questions asked. We are not here to judge anyone&apos;s
+              situation.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Button asChild size="sm" variant="outline">
+                <a href={UNWAGED_HREF}>Request a free membership</a>
+              </Button>
+              <Button asChild size="sm" variant="outline">
+                <Link href="/get-involved/host-a-show">I&apos;m a MUN undergraduate</Link>
+              </Button>
+            </div>
+          </div>
+
+          {/* "Bigger impact → give monthly" is now the middle card, so this
+              strip covers the other case: someone who wants to give but not
+              sign up for anything. */}
+          <div className="mt-6 flex flex-col gap-3 rounded-[4px] border border-line bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[15px]">
+              <strong>Would rather not sign up for anything?</strong> A one-time donation of any
+              amount helps just as much.
+            </p>
+            <Button asChild size="sm" variant="outline" className="shrink-0">
+              <Link href="/support/donate">Give once</Link>
+            </Button>
+          </div>
+
           <p className="caption mt-6 text-[12.5px]">
-            Membership runs September to August. We will remind you before it renews, and you can
-            cancel at any time.
+            Annual membership runs September to August. We will remind you before it renews, and
+            you can cancel at any time. Monthly giving renews itself and you can stop it whenever
+            you like.
           </p>
         </div>
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-2 md:gap-14">
         <div>
-          <p className="section-label">What your $20 actually does</p>
+          <p className="section-label">What your $25 actually does</p>
           <p className="mt-5 text-[15px] leading-[1.62]">
-            We are not going to pretend twenty dollars saves a radio station. What it does is tell
-            us how many people out there think this is worth having, which is the number we take to
-            funders, to the university and to the businesses we ask for sponsorship.
+            We are not going to pretend twenty-five dollars saves a radio station. What it does is
+            tell us how many people out there think this is worth having, which is the number we
+            take to funders, to the university and to the businesses we ask for sponsorship.
           </p>
           <p className="mt-4 text-[15px] leading-[1.62]">
             A hundred members is a different conversation from ten. That is genuinely most of what
             membership is for, and it is why we would rather have your name than your money.
           </p>
-
-          <div className="callout mt-7">
-            <p className="font-bold">Want to give more than $20?</p>
-            <p className="mt-1 text-[13.5px] text-grey">
-              A one-time or monthly donation goes further and takes about thirty seconds.
-            </p>
-            <Button asChild size="sm" className="mt-4">
-              <Link href="/support/donate">Donate instead</Link>
-            </Button>
-          </div>
         </div>
 
         <div>

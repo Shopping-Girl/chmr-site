@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { SupportComingSoon } from '@/components/support-coming-soon';
+import { supportSectionLive } from '@/lib/config';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
@@ -12,6 +14,11 @@ export const metadata: Metadata = {
  * agreeing, and no Member records exist yet regardless.
  */
 export default function SupportersPage() {
+  // Section switched off — see supportSectionLive in lib/config.ts.
+  if (!supportSectionLive) {
+    return <SupportComingSoon title={"Supporters"} blurb={"The people who fund CHMR, listed with their permission."} />;
+  }
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 md:py-16">
       <h1 className="page-title">Supporters</h1>

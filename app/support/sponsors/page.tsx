@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { SupportComingSoon } from '@/components/support-coming-soon';
+import { supportSectionLive } from '@/lib/config';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
@@ -12,6 +14,11 @@ export const metadata: Metadata = {
  * state rather than fabricated logos.
  */
 export default function SponsorsPage() {
+  // Section switched off — see supportSectionLive in lib/config.ts.
+  if (!supportSectionLive) {
+    return <SupportComingSoon title={"Our sponsors"} blurb={"The businesses and organisations that support CHMR."} />;
+  }
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 md:py-16">
       <h1 className="page-title">Current Sponsors</h1>

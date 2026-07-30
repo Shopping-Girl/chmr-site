@@ -17,7 +17,10 @@ export default function NewsDepartmentPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 md:py-16">
       <h1 className="page-title">News Department</h1>
-      <p className="lead mt-4">CHMR has a News Director and produces Open Door, its Local Journalism Initiative newsmagazine.</p>
+      <p className="lead mt-4">
+        CHMR has a News Director and produces Open Door, its current affairs programme funded
+        through the Local Journalism Initiative.
+      </p>
 
       <div className="callout mt-8">
         <p className="text-[15px]">
